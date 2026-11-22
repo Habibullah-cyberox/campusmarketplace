@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Uttara University Campus Marketplace - Buy and sell within campus. Exclusive marketplace for students and teachers.">
+  <meta name="theme-color" content="#8b3dff">
+  <title>Uttara University Campus Marketplace | Find the Best Deals on Campus</title>
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- AOS (optional) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/chat-search.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏪</text></svg>">
+</head>
+<body>
+  <!-- Mesh Gradient Background -->
+  <div class="mesh-gradient" aria-hidden="true"></div>
+
+  <!-- Page Loader (added by JS) -->
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar-inner">
+      <!-- Brand -->
+      <a href="index.html" class="navbar-brand" aria-label="Uttara University Campus Marketplace Home">
+        <span class="navbar-brand-icon">
+          <i class="fa-solid fa-store"></i>
+        </span>
+        <span>CampusMart</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="navbar-menu" id="navbar-menu" role="navigation" aria-label="Main navigation">
+        <ul class="navbar-menu">
+          <li class="navbar-item">
+            <a href="index.html" class="navbar-link active">
+              <i class="fa-solid fa-house"></i> Home
+            </a>
+          </li>
+          <li class="navbar-item has-dropdown">
+            <a href="listings.html" class="navbar-link">
+              <i class="fa-solid fa-list"></i> Listings
+              <i class="fa-solid fa-chevron-down"></i>
+            </a>
+            <div class="mega-dropdown" role="menu">
+              <div class="mega-dropdown-grid">
+                <a href="listings.html?category=books-textbooks" class="mega-dropdown-category" role="menuitem">
+                  <i class="fa-solid fa-book"></i>
+                  <span>Books & Textbooks</span>
+                </a>
+                <a href="listings.html?category=electronics" class="mega-dropdown-category" role="menuitem">
+                  <i class="fa-solid fa-laptop"></i>
+                  <span>Electronics</span>
+                </a>
+                <a href="listings.html?category=notes-study-materials" class="mega-dropdown-category" role="menuitem">
+                  <i class="fa-solid fa-file-alt"></i>
+                  <span>Notes & Study Materials</span>
+                </a>
+                <a href="listings.html?category=furniture" class="mega-dropdown-category" role="menuitem">
+                  <i class="fa-solid fa-couch"></i>
+                  <span>Furniture</span>
+                </a>
+                <a href="listings.html?category=clothing-accessories" class="mega-dropdown-category" role="menuitem">
+                  <i class="fa-solid fa-tshirt"></i>
+                  <span>Clothing & Accessories</span>
+                </a>
+                <a href="listings.html?category=stationery" class="mega-dropdown-category" role="menuitem">
+                  <i class="fa-solid fa-pen"></i>
+                  <span>Stationery</span>
+                </a>
+                <a href="listings.html?category=lab-equipment" class="mega-dropdown-category" role="menuitem">
+                  <i class="fa-solid fa-flask"></i>
+                  <span>Lab Equipment</span>
+                </a>
+                <a href="listings.html?category=services" class="mega-dropdown-category" role="menuitem">
+                  <i class="fa-solid fa-concierge-bell"></i>
+                  <span>Services</span>
+                </a>
+              </div>
+            </div>
+          </li>
+          <li class="navbar-item">
+            <a href="listings.html" class="navbar-link">
+              <i class="fa-solid fa-tags"></i> Categories
+            </a>
+          </li>
+          <li class="navbar-item">
+            <a href="listings.html" class="navbar-link">
+              <i class="fa-solid fa-building-columns"></i> Departments
+            </a>
+          </li>
+          <li class="navbar-item">
+            <a href="#" class="navbar-link">
+              <i class="fa-solid fa-newspaper"></i> Blog
+            </a>
+          </li>
+          <li class="navbar-item">
+            <a href="#" class="navbar-link">
+              <i class="fa-solid fa-file-lines"></i> Pages
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Navbar Actions -->
+      <div class="navbar-actions">
+        <!-- Search Icon (mobile) -->
+        <button class="navbar-action-btn" id="search-toggle" aria-label="Open search" aria-expanded="false">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <i class="fa-solid fa-sun sun-icon"></i>
+          <i class="fa-solid fa-moon moon-icon"></i>
+        </button>
+
+        <!-- Cart -->
+        <a href="dashboard.html?tab=cart" class="navbar-action-btn" aria-label="Shopping cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="navbar-badge" id="cart-count">0</span>
+        </a>
+
+        <!-- Notifications -->
+        <a href="dashboard.html?tab=notifications" class="navbar-action-btn" aria-label="Notifications">
+          <i class="fa-solid fa-bell"></i>
+          <span class="navbar-badge" id="notification-count">3</span>
+        </a>
+
+        <!-- Add Listing -->
+        <a href="dashboard.html?tab=add-listing" class="btn btn-primary btn-text" aria-label="Add new listing">
+          <i class="fa-solid fa-plus"></i>
+          <span>Add Listing</span>
+        </a>
+
+        <!-- Auth Buttons -->
+        <div class="auth-buttons" id="auth-buttons">
+          <a href="auth.html?mode=login" class="btn btn-ghost btn-sm">Login</a>
+          <a href="auth.html?mode=register" class="btn btn-primary btn-sm">Register</a>
+        </div>
+
+        <!-- User Menu (when logged in) -->
+        <div class="user-menu hidden" id="user-menu">
+          <button class="navbar-action-btn avatar-btn" id="avatar-btn" aria-label="User menu" aria-expanded="false" aria-haspopup="true">
+            <div class="avatar" id="user-avatar">U</div>
+          </button>
+          <div class="mega-dropdown user-dropdown" id="user-dropdown" role="menu">
+            <a href="dashboard.html" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;">
+              <i class="fa-solid fa-gauge-high"></i>
+              <span>Dashboard</span>
+            </a>
+            <a href="dashboard.html?tab=buyer" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span>Buyer Dashboard</span>
+            </a>
+            <a href="dashboard.html?tab=seller" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;">
+              <i class="fa-solid fa-store"></i>
+              <span>Seller Dashboard</span>
+            </a>
+            <hr style="grid-column: 1/-1; border-color: var(--color-border-light); margin: var(--space-2) 0;">
+            <a href="auth.html?mode=profile" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;">
+              <i class="fa-solid fa-user"></i>
+              <span>Profile Settings</span>
+            </a>
+            <button id="logout-btn" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start; background: none; border: none; cursor: pointer; width: 100%; color: var(--color-accent-red);">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navbar-menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Overlay (mobile) -->
+    <div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-background">
+        <div id="hero-canvas-container"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Exclusively for Uttara University Students & Teachers</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title">
+          <span class="word">Find</span>
+          <span class="word">the</span>
+          <span class="word">Best</span>
+          <span class="word gradient">Deals</span>
+          <span class="word">on</span>
+          <span class="word gradient">Campus</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Buy, sell, and trade textbooks, electronics, notes, and more — all within your campus community. Safe, verified, and hassle-free.
+        </p>
+
+        <!-- Floating Search Bar -->
+        <div class="search-bar-floating">
+          <form class="search-bar-glass" action="listings.html" method="GET" role="search">
+            <div class="search-input-wrapper">
+              <label for="search-keyword" class="sr-only">Search listings</label>
+              <input
+                type="search"
+                id="search-keyword"
+                name="q"
+                class="search-input"
+                placeholder="What are you looking for? (e.g., MacBook, CSE 301 notes...)"
+                autocomplete="off"
+              >
+
+              <span class="search-divider" aria-hidden="true"></span>
+
+              <label for="search-category" class="sr-only">Category</label>
+              <select id="search-category" name="category" class="search-select">
+                <option value="">All Categories</option>
+                <option value="books-textbooks">Books & Textbooks</option>
+                <option value="electronics">Electronics</option>
+                <option value="notes-study-materials">Notes & Study Materials</option>
+                <option value="furniture">Furniture</option>
+                <option value="clothing-accessories">Clothing & Accessories</option>
+                <option value="stationery">Stationery</option>
+                <option value="lab-equipment">Lab Equipment</option>
+                <option value="services">Services</option>
+              </select>
+
+              <span class="search-divider" aria-hidden="true"></span>
+
+              <label for="search-department" class="sr-only">Department</label>
+              <select id="search-department" name="department" class="search-select">
+                <option value="">All Departments</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Electrical Engineering">Electrical Engineering</option>
+                <option value="Business Administration">Business Administration</option>
+                <option value="Pharmacy">Pharmacy</option>
+                <option value="Civil Engineering">Civil Engineering</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Architecture">Architecture</option>
+                <option value="Economics">Economics</option>
+                <option value="English">English</option>
+                <option value="Law">Law</option>
+              </select>
+            </div>
+
+            <button type="submit" class="search-btn">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              Search
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Row -->
+    <section class="category-row" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="categories-title">Shop by Category</h2>
+          <p class="section-subtitle">Explore popular categories curated for campus life</p>
+        </div>
+
+        <div class="category-grid" role="list">
+          <a href="listings.html?category=books-textbooks" class="category-card" role="listitem" data-tilt>
+            <div class="category-icon"><i class="fa-solid fa-book"></i></div>
+            <span class="category-name">Books & Textbooks</span>
+          </a>
+          <a href="listings.html?category=electronics" class="category-card" role="listitem" data-tilt>
+            <div class="category-icon"><i class="fa-solid fa-laptop"></i></div>
+            <span class="category-name">Electronics</span>
+          </a>
+          <a href="listings.html?category=notes-study-materials" class="category-card" role="listitem" data-tilt>
+            <div class="category-icon"><i class="fa-solid fa-file-alt"></i></div>
+            <span class="category-name">Notes & Study Materials</span>
+          </a>
+          <a href="listings.html?category=furniture" class="category-card" role="listitem" data-tilt>
+            <div class="category-icon"><i class="fa-solid fa-couch"></i></div>
+            <span class="category-name">Furniture</span>
+          </a>
+          <a href="listings.html?category=clothing-accessories" class="category-card" role="listitem" data-tilt>
+            <div class="category-icon"><i class="fa-solid fa-tshirt"></i></div>
+            <span class="category-name">Clothing & Accessories</span>
+          </a>
+          <a href="listings.html?category=stationery" class="category-card" role="listitem" data-tilt>
+            <div class="category-icon"><i class="fa-solid fa-pen"></i></div>
+            <span class="category-name">Stationery</span>
+          </a>
+          <a href="listings.html?category=lab-equipment" class="category-card" role="listitem" data-tilt>
+            <div class="category-icon"><i class="fa-solid fa-flask"></i></div>
+            <span class="category-name">Lab Equipment</span>
+          </a>
+          <a href="listings.html?category=services" class="category-card" role="listitem" data-tilt>
+            <div class="category-icon"><i class="fa-solid fa-concierge-bell"></i></div>
+            <span class="category-name">Services</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Listings -->
+    <section class="section-featured" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="featured-title">Featured Listings</h2>
+          <p class="section-subtitle">Hand-picked deals you don't want to miss</p>
+        </div>
+
+        <div class="featured-slider">
+          <div class="featured-track" id="featured-track" role="list">
+            <!-- Featured Card 1 -->
+            <article class="featured-card glass-card" role="listitem" data-tilt>
+              <div style="position: relative; aspect-ratio: 4/3; overflow: hidden; border-radius: var(--radius-xl) var(--radius-xl) 0 0;">
+                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600" alt="MacBook Air M1" class="card-image" loading="lazy">
+                <span class="badge badge-featured" style="position: absolute; top: var(--space-3); left: var(--space-3); z-index: 1;">Featured</span>
+                <button class="btn btn-icon btn-ghost" style="position: absolute; top: var(--space-3); right: var(--space-3); z-index: 1; background: var(--color-bg-glass); backdrop-filter: blur(var(--glass-blur));" aria-label="Add to favorites">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+              <div class="card-body">
+                <div class="flex justify-between items-start gap-2 mb-2">
+                  <span class="badge badge-condition-like_new">Like New</span>
+                  <span class="badge badge-rating"><i class="fa-solid fa-star"></i> 4.9</span>
+                </div>
+                <h3 class="card-title">MacBook Air M1 2020 - 8GB/256GB</h3>
+                <p class="card-text">Space Gray, 92% battery health. Comes with original charger & box.</p>
+                <div class="flex justify-between items-center">
+                  <span style="font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--font-bold); background: var(--color-primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">৳65,000</span>
+                  <span class="small" style="color: var(--color-text-muted);">CSE • 2 hrs ago</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Featured Card 2 -->
+            <article class="featured-card glass-card" role="listitem" data-tilt>
+              <div style="position: relative; aspect-ratio: 4/3; overflow: hidden; border-radius: var(--radius-xl) var(--radius-xl) 0 0;">
+                <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600" alt="Data Structures Book" class="card-image" loading="lazy">
+                <span class="badge badge-featured" style="position: absolute; top: var(--space-3); left: var(--space-3); z-index: 1;">Featured</span>
+                <button class="btn btn-icon btn-ghost" style="position: absolute; top: var(--space-3); right: var(--space-3); z-index: 1; background: var(--color-bg-glass); backdrop-filter: blur(var(--glass-blur));" aria-label="Add to favorites">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+              <div class="card-body">
+                <div class="flex justify-between items-start gap-2 mb-2">
+                  <span class="badge badge-condition-like_new">Like New</span>
+                  <span class="badge badge-rating"><i class="fa-solid fa-star"></i> 4.8</span>
+                </div>
+                <h3 class="card-title">Data Structures & Algorithms - Cormen 3rd Ed</h3>
+                <p class="card-text">Excellent condition, barely used. Perfect for CSE 201/301 courses.</p>
+                <div class="flex justify-between items-center">
+                  <span style="font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--font-bold); background: var(--color-primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">৳1,800</span>
+                  <span class="small" style="color: var(--color-text-muted);">CSE • 5 hrs ago</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Featured Card 3 -->
+            <article class="featured-card glass-card" role="listitem" data-tilt>
+              <div style="position: relative; aspect-ratio: 4/3; overflow: hidden; border-radius: var(--radius-xl) var(--radius-xl) 0 0;">
+                <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600" alt="iPad Air" class="card-image" loading="lazy">
+                <span class="badge badge-featured" style="position: absolute; top: var(--space-3); left: var(--space-3); z-index: 1;">Featured</span>
+                <button class="btn btn-icon btn-ghost" style="position: absolute; top: var(--space-3); right: var(--space-3); z-index: 1; background: var(--color-bg-glass); backdrop-filter: blur(var(--glass-blur));" aria-label="Add to favorites">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+              <div class="card-body">
+                <div class="flex justify-between items-start gap-2 mb-2">
+                  <span class="badge badge-condition-like_new">Like New</span>
+                  <span class="badge badge-rating"><i class="fa-solid fa-star"></i> 4.9</span>
+                </div>
+                <h3 class="card-title">iPad Air 4th Gen 64GB + Apple Pencil</h3>
+                <p class="card-text">Rose Gold, 95% battery health. Includes Paperlike screen protector.</p>
+                <div class="flex justify-between items-center">
+                  <span style="font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--font-bold); background: var(--color-primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">৳42,000</span>
+                  <span class="small" style="color: var(--color-text-muted);">Civil Eng • 1 day ago</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Featured Card 4 -->
+            <article class="featured-card glass-card" role="listitem" data-tilt>
+              <div style="position: relative; aspect-ratio: 4/3; overflow: hidden; border-radius: var(--radius-xl) var(--radius-xl) 0 0;">
+                <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=600" alt="Stationery Set" class="card-image" loading="lazy">
+                <span class="badge badge-featured" style="position: absolute; top: var(--space-3); left: var(--space-3); z-index: 1;">Featured</span>
+                <button class="btn btn-icon btn-ghost" style="position: absolute; top: var(--space-3); right: var(--space-3); z-index: 1; background: var(--color-bg-glass); backdrop-filter: blur(var(--glass-blur));" aria-label="Add to favorites">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+              <div class="card-body">
+                <div class="flex justify-between items-start gap-2 mb-2">
+                  <span class="badge badge-condition-new">New</span>
+                  <span class="badge badge-rating"><i class="fa-solid fa-star"></i> 5.0</span>
+                </div>
+                <h3 class="card-title">Premium Stationery Set - Unused Gift Set</h3>
+                <p class="card-text">Leuchtturm1917 notebook, Lamy Safari fountain pen, Mildliners 15 colors.</p>
+                <div class="flex justify-between items-center">
+                  <span style="font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--font-bold); background: var(--color-primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">৳2,200</span>
+                  <span class="small" style="color: var(--color-text-muted);">BBA • 3 hrs ago</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Featured Card 5 -->
+            <article class="featured-card glass-card" role="listitem" data-tilt>
+              <div style="position: relative; aspect-ratio: 4/3; overflow: hidden; border-radius: var(--radius-xl) var(--radius-xl) 0 0;">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600" alt="Ergonomic Chair" class="card-image" loading="lazy">
+                <span class="badge badge-featured" style="position: absolute; top: var(--space-3); left: var(--space-3); z-index: 1;">Featured</span>
+                <button class="btn btn-icon btn-ghost" style="position: absolute; top: var(--space-3); right: var(--space-3); z-index: 1; background: var(--color-bg-glass); backdrop-filter: blur(var(--glass-blur));" aria-label="Add to favorites">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+              <div class="card-body">
+                <div class="flex justify-between items-start gap-2 mb-2">
+                  <span class="badge badge-condition-good">Good</span>
+                  <span class="badge badge-rating"><i class="fa-solid fa-star"></i> 4.7</span>
+                </div>
+                <h3 class="card-title">Ergonomic Study Chair - Mesh Back</h3>
+                <p class="card-text">Black mesh ergonomic chair with lumbar support. Height adjustable.</p>
+                <div class="flex justify-between items-center">
+                  <span style="font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--font-bold); background: var(--color-primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">৳3,500</span>
+                  <span class="small" style="color: var(--color-text-muted);">EEE • 6 hrs ago</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Featured Card 6 -->
+            <article class="featured-card glass-card" role="listitem" data-tilt>
+              <div style="position: relative; aspect-ratio: 4/3; overflow: hidden; border-radius: var(--radius-xl) var(--radius-xl) 0 0;">
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600" alt="North Face Backpack" class="card-image" loading="lazy">
+                <span class="badge badge-featured" style="position: absolute; top: var(--space-3); left: var(--space-3); z-index: 1;">Featured</span>
+                <button class="btn btn-icon btn-ghost" style="position: absolute; top: var(--space-3); right: var(--space-3); z-index: 1; background: var(--color-bg-glass); backdrop-filter: blur(var(--glass-blur));" aria-label="Add to favorites">
+                  <i class="fa-regular fa-heart"></i>
+                </button>
+              </div>
+              <div class="card-body">
+                <div class="flex justify-between items-start gap-2 mb-2">
+                  <span class="badge badge-condition-good">Good</span>
+                  <span class="badge badge-rating"><i class="fa-solid fa-star"></i> 4.8</span>
+                </div>
+                <h3 class="card-title">North Face Backpack - Borealis 28L</h3>
+                <p class="card-text">Grey/Black, laptop sleeve fits 15". Water resistant. Used 1 semester.</p>
+                <div class="flex justify-between items-center">
+                  <span style="font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--font-bold); background: var(--color-primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">৳4,500</span>
+                  <span class="small" style="color: var(--color-text-muted);">Civil Eng • 4 hrs ago</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <button class="featured-nav prev" aria-label="Previous featured listings"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="featured-nav next" aria-label="Next featured listings"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <div class="text-center" style="margin-top: var(--space-8);">
+          <a href="listings.html" class="btn btn-outline btn-lg">View All Listings</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Browse by Category Section -->
+    <section class="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="how-title">How It Works</h2>
+          <p class="section-subtitle">Three simple steps to start buying and selling on campus</p>
+        </div>
+
+        <div class="steps-timeline">
+          <!-- Step 1 -->
+          <div class="step-item">
+            <div class="step-number">
+              <div class="step-number-ring"><span>1</span></div>
+            </div>
+            <div class="step-content">
+              <div class="step-icon"><i class="fa-solid fa-user-check"></i></div>
+              <h3 class="step-title">Create Your Account</h3>
+              <p class="step-description">Sign up with your Uttara University email (@uttarauniversity.edu.bd) and verify your student/teacher ID. Takes less than 2 minutes.</p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-item">
+            <div class="step-content">
+              <div class="step-icon"><i class="fa-solid fa-plus-circle"></i></div>
+              <h3 class="step-title">List or Discover</h3>
+              <p class="step-description">Post your items with photos, descriptions, and prices. Or browse thousands of listings from fellow students with smart filters.</p>
+            </div>
+            <div class="step-number">
+              <div class="step-number-ring"><span>2</span></div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-item">
+            <div class="step-number">
+              <div class="step-number-ring"><span>3</span></div>
+            </div>
+            <div class="step-content">
+              <div class="step-icon"><i class="fa-solid fa-handshake"></i></div>
+              <h3 class="step-title">Meet & Exchange</h3>
+              <p class="step-description">Chat securely with buyers/sellers, meet on campus at safe locations, and complete your transaction. Rate and review each other!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Stats -->
+    <section class="stats-section" aria-labelledby="stats-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="stats-title">Our Campus Community</h2>
+          <p class="section-subtitle">Growing every day with trusted students and teachers</p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card" data-parallax="0.1">
+            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-value" data-target="2500" data-suffix="+">0</div>
+            <div class="stat-label">Active Users</div>
+          </article>
+          <article class="stat-card" data-parallax="0.15">
+            <div class="stat-icon"><i class="fa-solid fa-box"></i></div>
+            <div class="stat-value" data-target="1200" data-suffix="+">0</div>
+            <div class="stat-label">Active Listings</div>
+          </article>
+          <article class="stat-card" data-parallax="0.1">
+            <div class="stat-icon"><i class="fa-solid fa-handshake"></i></div>
+            <div class="stat-value" data-target="850" data-suffix="+">0</div>
+            <div class="stat-label">Completed Deals</div>
+          </article>
+          <article class="stat-card" data-parallax="0.05">
+            <div class="stat-icon"><i class="fa-solid fa-star"></i></div>
+            <div class="stat-value" data-target="4.8" data-suffix="">0</div>
+            <div class="stat-label">Average Rating</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-featured" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="testimonials-title">What Our Users Say</h2>
+          <p class="section-subtitle">Real experiences from Uttara University students</p>
+        </div>
+
+        <div class="testimonials-slider">
+          <div class="testimonials-track" id="testimonials-track">
+            <article class="testimonial-card glass-card">
+              <div class="testimonial-rating">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <p class="testimonial-text">"Found my CSE 301 textbook for half the bookstore price! The seller was a senior student who even shared their notes. Transaction was smooth and we met at the library."</p>
+              <div class="testimonial-author">
+                <img src="https://ui-avatars.com/api/?name=Ahmed+Hassan&background=8b3dff&color=fff" alt="" class="testimonial-avatar">
+                <div>
+                  <div class="testimonial-name">Ahmed Hassan</div>
+                  <div class="testimonial-role">Computer Science, 3rd Year</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card glass-card">
+              <div class="testimonial-rating">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <p class="testimonial-text">"Sold my old MacBook in 2 days! The buyer was a fellow CSE student. Loved that I didn't have to deal with random strangers from Facebook Marketplace. Very safe."</p>
+              <div class="testimonial-author">
+                <img src="https://ui-avatars.com/api/?name=Sarah+Ahmed&background=ff3d81&color=fff" alt="" class="testimonial-avatar">
+                <div>
+                  <div class="testimonial-name">Sarah Ahmed</div>
+                  <div class="testimonial-role">Electrical Engineering, 2nd Year</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card glass-card">
+              <div class="testimonial-rating">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <p class="testimonial-text">"As a teacher, I post reference books and lab equipment for my students. The verification system gives me confidence. Great platform for academic community!"</p>
+              <div class="testimonial-author">
+                <img src="https://ui-avatars.com/api/?name=Dr.+Rahman&background=22d3ee&color=fff" alt="" class="testimonial-avatar">
+                <div>
+                  <div class="testimonial-name">Dr. Mohammad Rahman</div>
+                  <div class="testimonial-role">Professor, Computer Science Dept.</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="section-featured" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="faq-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">Everything you need to know about Campus Marketplace</p>
+        </div>
+
+        <div class="faq-accordion">
+          <details class="faq-item">
+            <summary class="faq-question">
+              Who can use Uttara University Campus Marketplace?
+              <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <div class="faq-answer">
+              <p class="faq-answer-text">Exclusively for current students and teachers of Uttara University. Registration requires a valid @uttarauniversity.edu.bd email address and university ID (Student ID or Teacher ID).</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              Is it safe to buy and sell here?
+              <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <div class="faq-answer">
+              <p class="faq-answer-text">Yes! All users are verified university members. We recommend meeting in public campus locations (library, cafeteria, department offices) during daytime. Our chat system keeps communication on-platform, and you can report any suspicious activity.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              Are there any fees for listing or selling?
+              <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <div class="faq-answer">
+              <p class="faq-answer-text">Creating listings is completely free! We only charge a small 5% platform fee on successful sales (automatically deducted). Featured listings are available for a nominal fee of ৳100 to boost visibility.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              What payment methods are supported?
+              <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <div class="faq-answer">
+              <p class="faq-answer-text">Currently we support Cash on Delivery (meet in person), bKash, Nagad, and Bank Transfer. Payment is arranged directly between buyer and seller through our secure chat.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              How do I get my items featured?
+              <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <div class="faq-answer">
+              <p class="faq-answer-text">When creating or editing a listing, toggle the "Featured" option and pay ৳100. Featured listings appear at the top of search results, on the homepage slider, and get a golden badge. They typically sell 3x faster!</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              Can I sell services (tutoring, printing, design)?
+              <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <div class="faq-answer">
+              <p class="faq-answer-text">Absolutely! We have a dedicated "Services" category for tutoring, printing, graphic design, freelance work, and more. Just select "Services" as your category when posting.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter" aria-labelledby="newsletter-title">
+      <div class="newsletter-content">
+        <h2 class="newsletter-title" id="newsletter-title">Stay Updated</h2>
+        <p class="newsletter-subtitle">Get the best deals, new arrivals, and campus marketplace tips delivered to your inbox</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="your@uttarauniversity.edu.bd" required aria-label="Email address">
+          <button type="submit" class="newsletter-btn">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-wave" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <i class="fa-solid fa-store"></i>
+            CampusMart
+          </a>
+          <p class="footer-description">Uttara University's exclusive marketplace for students and teachers. Buy, sell, and trade safely within your campus community.</p>
+          <div class="footer-social">
+            <a href="#" class="footer-social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer-social-link" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="footer-social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="footer-social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="footer-social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-links-column">
+          <h3 class="footer-title">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="listings.html">All Listings</a></li>
+            <li><a href="listings.html">Categories</a></li>
+            <li><a href="listings.html">Departments</a></li>
+            <li><a href="#">How It Works</a></li>
+            <li><a href="#">Safety Tips</a></li>
+            <li><a href="#">Pricing</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div class="footer-links-column">
+          <h3 class="footer-title">Support</h3>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Report an Issue</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Community Guidelines</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div class="footer-links-column">
+          <h3 class="footer-title">Legal</h3>
+          <ul class="footer-links">
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">Refund Policy</a></li>
+            <li><a href="#">Accessibility</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2024 Uttara University Campus Marketplace. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Cookies</a>
+          <a href="#">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CDN Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Custom Scripts -->
+  <script type="module" src="../3d/three-setup.js"></script>
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/search.js"></script>
+  <script type="module" src="../js/socket-client.js"></script>
+
+  <!-- Page-specific Script -->
+  <script>
+    // Initialize AOS
+    if (typeof AOS !== 'undefined') {
+      AOS.init({
+        duration: 800,
+        easing: 'ease-out-cubic',
+        once: true,
+        disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      });
+    }
+
+    // Featured Slider
+    const featuredTrack = document.getElementById('featured-track');
+    const featuredPrev = document.querySelector('.featured-nav.prev');
+    const featuredNext = document.querySelector('.featured-nav.next');
+
+    if (featuredTrack && featuredPrev && featuredNext) {
+      let currentIndex = 0;
+      const cardWidth = 320 + 20; // card width + gap
+      const visibleCards = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+      const maxIndex = Math.max(0, featuredTrack.children.length - visibleCards);
+
+      function updateSlider() {
+        featuredTrack.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+        featuredPrev.style.opacity = currentIndex === 0 ? '0.5' : '1';
+        featuredNext.style.opacity = currentIndex >= maxIndex ? '0.5' : '1';
+        featuredPrev.style.pointerEvents = currentIndex === 0 ? 'none' : 'auto';
+        featuredNext.style.pointerEvents = currentIndex >= maxIndex ? 'none' : 'auto';
+      }
+
+      featuredPrev.addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          updateSlider();
+        }
+      });
+
+      featuredNext.addEventListener('click', () => {
+        if (currentIndex < maxIndex) {
+          currentIndex++;
+          updateSlider();
+        }
+      });
+
+      // Touch swipe support
+      let touchStartX = 0;
+      featuredTrack.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      featuredTrack.addEventListener('touchend', (e) => {
+        const touchEndX = e.changedTouches[0].clientX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0 && currentIndex < maxIndex) currentIndex++;
+          else if (diff < 0 && currentIndex > 0) currentIndex--;
+          updateSlider();
+        }
+      }, { passive: true });
+
+      // Resize handler
+      window.addEventListener('resize', () => {
+        const newVisible = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+        maxIndex = Math.max(0, featuredTrack.children.length - newVisible);
+        if (currentIndex > maxIndex) currentIndex = maxIndex;
+        updateSlider();
+      });
+
+      updateSlider();
+    }
+
+    // Testimonials Slider (auto-play)
+    const testimonialsTrack = document.getElementById('testimonials-track');
+    if (testimonialsTrack) {
+      let testimonialIndex = 0;
+      const testimonialCards = testimonialsTrack.children;
+      const testimonialVisible = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+      const testimonialMax = Math.max(0, testimonialCards.length - testimonialVisible);
+
+      function autoSlideTestimonials() {
+        if (testimonialIndex >= testimonialMax) testimonialIndex = 0;
+        else testimonialIndex++;
+        testimonialsTrack.style.transform = `translateX(-${testimonialIndex * 320}px)`;
+      }
+
+      setInterval(autoSlideTestimonials, 5000);
+
+      // Pause on hover
+      testimonialsTrack.addEventListener('mouseenter', () => clearInterval(autoSlideTestimonials));
+    }
+
+    // Newsletter form
+    const newsletterForm = document.getElementById('newsletter-form');
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = newsletterForm.querySelector('input').value;
+        // In production, send to API
+        console.log('Newsletter signup:', email);
+        if (window.showToast) {
+          window.showToast('Thanks for subscribing! Check your inbox soon.', 'success');
+        }
+        newsletterForm.reset();
+      });
+    }
+
+    // Search toggle for mobile
+    const searchToggle = document.getElementById('search-toggle');
+    if (searchToggle) {
+      searchToggle.addEventListener('click', () => {
+        const hero = document.querySelector('.hero');
+        hero.classList.toggle('search-open');
+      });
+    }
+  </script>
+</body>
+</html>

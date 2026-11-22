@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse all listings on Uttara University Campus Marketplace - Filter by category, department, price, condition, and more.">
+  <meta name="theme-color" content="#8b3dff">
+  <title>All Listings | Uttara University Campus Marketplace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/listings.css">
+  <link rel="stylesheet" href="../css/chat-search.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏪</text></svg>">
+</head>
+<body>
+  <div class="mesh-gradient" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand" aria-label="Uttara University Campus Marketplace Home">
+        <span class="navbar-brand-icon"><i class="fa-solid fa-store"></i></span>
+        <span>CampusMart</span>
+      </a>
+
+      <nav class="navbar-menu" id="navbar-menu" role="navigation" aria-label="Main navigation">
+        <ul class="navbar-menu">
+          <li class="navbar-item"><a href="index.html" class="navbar-link"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li class="navbar-item has-dropdown">
+            <a href="listings.html" class="navbar-link active"><i class="fa-solid fa-list"></i> Listings <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="mega-dropdown" role="menu">
+              <div class="mega-dropdown-grid">
+                <a href="listings.html?category=books-textbooks" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-book"></i><span>Books & Textbooks</span></a>
+                <a href="listings.html?category=electronics" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-laptop"></i><span>Electronics</span></a>
+                <a href="listings.html?category=notes-study-materials" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-file-alt"></i><span>Notes & Study Materials</span></a>
+                <a href="listings.html?category=furniture" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-couch"></i><span>Furniture</span></a>
+                <a href="listings.html?category=clothing-accessories" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-tshirt"></i><span>Clothing & Accessories</span></a>
+                <a href="listings.html?category=stationery" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-pen"></i><span>Stationery</span></a>
+                <a href="listings.html?category=lab-equipment" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-flask"></i><span>Lab Equipment</span></a>
+                <a href="listings.html?category=services" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-concierge-bell"></i><span>Services</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="navbar-item"><a href="listings.html" class="navbar-link"><i class="fa-solid fa-tags"></i> Categories</a></li>
+          <li class="navbar-item"><a href="listings.html" class="navbar-link"><i class="fa-solid fa-building-columns"></i> Departments</a></li>
+          <li class="navbar-item"><a href="#" class="navbar-link"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+          <li class="navbar-item"><a href="#" class="navbar-link"><i class="fa-solid fa-file-lines"></i> Pages</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar-actions">
+        <button class="navbar-action-btn" id="search-toggle" aria-label="Open search" aria-expanded="false"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"><i class="fa-solid fa-sun sun-icon"></i><i class="fa-solid fa-moon moon-icon"></i></button>
+        <a href="dashboard.html?tab=cart" class="navbar-action-btn" aria-label="Shopping cart"><i class="fa-solid fa-cart-shopping"></i><span class="navbar-badge" id="cart-count">0</span></a>
+        <a href="dashboard.html?tab=notifications" class="navbar-action-btn" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span class="navbar-badge" id="notification-count">3</span></a>
+        <a href="dashboard.html?tab=add-listing" class="btn btn-primary btn-text" aria-label="Add new listing"><i class="fa-solid fa-plus"></i><span>Add Listing</span></a>
+        <div class="auth-buttons" id="auth-buttons"><a href="auth.html?mode=login" class="btn btn-ghost btn-sm">Login</a><a href="auth.html?mode=register" class="btn btn-primary btn-sm">Register</a></div>
+        <div class="user-menu hidden" id="user-menu">
+          <button class="navbar-action-btn avatar-btn" id="avatar-btn" aria-label="User menu" aria-expanded="false" aria-haspopup="true"><div class="avatar" id="user-avatar">U</div></button>
+          <div class="mega-dropdown user-dropdown" id="user-dropdown" role="menu">
+            <a href="dashboard.html" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+            <a href="dashboard.html?tab=buyer" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-bag-shopping"></i><span>Buyer Dashboard</span></a>
+            <a href="dashboard.html?tab=seller" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-store"></i><span>Seller Dashboard</span></a>
+            <hr style="grid-column: 1/-1; border-color: var(--color-border-light); margin: var(--space-2) 0;">
+            <a href="auth.html?mode=profile" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-user"></i><span>Profile Settings</span></a>
+            <button id="logout-btn" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start; background: none; border: none; cursor: pointer; width: 100%; color: var(--color-accent-red);"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
+          </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navbar-menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+    <div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- Page Header Banner -->
+    <section class="page-banner" aria-labelledby="page-title">
+      <div class="banner-background">
+        <div class="banner-shape shape-1"></div>
+        <div class="banner-shape shape-2"></div>
+        <div class="banner-shape shape-3"></div>
+      </div>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="breadcrumb-list">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li aria-current="page"><span>All Listings</span></li>
+          </ol>
+        </nav>
+        <h1 class="page-title" id="page-title">All Listings</h1>
+        <p class="page-subtitle">Discover great deals from your campus community</p>
+      </div>
+    </section>
+
+    <!-- Listings Content -->
+    <section class="listings-section">
+      <div class="container">
+        <div class="listings-layout">
+          <!-- Sidebar Filters -->
+          <aside class="filters-sidebar" id="filters-sidebar" aria-label="Filters">
+            <div class="sidebar-header">
+              <h2 class="sidebar-title">Filters</h2>
+              <button class="btn btn-ghost btn-sm" id="clear-filters" aria-label="Clear all filters">
+                <i class="fa-solid fa-xmark"></i> Clear All
+              </button>
+            </div>
+
+            <div class="sidebar-content">
+              <!-- Search -->
+              <div class="filter-group">
+                <label for="filter-keyword" class="filter-label">Keyword</label>
+                <input type="search" id="filter-keyword" class="form-input" placeholder="Search titles, descriptions...">
+              </div>
+
+              <!-- Category -->
+              <div class="filter-group">
+                <label class="filter-label">Category</label>
+                <div class="filter-options" id="filter-category">
+                  <label class="filter-option"><input type="checkbox" name="category" value="books-textbooks"><span>Books & Textbooks</span></label>
+                  <label class="filter-option"><input type="checkbox" name="category" value="electronics"><span>Electronics</span></label>
+                  <label class="filter-option"><input type="checkbox" name="category" value="notes-study-materials"><span>Notes & Study Materials</span></label>
+                  <label class="filter-option"><input type="checkbox" name="category" value="furniture"><span>Furniture</span></label>
+                  <label class="filter-option"><input type="checkbox" name="category" value="clothing-accessories"><span>Clothing & Accessories</span></label>
+                  <label class="filter-option"><input type="checkbox" name="category" value="stationery"><span>Stationery</span></label>
+                  <label class="filter-option"><input type="checkbox" name="category" value="lab-equipment"><span>Lab Equipment</span></label>
+                  <label class="filter-option"><input type="checkbox" name="category" value="services"><span>Services</span></label>
+                </div>
+              </div>
+
+              <!-- Department -->
+              <div class="filter-group">
+                <label class="filter-label">Department</label>
+                <div class="filter-options" id="filter-department">
+                  <label class="filter-option"><input type="checkbox" name="department" value="Computer Science"><span>Computer Science</span></label>
+                  <label class="filter-option"><input type="checkbox" name="department" value="Electrical Engineering"><span>Electrical Engineering</span></label>
+                  <label class="filter-option"><input type="checkbox" name="department" value="Business Administration"><span>Business Administration</span></label>
+                  <label class="filter-option"><input type="checkbox" name="department" value="Pharmacy"><span>Pharmacy</span></label>
+                  <label class="filter-option"><input type="checkbox" name="department" value="Civil Engineering"><span>Civil Engineering</span></label>
+                  <label class="filter-option"><input type="checkbox" name="department" value="Mechanical Engineering"><span>Mechanical Engineering</span></label>
+                  <label class="filter-option"><input type="checkbox" name="department" value="Architecture"><span>Architecture</span></label>
+                  <label class="filter-option"><input type="checkbox" name="department" value="Economics"><span>Economics</span></label>
+                  <label class="filter-option"><input type="checkbox" name="department" value="English"><span>English</span></label>
+                  <label class="filter-option"><input type="checkbox" name="department" value="Law"><span>Law</span></label>
+                </div>
+              </div>
+
+              <!-- Price Range -->
+              <div class="filter-group">
+                <label class="filter-label">Price Range</label>
+                <div class="price-slider-container">
+                  <div class="price-inputs">
+                    <div class="form-group">
+                      <label for="price-min" class="sr-only">Min Price</label>
+                      <input type="number" id="price-min" class="form-input" placeholder="Min" min="0" step="100">
+                    </div>
+                    <span class="price-separator">–</span>
+                    <div class="form-group">
+                      <label for="price-max" class="sr-only">Max Price</label>
+                      <input type="number" id="price-max" class="form-input" placeholder="Max" min="0" step="100">
+                    </div>
+                  </div>
+                  <div class="slider-wrapper">
+                    <input type="range" id="price-slider-min" class="range-slider" min="0" max="100000" value="0" aria-label="Minimum price">
+                    <input type="range" id="price-slider-max" class="range-slider" min="0" max="100000" value="100000" aria-label="Maximum price">
+                    <div class="slider-track" id="slider-track"></div>
+                  </div>
+                  <div class="price-labels">
+                    <span>৳0</span>
+                    <span>৳100,000+</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Condition -->
+              <div class="filter-group">
+                <label class="filter-label">Condition</label>
+                <div class="filter-options" id="filter-condition">
+                  <label class="filter-option"><input type="checkbox" name="condition" value="new"><span>New</span></label>
+                  <label class="filter-option"><input type="checkbox" name="condition" value="like_new"><span>Like New</span></label>
+                  <label class="filter-option"><input type="checkbox" name="condition" value="good"><span>Good</span></label>
+                  <label class="filter-option"><input type="checkbox" name="condition" value="fair"><span>Fair</span></label>
+                  <label class="filter-option"><input type="checkbox" name="condition" value="poor"><span>Poor</span></label>
+                </div>
+              </div>
+
+              <!-- Availability -->
+              <div class="filter-group">
+                <label class="filter-label">Availability</label>
+                <div class="filter-options" id="filter-availability">
+                  <label class="filter-option"><input type="checkbox" name="availability" value="available" checked><span>Available Now</span></label>
+                  <label class="filter-option"><input type="checkbox" name="availability" value="featured"><span>Featured Only</span></label>
+                  <label class="filter-option"><input type="checkbox" name="availability" value="negotiable"><span>Negotiable Price</span></label>
+                </div>
+              </div>
+
+              <!-- Features -->
+              <div class="filter-group">
+                <label class="filter-label">Features</label>
+                <div class="filter-options" id="filter-features">
+                  <label class="filter-option"><input type="checkbox" name="features" value="delivery"><span><i class="fa-solid fa-truck"></i> Delivery Available</span></label>
+                  <label class="filter-option"><input type="checkbox" name="features" value="warranty"><span><i class="fa-solid fa-shield"></i> Warranty Included</span></label>
+                  <label class="filter-option"><input type="checkbox" name="features" value="original_box"><span><i class="fa-solid fa-box"></i> Original Box</span></label>
+                  <label class="filter-option"><input type="checkbox" name="features" value="accessories"><span><i class="fa-solid fa-plug"></i> Accessories Included</span></label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Filter Toggle -->
+            <button class="btn btn-primary w-full" id="apply-filters-mobile" style="display: none;">
+              <i class="fa-solid fa-filter"></i> Apply Filters
+            </button>
+          </aside>
+
+          <!-- Mobile Filter Button -->
+          <button class="btn btn-secondary filter-toggle-mobile" id="filter-toggle-mobile" aria-label="Open filters" aria-expanded="false">
+            <i class="fa-solid fa-filter"></i>
+            <span>Filters</span>
+            <span class="filter-badge" id="filter-badge">0</span>
+          </button>
+
+          <!-- Main Content Area -->
+          <div class="listings-main">
+            <!-- Top Bar -->
+            <div class="listings-topbar">
+              <div class="results-info">
+                <span id="results-count">Showing <strong>12</strong> of <strong>124</strong> results</span>
+              </div>
+              <div class="topbar-controls">
+                <div class="view-toggle" role="group" aria-label="View mode">
+                  <button class="view-btn active" data-view="grid" aria-label="Grid view" aria-pressed="true"><i class="fa-solid fa-th-large"></i></button>
+                  <button class="view-btn" data-view="list" aria-label="List view" aria-pressed="false"><i class="fa-solid fa-list"></i></button>
+                </div>
+                <div class="sort-dropdown">
+                  <label for="sort-select" class="sr-only">Sort by</label>
+                  <select id="sort-select" class="form-input form-select" style="width: auto; padding-right: 40px;">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="popular">Most Popular</option>
+                    <option value="rating">Highest Rated</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Listings Grid -->
+            <div class="listings-grid" id="listings-grid" role="list" data-view="grid">
+              <!-- Listing Cards (rendered by JS) -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state hidden" id="empty-state">
+              <div class="empty-illustration">
+                <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="2" opacity="0.2"/>
+                  <path d="M100 60 L100 100 L130 115" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="100" cy="100" r="8" fill="currentColor"/>
+                </svg>
+              </div>
+              <h3>No listings found</h3>
+              <p>Try adjusting your filters or search terms to find what you're looking for.</p>
+              <button class="btn btn-primary" id="clear-all-filters-btn"><i class="fa-solid fa-xmark"></i> Clear All Filters</button>
+            </div>
+
+            <!-- Skeleton Loaders -->
+            <div class="skeleton-grid hidden" id="skeleton-grid" aria-hidden="true">
+              <div class="skeleton-card" aria-hidden="true"><div class="skeleton-image"></div><div class="skeleton-body"><div class="skeleton-title"></div><div class="skeleton-text"></div><div class="skeleton-text" style="width: 60%;"></div></div></div>
+              <div class="skeleton-card" aria-hidden="true"><div class="skeleton-image"></div><div class="skeleton-body"><div class="skeleton-title"></div><div class="skeleton-text"></div><div class="skeleton-text" style="width: 60%;"></div></div></div>
+              <div class="skeleton-card" aria-hidden="true"><div class="skeleton-image"></div><div class="skeleton-body"><div class="skeleton-title"></div><div class="skeleton-text"></div><div class="skeleton-text" style="width: 60%;"></div></div></div>
+              <div class="skeleton-card" aria-hidden="true"><div class="skeleton-image"></div><div class="skeleton-body"><div class="skeleton-title"></div><div class="skeleton-text"></div><div class="skeleton-text" style="width: 60%;"></div></div></div>
+              <div class="skeleton-card" aria-hidden="true"><div class="skeleton-image"></div><div class="skeleton-body"><div class="skeleton-title"></div><div class="skeleton-text"></div><div class="skeleton-text" style="width: 60%;"></div></div></div>
+              <div class="skeleton-card" aria-hidden="true"><div class="skeleton-image"></div><div class="skeleton-body"><div class="skeleton-title"></div><div class="skeleton-text"></div><div class="skeleton-text" style="width: 60%;"></div></div></div>
+            </div>
+
+            <!-- Pagination -->
+            <nav class="pagination" id="pagination" aria-label="Pagination">
+              <button class="pagination-btn" aria-label="First page"><i class="fa-solid fa-angle-double-left"></i></button>
+              <button class="pagination-btn" aria-label="Previous page"><i class="fa-solid fa-chevron-left"></i></button>
+              <div class="pagination-pages" id="pagination-pages"></div>
+              <button class="pagination-btn" aria-label="Next page"><i class="fa-solid fa-chevron-right"></i></button>
+              <button class="pagination-btn" aria-label="Last page"><i class="fa-solid fa-angle-double-right"></i></button>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-wave" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo"><i class="fa-solid fa-store"></i> CampusMart</a>
+          <p class="footer-description">Uttara University's exclusive marketplace for students and teachers.</p>
+          <div class="footer-social"><a href="#" class="footer-social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#" class="footer-social-link" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a><a href="#" class="footer-social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" class="footer-social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></div>
+        </div>
+        <div class="footer-links-column"><h3 class="footer-title">Quick Links</h3><ul class="footer-links"><li><a href="listings.html">All Listings</a></li><li><a href="listings.html">Categories</a></li><li><a href="listings.html">Departments</a></li><li><a href="#">How It Works</a></li></ul></div>
+        <div class="footer-links-column"><h3 class="footer-title">Support</h3><ul class="footer-links"><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Report an Issue</a></li><li><a href="#">FAQ</a></li></ul></div>
+        <div class="footer-links-column"><h3 class="footer-title">Legal</h3><ul class="footer-links"><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p class="footer-copyright">&copy; 2024 Uttara University Campus Marketplace. All rights reserved.</p><div class="footer-legal"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Cookies</a></div></div>
+    </div>
+  </footer>
+
+  <!-- CDN Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Custom Scripts -->
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/listings.js"></script>
+  <script type="module" src="../js/search.js"></script>
+  <script type="module" src="../js/socket-client.js"></script>
+</body>
+</html>

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin Panel - Uttara University Campus Marketplace">
+  <meta name="theme-color" content="#8b3dff">
+  <title>Admin Panel | Uttara University Campus Marketplace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/chat-search.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+  <div class="mesh-gradient" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand" aria-label="Uttara University Campus Marketplace Home">
+        <span class="navbar-brand-icon"><i class="fa-solid fa-shield-halved"></i></span>
+        <span>Admin Panel</span>
+      </a>
+
+      <nav class="navbar-menu" id="navbar-menu" role="navigation" aria-label="Main navigation">
+        <ul class="navbar-menu">
+          <li class="navbar-item"><a href="index.html" class="navbar-link"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li class="navbar-item"><a href="dashboard.html" class="navbar-link"><i class="fa-solid fa-gauge-high"></i> Dashboard</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"><i class="fa-solid fa-sun sun-icon"></i><i class="fa-solid fa-moon moon-icon"></i></button>
+        <div class="user-menu">
+          <button class="navbar-action-btn avatar-btn" id="avatar-btn" aria-label="User menu" aria-expanded="false" aria-haspopup="true"><div class="avatar" id="user-avatar">AD</div></button>
+          <div class="mega-dropdown user-dropdown" id="user-dropdown" role="menu">
+            <a href="dashboard.html" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-gauge-high"></i><span>My Dashboard</span></a>
+            <hr style="grid-column: 1/-1; border-color: var(--color-border-light); margin: var(--space-2) 0;">
+            <a href="auth.html?mode=profile" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-user"></i><span>Profile Settings</span></a>
+            <button id="logout-btn" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start; background: none; border: none; cursor: pointer; width: 100%; color: var(--color-accent-red);"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
+          </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navbar-menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+    <div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- Admin Header -->
+    <section class="dashboard-header">
+      <div class="container">
+        <div class="dashboard-header-content">
+          <div class="dashboard-welcome">
+            <h1 class="dashboard-title">Admin Panel</h1>
+            <p class="dashboard-subtitle">Manage users, listings, categories, and view analytics</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Layout -->
+    <div class="dashboard-layout">
+      <!-- Sidebar Navigation -->
+      <aside class="dashboard-sidebar" id="dashboard-sidebar" aria-label="Admin navigation">
+        <nav class="sidebar-nav">
+          <ul class="nav-list" role="list">
+            <li class="nav-section">
+              <span class="nav-section-title">Overview</span>
+            </li>
+            <li>
+              <a href="#analytics" class="nav-link active" data-tab="analytics">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Analytics Dashboard</span>
+              </a>
+            </li>
+
+            <li class="nav-section">
+              <span class="nav-section-title">User Management</span>
+            </li>
+            <li>
+              <a href="#users" class="nav-link" data-tab="users">
+                <i class="fa-solid fa-users"></i>
+                <span>All Users</span>
+              </a>
+            </li>
+
+            <li class="nav-section">
+              <span class="nav-section-title">Content Management</span>
+            </li>
+            <li>
+              <a href="#listings" class="nav-link" data-tab="listings">
+                <i class="fa-solid fa-box"></i>
+                <span>Listings</span>
+              </a>
+            </li>
+            <li>
+              <a href="#pending-listings" class="nav-link" data-tab="pending-listings">
+                <i class="fa-solid fa-clock"></i>
+                <span>Pending Review</span>
+                <span class="nav-badge" id="pending-count">5</span>
+              </a>
+            </li>
+            <li>
+              <a href="#categories" class="nav-link" data-tab="categories">
+                <i class="fa-solid fa-tags"></i>
+                <span>Categories</span>
+              </a>
+            </li>
+
+            <li class="nav-section">
+              <span class="nav-section-title">Moderation</span>
+            </li>
+            <li>
+              <a href="#reports" class="nav-link" data-tab="reports">
+                <i class="fa-solid fa-flag"></i>
+                <span>Reports</span>
+                <span class="nav-badge" id="reports-count">3</span>
+              </a>
+            </li>
+
+            <li class="nav-section">
+              <span class="nav-section-title">Settings</span>
+            </li>
+            <li>
+              <a href="#settings" class="nav-link" data-tab="settings">
+                <i class="fa-solid fa-gear"></i>
+                <span>Site Settings</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="dashboard-main">
+        <!-- Analytics Tab -->
+        <section class="tab-panel active" id="analytics" role="tabpanel" aria-labelledby="analytics-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">Analytics Dashboard</h2>
+            <p class="panel-subtitle">Platform performance overview</p>
+          </div>
+
+          <div class="period-selector" role="group" aria-label="Time period">
+            <button class="period-btn active" data-period="7d">7 Days</button>
+            <button class="period-btn" data-period="30d">30 Days</button>
+            <button class="period-btn" data-period="90d">90 Days</button>
+            <button class="period-btn" data-period="1y">1 Year</button>
+          </div>
+
+          <div class="stat-cards-grid">
+            <article class="stat-card-3d glass-card" data-tilt>
+              <div class="stat-icon-wrapper">
+                <div class="stat-icon-3d"><i class="fa-solid fa-users"></i></div>
+                <div class="stat-ring" data-progress="65"></div>
+              </div>
+              <div class="stat-content">
+                <span class="stat-value" data-target="2500" data-suffix="">0</span>
+                <span class="stat-label">Total Users</span>
+                <span class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> 12% this month</span>
+              </div>
+            </article>
+
+            <article class="stat-card-3d glass-card" data-tilt>
+              <div class="stat-icon-wrapper">
+                <div class="stat-icon-3d"><i class="fa-solid fa-box"></i></div>
+                <div class="stat-ring" data-progress="75"></div>
+              </div>
+              <div class="stat-content">
+                <span class="stat-value" data-target="1200" data-suffix="">0</span>
+                <span class="stat-label">Active Listings</span>
+                <span class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> 8% this month</span>
+              </div>
+            </article>
+
+            <article class="stat-card-3d glass-card" data-tilt>
+              <div class="stat-icon-wrapper">
+                <div class="stat-icon-3d"><i class="fa-solid fa-handshake"></i></div>
+                <div class="stat-ring" data-progress="50"></div>
+              </div>
+              <div class="stat-content">
+                <span class="stat-value" data-target="850" data-suffix="">0</span>
+                <span class="stat-label">Completed Orders</span>
+                <span class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> 15% this month</span>
+              </div>
+            </article>
+
+            <article class="stat-card-3d glass-card" data-tilt>
+              <div class="stat-icon-wrapper">
+                <div class="stat-icon-3d"><i class="fa-solid fa-money-bill-wave"></i></div>
+                <div class="stat-ring" data-progress="80"></div>
+              </div>
+              <div class="stat-content">
+                <span class="stat-value" data-target="458000" data-suffix="৳">0</span>
+                <span class="stat-label">Total Revenue</span>
+                <span class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> 23% this month</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="charts-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6);">
+            <div class="chart-container glass-card" style="padding: var(--space-6);">
+              <canvas id="admin-users-chart" height="300"></canvas>
+            </div>
+            <div class="chart-container glass-card" style="padding: var(--space-6);">
+              <canvas id="admin-listings-chart" height="300"></canvas>
+            </div>
+            <div class="chart-container glass-card" style="padding: var(--space-6);">
+              <canvas id="admin-orders-chart" height="300"></canvas>
+            </div>
+            <div class="chart-container glass-card" style="padding: var(--space-6);">
+              <canvas id="admin-revenue-chart" height="300"></canvas>
+            </div>
+          </div>
+
+          <div class="dashboard-section">
+            <h3 class="section-title">Top Categories</h3>
+            <div class="top-categories-table">
+              <div class="table-responsive">
+                <table class="listings-table">
+                  <thead>
+                    <tr><th>Category</th><th>Listings</th><th>Percentage</th></tr>
+                  </thead>
+                  <tbody id="top-categories-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Users Tab -->
+        <section class="tab-panel" id="users" role="tabpanel" aria-labelledby="users-tab" style="display: none;">
+          <div class="panel-header">
+            <h2 class="panel-title">User Management</h2>
+            <p class="panel-subtitle">View and manage all platform users</p>
+          </div>
+
+          <div class="users-toolbar">
+            <div class="filter-group" style="display: flex; gap: var(--space-3); flex-wrap: wrap;">
+              <input type="search" class="form-input" id="user-search" placeholder="Search users..." style="min-width: 250px;">
+              <select class="form-select" id="user-role-filter" style="width: auto;">
+                <option value="">All Roles</option>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+                <option value="admin">Admin</option>
+              </select>
+              <select class="form-select" id="user-status-filter" style="width: auto;">
+                <option value="">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                <option value="banned">Banned</option>
+                <option value="unverified">Unverified</option>
+              </select>
+              <select class="form-select" id="user-department-filter" style="width: auto;">
+                <option value="">All Departments</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="listings-table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Role</th>
+                  <th>Department</th>
+                  <th>Status</th>
+                  <th>Verified</th>
+                  <th>Listings</th>
+                  <th>Orders</th>
+                  <th>Joined</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="users-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="table-pagination">
+            <div class="pagination" id="users-pagination"></div>
+          </div>
+        </section>
+
+        <!-- Listings Tab -->
+        <section class="tab-panel" id="listings" role="tabpanel" aria-labelledby="listings-tab" style="display: none;">
+          <div class="panel-header">
+            <h2 class="panel-title">All Listings</h2>
+            <p class="panel-subtitle">Manage and moderate platform listings</p>
+          </div>
+
+          <div class="listings-toolbar">
+            <div class="filter-group" style="display: flex; gap: var(--space-3); flex-wrap: wrap;">
+              <input type="search" class="form-input" id="listing-search" placeholder="Search listings..." style="min-width: 250px;">
+              <select class="form-select" id="listing-status-filter" style="width: auto;">
+                <option value="">All Status</option>
+                <option value="published">Published</option>
+                <option value="pending">Pending</option>
+                <option value="sold">Sold</option>
+                <option value="rejected">Rejected</option>
+                <option value="expired">Expired</option>
+              </select>
+              <select class="form-select" id="listing-category-filter" style="width: auto;">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="listings-table">
+              <thead>
+                <tr>
+                  <th>Listing</th>
+                  <th>Seller</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Views</th>
+                  <th>Featured</th>
+                  <th>Posted</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-listings-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="table-pagination">
+            <div class="pagination" id="listings-pagination"></div>
+          </div>
+        </section>
+
+        <!-- Pending Listings Tab -->
+        <section class="tab-panel" id="pending-listings" role="tabpanel" aria-labelledby="pending-listings-tab" style="display: none;">
+          <div class="panel-header">
+            <h2 class="panel-title">Pending Review</h2>
+            <p class="panel-subtitle">Review and approve/reject new listings</p>
+          </div>
+
+          <div class="pending-listings-grid" id="pending-listings-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- Categories Tab -->
+        <section class="tab-panel" id="categories" role="tabpanel" aria-labelledby="categories-tab" style="display: none;">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Categories</h2>
+              <p class="panel-subtitle">Manage listing categories</p>
+            </div>
+            <button class="btn btn-primary" id="add-category-btn"><i class="fa-solid fa-plus"></i> Add Category</button>
+          </div>
+
+          <div class="categories-grid" id="categories-grid">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Add/Edit Category Modal -->
+          <div class="modal-overlay hidden" id="category-modal" role="dialog" aria-modal="true" aria-labelledby="category-modal-title">
+            <div class="modal-content glass-strong">
+              <div class="modal-header">
+                <h3 id="category-modal-title">Add Category</h3>
+                <button class="modal-close" id="category-modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+              <form class="modal-body" id="category-form">
+                <input type="hidden" id="category-id">
+                <div class="form-group">
+                  <label class="form-label">Name *</label>
+                  <input type="text" class="form-input" id="category-name" required maxlength="100">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Slug *</label>
+                  <input type="text" class="form-input" id="category-slug" required maxlength="120" placeholder="auto-generated-from-name">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Icon * (Font Awesome class)</label>
+                  <input type="text" class="form-input" id="category-icon" required placeholder="fa-solid fa-book">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Description</label>
+                  <textarea class="form-textarea" id="category-description" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Sort Order</label>
+                    <input type="number" class="form-input" id="category-sort" value="0" min="0">
+                  </div>
+                  <div class="form-group">
+                    <label class="preference-toggle" style="flex-direction: row; padding: var(--space-3);">
+                      <input type="checkbox" id="category-active" checked>
+                      <span class="preference-info" style="flex: 1;"><span>Active</span></span>
+                    </label>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="button" class="btn btn-secondary" id="category-cancel"><i class="fa-solid fa-xmark"></i> Cancel</button>
+                  <button type="submit" class="btn btn-primary" id="category-submit"><i class="fa-solid fa-save"></i> Save</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- Reports Tab -->
+        <section class="tab-panel" id="reports" role="tabpanel" aria-labelledby="reports-tab" style="display: none;">
+          <div class="panel-header">
+            <h2 class="panel-title">Reports & Moderation</h2>
+            <p class="panel-subtitle">Review and resolve user reports</p>
+          </div>
+
+          <div class="reports-filters">
+            <select class="form-select" id="report-status-filter" style="width: auto;">
+              <option value="">All Status</option>
+              <option value="pending">Pending</option>
+              <option value="reviewing">Reviewing</option>
+              <option value="resolved">Resolved</option>
+              <option value="dismissed">Dismissed</option>
+            </select>
+            <select class="form-select" id="report-type-filter" style="width: auto;">
+              <option value="">All Types</option>
+              <option value="listing">Listing</option>
+              <option value="user">User</option>
+              <option value="review">Review</option>
+              <option value="message">Message</option>
+            </select>
+          </div>
+
+          <div class="reports-list" id="reports-list">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- Settings Tab -->
+        <section class="tab-panel" id="settings" role="tabpanel" aria-labelledby="settings-tab" style="display: none;">
+          <div class="panel-header">
+            <h2 class="panel-title">Site Settings</h2>
+            <p class="panel-subtitle">Configure platform settings</p>
+          </div>
+
+          <div class="settings-layout">
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">General Settings</h3>
+              <form class="settings-form" id="general-settings-form">
+                <div class="form-group">
+                  <label class="form-label">Site Name</label>
+                  <input type="text" class="form-input" id="setting-site_name" value="Uttara University Campus Marketplace">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Site Tagline</label>
+                  <input type="text" class="form-input" id="setting-site_tagline" value="Buy & Sell within Campus">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">University Email Domain</label>
+                  <input type="text" class="form-input" id="setting-university_email_domain" value="@uttarauniversity.edu.bd">
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Max Images per Listing</label>
+                    <input type="number" class="form-input" id="setting-max_listing_images" value="10" min="1" max="20">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Max Image Size (MB)</label>
+                    <input type="number" class="form-input" id="setting-max_image_size_mb" value="5" min="1" max="50">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Listing Expiry (Days)</label>
+                    <input type="number" class="form-input" id="setting-listing_expiry_days" value="30" min="1" max="365">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Platform Fee (%)</label>
+                    <input type="number" class="form-input" id="setting-platform_fee_percent" value="5" min="0" max="100" step="0.1">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Featured Listing Fee (৳)</label>
+                    <input type="number" class="form-input" id="setting-featured_listing_fee" value="100" min="0" max="10000">
+                  </div>
+                </div>
+                <div class="preference-toggle">
+                  <input type="checkbox" id="setting-maintenance_mode">
+                  <span class="preference-info" style="flex: 1;"><span>Maintenance Mode</span><small>Disable all non-admin access</small></span>
+                </div>
+                <button type="submit" class="btn btn-primary">Save General Settings</button>
+              </form>
+            </div>
+
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Notification Settings</h3>
+              <form class="settings-form" id="notification-settings-form">
+                <div class="preference-toggle">
+                  <input type="checkbox" id="setting-enable_email_notifications" checked>
+                  <span class="preference-info" style="flex: 1;"><span>Enable Email Notifications</span><small>Send email notifications for orders, messages, etc.</small></span>
+                </div>
+                <div class="preference-toggle">
+                  <input type="checkbox" id="setting-enable_push_notifications" checked>
+                  <span class="preference-info" style="flex: 1;"><span>Enable Push Notifications</span><small>Browser push notifications</small></span>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Notification Settings</button>
+              </form>
+            </div>
+
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Rate Limiting</h3>
+              <form class="settings-form" id="ratelimit-settings-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Max Chat Messages/Day</label>
+                    <input type="number" class="form-input" id="setting-max_chat_per_day" value="50" min="10" max="500">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Rate Limit Settings</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-wave" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo"><i class="fa-solid fa-shield-halved"></i> Admin Panel</a>
+          <p class="footer-description">Uttara University Campus Marketplace Administration</p>
+        </div>
+      </div>
+      <div class="footer-bottom"><p class="footer-copyright">&copy; 2024 Uttara University Campus Marketplace. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <!-- Report Resolution Modal -->
+  <div class="modal-overlay hidden" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="modal-content glass-strong" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3 id="report-modal-title">Resolve Report</h3>
+        <button class="modal-close" id="report-modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="report-detail" id="report-detail"></div>
+        <form class="modal-form" id="report-resolve-form">
+          <input type="hidden" id="report-id">
+          <div class="form-group">
+            <label class="form-label">Action</label>
+            <select class="form-select" id="report-action" required>
+              <option value="">Select Action</option>
+              <option value="dismiss">Dismiss Report</option>
+              <option value="remove_content">Remove Content</option>
+              <option value="ban_user">Ban User</option>
+              <option value="warn_user">Warn User</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Admin Notes</label>
+            <textarea class="form-textarea" id="report-notes" rows="3" placeholder="Reason for action..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="report-cancel"><i class="fa-solid fa-xmark"></i> Cancel</button>
+            <button type="submit" class="btn btn-primary" id="report-submit"><i class="fa-solid fa-check"></i> Resolve</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Detail Modal -->
+  <div class="modal-overlay hidden" id="user-detail-modal" role="dialog" aria-modal="true" aria-labelledby="user-detail-title">
+    <div class="modal-content glass-strong" style="max-width: 700px; max-height: 90vh; overflow-y: auto;">
+      <div class="modal-header">
+        <h3 id="user-detail-title">User Details</h3>
+        <button class="modal-close" id="user-detail-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="user-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- CDN Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Custom Scripts -->
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/admin.js"></script>
+  <script type="module" src="../js/charts.js"></script>
+  <script type="module" src="../js/socket-client.js"></script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MacBook Air M1 2020 - 8GB/256GB | Uttara University Campus Marketplace">
+  <meta name="theme-color" content="#8b3dff">
+  <title>MacBook Air M1 2020 | Uttara University Campus Marketplace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/details.css">
+  <link rel="stylesheet" href="../css/chat-search.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏪</text></svg>">
+</head>
+<body>
+  <div class="mesh-gradient" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand" aria-label="Uttara University Campus Marketplace Home">
+        <span class="navbar-brand-icon"><i class="fa-solid fa-store"></i></span>
+        <span>CampusMart</span>
+      </a>
+
+      <nav class="navbar-menu" id="navbar-menu" role="navigation" aria-label="Main navigation">
+        <ul class="navbar-menu">
+          <li class="navbar-item"><a href="index.html" class="navbar-link"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li class="navbar-item has-dropdown">
+            <a href="listings.html" class="navbar-link active"><i class="fa-solid fa-list"></i> Listings <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="mega-dropdown" role="menu">
+              <div class="mega-dropdown-grid">
+                <a href="listings.html?category=books-textbooks" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-book"></i><span>Books & Textbooks</span></a>
+                <a href="listings.html?category=electronics" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-laptop"></i><span>Electronics</span></a>
+                <a href="listings.html?category=notes-study-materials" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-file-alt"></i><span>Notes & Study Materials</span></a>
+                <a href="listings.html?category=furniture" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-couch"></i><span>Furniture</span></a>
+                <a href="listings.html?category=clothing-accessories" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-tshirt"></i><span>Clothing & Accessories</span></a>
+                <a href="listings.html?category=stationery" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-pen"></i><span>Stationery</span></a>
+                <a href="listings.html?category=lab-equipment" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-flask"></i><span>Lab Equipment</span></a>
+                <a href="listings.html?category=services" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-concierge-bell"></i><span>Services</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="navbar-item"><a href="listings.html" class="navbar-link"><i class="fa-solid fa-tags"></i> Categories</a></li>
+          <li class="navbar-item"><a href="listings.html" class="navbar-link"><i class="fa-solid fa-building-columns"></i> Departments</a></li>
+          <li class="navbar-item"><a href="#" class="navbar-link"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+          <li class="navbar-item"><a href="#" class="navbar-link"><i class="fa-solid fa-file-lines"></i> Pages</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar-actions">
+        <button class="navbar-action-btn" id="search-toggle" aria-label="Open search" aria-expanded="false"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"><i class="fa-solid fa-sun sun-icon"></i><i class="fa-solid fa-moon moon-icon"></i></button>
+        <a href="dashboard.html?tab=cart" class="navbar-action-btn" aria-label="Shopping cart"><i class="fa-solid fa-cart-shopping"></i><span class="navbar-badge" id="cart-count">0</span></a>
+        <a href="dashboard.html?tab=notifications" class="navbar-action-btn" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span class="navbar-badge" id="notification-count">3</span></a>
+        <a href="dashboard.html?tab=add-listing" class="btn btn-primary btn-text" aria-label="Add new listing"><i class="fa-solid fa-plus"></i><span>Add Listing</span></a>
+        <div class="auth-buttons" id="auth-buttons"><a href="auth.html?mode=login" class="btn btn-ghost btn-sm">Login</a><a href="auth.html?mode=register" class="btn btn-primary btn-sm">Register</a></div>
+        <div class="user-menu hidden" id="user-menu">
+          <button class="navbar-action-btn avatar-btn" id="avatar-btn" aria-label="User menu" aria-expanded="false" aria-haspopup="true"><div class="avatar" id="user-avatar">U</div></button>
+          <div class="mega-dropdown user-dropdown" id="user-dropdown" role="menu">
+            <a href="dashboard.html" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+            <a href="dashboard.html?tab=buyer" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-bag-shopping"></i><span>Buyer Dashboard</span></a>
+            <a href="dashboard.html?tab=seller" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-store"></i><span>Seller Dashboard</span></a>
+            <hr style="grid-column: 1/-1; border-color: var(--color-border-light); margin: var(--space-2) 0;">
+            <a href="auth.html?mode=profile" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-user"></i><span>Profile Settings</span></a>
+            <button id="logout-btn" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start; background: none; border: none; cursor: pointer; width: 100%; color: var(--color-accent-red);"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
+          </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navbar-menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+    <div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-section" aria-label="Breadcrumb">
+      <div class="container">
+        <ol class="breadcrumb-list">
+          <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li><a href="listings.html"><i class="fa-solid fa-list"></i> Listings</a></li>
+          <li><a href="listings.html?category=electronics"><i class="fa-solid fa-laptop"></i> Electronics</a></li>
+          <li aria-current="page"><span>MacBook Air M1 2020</span></li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- Product Details -->
+    <section class="details-section">
+      <div class="container">
+        <div class="details-layout">
+          <!-- Left: Image Gallery -->
+          <div class="details-gallery" id="details-gallery">
+            <!-- Main Image / Coverflow -->
+            <div class="gallery-main">
+              <div class="coverflow-container" id="coverflow-container">
+                <div class="coverflow-track" id="coverflow-track">
+                  <!-- Slides rendered by JS -->
+                </div>
+              </div>
+
+              <!-- Navigation Arrows -->
+              <button class="gallery-nav prev" id="gallery-prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="gallery-nav next" id="gallery-next" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+
+              <!-- Zoom/Rotate Controls -->
+              <div class="gallery-controls">
+                <button class="control-btn" id="zoom-in" aria-label="Zoom in"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                <button class="control-btn" id="zoom-out" aria-label="Zoom out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                <button class="control-btn" id="rotate-left" aria-label="Rotate left"><i class="fa-solid fa-rotate-left"></i></button>
+                <button class="control-btn" id="rotate-right" aria-label="Rotate right"><i class="fa-solid fa-rotate-right"></i></button>
+                <button class="control-btn" id="reset-view" aria-label="Reset view"><i class="fa-solid fa-arrows-up-down-left-right"></i></button>
+                <button class="control-btn" id="fullscreen-btn" aria-label="Fullscreen"><i class="fa-solid fa-expand"></i></button>
+              </div>
+            </div>
+
+            <!-- Thumbnails -->
+            <div class="gallery-thumbnails" id="gallery-thumbnails" role="tablist" aria-label="Image thumbnails">
+              <!-- Thumbnails rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Right: Product Info -->
+          <div class="details-info">
+            <!-- Badges -->
+            <div class="details-badges">
+              <span class="badge badge-featured"><i class="fa-solid fa-star"></i> Featured</span>
+              <span class="badge badge-condition-like_new">Like New</span>
+              <span class="badge badge-rating"><i class="fa-solid fa-star"></i> 4.9 (23 reviews)</span>
+            </div>
+
+            <!-- Title & Category -->
+            <div class="details-header">
+              <span class="details-category">Electronics → Laptops</span>
+              <h1 class="details-title">MacBook Air M1 2020 - 8GB/256GB</h1>
+            </div>
+
+            <!-- Price -->
+            <div class="details-price">
+              <span class="price-current">৳65,000</span>
+              <span class="price-original">৳75,000</span>
+              <span class="price-save">Save 13%</span>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="details-quick-stats">
+              <div class="stat-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Uttara University, Sector 15</span>
+              </div>
+              <div class="stat-item">
+                <i class="fa-solid fa-user"></i>
+                <span>Sold by Ahmed Hassan (CSE)</span>
+              </div>
+              <div class="stat-item">
+                <i class="fa-solid fa-clock"></i>
+                <span>Posted 2 hours ago</span>
+              </div>
+              <div class="stat-item">
+                <i class="fa-solid fa-eye"></i>
+                <span>247 views</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="details-actions">
+              <button class="btn btn-primary btn-lg btn-icon-text" id="contact-seller-btn">
+                <i class="fa-solid fa-message"></i>
+                <span>Contact Seller</span>
+              </button>
+              <button class="btn btn-secondary btn-lg btn-icon-text" id="add-to-cart-btn">
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>Add to Cart</span>
+              </button>
+              <button class="btn btn-ghost btn-lg btn-icon" id="favorite-btn" aria-label="Add to favorites">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+              <button class="btn btn-ghost btn-lg btn-icon" id="share-btn" aria-label="Share listing">
+                <i class="fa-solid fa-share-nodes"></i>
+              </button>
+              <button class="btn btn-ghost btn-lg btn-icon" id="report-btn" aria-label="Report listing">
+                <i class="fa-solid fa-flag"></i>
+              </button>
+            </div>
+
+            <!-- Description -->
+            <div class="details-section">
+              <h2 class="section-title">Description</h2>
+              <div class="details-description">
+                <p>Selling my MacBook Air M1 (2020) in Space Gray. This has been my daily driver for university for the past 2 years and it's still going strong!</p>
+                <p><strong>Specs:</strong></p>
+                <ul>
+                  <li>Apple M1 Chip (8-core CPU, 7-core GPU)</li>
+                  <li>8GB Unified Memory</li>
+                  <li>256GB SSD Storage</li>
+                  <li>13.3" Retina Display (2560 x 1600)</li>
+                  <li>macOS Sonoma (latest)</li>
+                </ul>
+                <p><strong>Condition:</strong> Excellent - 92% battery health (cycle count: 342). Minor cosmetic scratch on the bottom case (shown in photos), screen is flawless. No dents, no liquid damage.</p>
+                <p><strong>Included:</strong> Original box, 30W USB-C power adapter, USB-C charge cable (2m).</p>
+                <p><strong>Reason for selling:</strong> Upgrading to M2 MacBook Air for heavier video editing workloads.</p>
+                <p>Perfect for CSE students - runs Xcode, VS Code, Docker, and even light video editing smoothly. Great battery life (10+ hours of coding).</p>
+                <p>Meet on campus at Library or CSE Department. Can show it working before purchase. Cash, bKash, or Nagad accepted.</p>
+              </div>
+            </div>
+
+            <!-- Specs Table -->
+            <div class="details-section">
+              <h2 class="section-title">Specifications</h2>
+              <table class="specs-table">
+                <tbody>
+                  <tr><th>Brand</th><td>Apple</td></tr>
+                  <tr><th>Model</th><td>MacBook Air (M1, 2020)</td></tr>
+                  <tr><th>Processor</th><td>Apple M1 (8-core)</td></tr>
+                  <tr><th>RAM</th><td>8GB Unified Memory</td></tr>
+                  <tr><th>Storage</th><td>256GB SSD</td></tr>
+                  <tr><th>Display</th><td>13.3" Retina (2560×1600)</td></tr>
+                  <tr><th>Color</th><td>Space Gray</td></tr>
+                  <tr><th>Battery Health</th><td>92% (342 cycles)</td></tr>
+                  <tr><th>Condition</th><td>Like New</td></tr>
+                  <tr><th>Warranty</th><td>Apple Limited Warranty (expired)</td></tr>
+                  <tr><th>Includes</th><td>Box, Charger, Cable</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Seller Card -->
+            <div class="details-section">
+              <h2 class="section-title">Seller Information</h2>
+              <div class="seller-card glass-card">
+                <div class="seller-header">
+                  <img src="https://ui-avatars.com/api/?name=Ahmed+Hassan&background=8b3dff&color=fff&size=80" alt="Ahmed Hassan" class="seller-avatar">
+                  <div class="seller-info">
+                    <div class="seller-name-row">
+                      <h3 class="seller-name">Ahmed Hassan</h3>
+                      <span class="badge badge-primary" style="font-size: var(--text-xs);">Verified Student</span>
+                    </div>
+                    <div class="seller-meta">
+                      <span><i class="fa-solid fa-id-card"></i> STU2024001</span>
+                      <span><i class="fa-solid fa-building-columns"></i> Computer Science & Engineering</span>
+                      <span><i class="fa-solid fa-calendar"></i> Joined January 2024</span>
+                    </div>
+                    <div class="seller-rating">
+                      <div class="rating-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                      </div>
+                      <span class="rating-text">4.8 (23 reviews)</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="seller-stats">
+                  <div class="seller-stat">
+                    <span class="stat-value">12</span>
+                    <span class="stat-label">Listings</span>
+                  </div>
+                  <div class="seller-stat">
+                    <span class="stat-value">8</span>
+                    <span class="stat-label">Sold</span>
+                  </div>
+                  <div class="seller-stat">
+                    <span class="stat-value">98%</span>
+                    <span class="stat-label">Response Rate</span>
+                  </div>
+                  <div class="seller-stat">
+                    <span class="stat-value">2h</span>
+                    <span class="stat-label">Avg Response</span>
+                  </div>
+                </div>
+                <div class="seller-actions">
+                  <button class="btn btn-primary btn-icon-text" id="message-seller-btn"><i class="fa-solid fa-message"></i> Message</button>
+                  <button class="btn btn-ghost btn-icon-text" id="view-profile-btn"><i class="fa-solid fa-user"></i> View Profile</button>
+                  <button class="btn btn-ghost btn-icon-text" id="view-other-listings-btn"><i class="fa-solid fa-store"></i> Other Listings</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full Width Sections -->
+        <!-- Reviews -->
+        <div class="details-section reviews-section" id="reviews-section">
+          <div class="section-header">
+            <h2 class="section-title">Reviews & Ratings</h2>
+            <div class="reviews-summary">
+              <div class="overall-rating">
+                <span class="rating-number">4.9</span>
+                <div class="rating-stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <span class="rating-count">23 reviews</span>
+              </div>
+              <div class="rating-bars">
+                <div class="rating-bar"><span class="bar-label">5</span><div class="bar-track"><div class="bar-fill" style="width: 65%"></div></div><span class="bar-count">15</span></div>
+                <div class="rating-bar"><span class="bar-label">4</span><div class="bar-track"><div class="bar-fill" style="width: 26%"></div></div><span class="bar-count">6</span></div>
+                <div class="rating-bar"><span class="bar-label">3</span><div class="bar-track"><div class="bar-fill" style="width: 9%"></div></div><span class="bar-count">2</span></div>
+                <div class="rating-bar"><span class="bar-label">2</span><div class="bar-track"><div class="bar-fill" style="width: 0%"></div></div><span class="bar-count">0</span></div>
+                <div class="rating-bar"><span class="bar-label">1</span><div class="bar-track"><div class="bar-fill" style="width: 0%"></div></div><span class="bar-count">0</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Write Review Form -->
+          <div class="write-review-form glass-card" id="write-review-form">
+            <h3>Write a Review</h3>
+            <div class="star-rating-input" id="star-rating-input" role="radiogroup" aria-label="Rating">
+              <button type="button" class="star-btn" data-rating="1" aria-label="1 star"><i class="fa-regular fa-star"></i></button>
+              <button type="button" class="star-btn" data-rating="2" aria-label="2 stars"><i class="fa-regular fa-star"></i></button>
+              <button type="button" class="star-btn" data-rating="3" aria-label="3 stars"><i class="fa-regular fa-star"></i></button>
+              <button type="button" class="star-btn" data-rating="4" aria-label="4 stars"><i class="fa-regular fa-star"></i></button>
+              <button type="button" class="star-btn" data-rating="5" aria-label="5 stars"><i class="fa-regular fa-star"></i></button>
+            </div>
+            <textarea class="form-textarea" id="review-text" placeholder="Share your experience..." rows="3"></textarea>
+            <button class="btn btn-primary" id="submit-review-btn">Submit Review</button>
+          </div>
+
+          <!-- Reviews List -->
+          <div class="reviews-list" id="reviews-list">
+            <!-- Reviews rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Related Listings -->
+        <div class="details-section related-section">
+          <div class="section-header">
+            <h2 class="section-title">Related Listings</h2>
+            <a href="listings.html?category=electronics" class="btn btn-ghost btn-sm">View All Electronics</a>
+          </div>
+          <div class="related-slider" id="related-slider">
+            <div class="related-track" id="related-track">
+              <!-- Related cards rendered by JS -->
+            </div>
+            <button class="related-nav prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="related-nav next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chat Drawer -->
+  <aside class="chat-drawer" id="chat-drawer" role="dialog" aria-modal="true" aria-labelledby="chat-drawer-title">
+    <div class="chat-drawer-backdrop" id="chat-drawer-backdrop"></div>
+    <div class="chat-drawer-panel">
+      <div class="chat-drawer-header">
+        <h2 id="chat-drawer-title">Message Seller</h2>
+        <button class="chat-drawer-close" id="chat-drawer-close" aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="chat-drawer-body">
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-message received">
+            <div class="message-avatar">
+              <img src="https://ui-avatars.com/api/?name=Ahmed+Hassan&background=8b3dff&color=fff" alt="">
+            </div>
+            <div class="message-content">
+              <div class="message-sender">Ahmed Hassan</div>
+              <div class="message-text">Hi! Thanks for your interest in the MacBook. It's still available and in great condition. When would you like to meet?</div>
+              <div class="message-time">2 min ago</div>
+            </div>
+          </div>
+        </div>
+        <form class="chat-input-form" id="chat-input-form">
+          <input type="text" class="form-input" id="chat-input" placeholder="Type a message..." autocomplete="off">
+          <button type="submit" class="btn btn-primary btn-icon"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Share Modal -->
+  <div class="modal-overlay hidden" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="modal-content glass-strong">
+      <div class="modal-header">
+        <h3 id="share-modal-title">Share Listing</h3>
+        <button class="modal-close" id="share-modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="share-options">
+          <button class="share-option" data-platform="copy"><i class="fa-solid fa-link"></i><span>Copy Link</span></button>
+          <button class="share-option" data-platform="facebook"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></button>
+          <button class="share-option" data-platform="twitter"><i class="fa-brands fa-twitter"></i><span>Twitter</span></button>
+          <button class="share-option" data-platform="whatsapp"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></button>
+          <button class="share-option" data-platform="messenger"><i class="fa-brands fa-facebook-messenger"></i><span>Messenger</span></button>
+          <button class="share-option" data-platform="email"><i class="fa-solid fa-envelope"></i><span>Email</span></button>
+        </div>
+        <div class="share-link hidden" id="share-link-container">
+          <label>Direct Link</label>
+          <div class="link-input-wrapper">
+            <input type="text" class="form-input" id="share-link" readonly>
+            <button class="btn btn-primary btn-icon" id="copy-link-btn" aria-label="Copy link"><i class="fa-solid fa-copy"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report Modal -->
+  <div class="modal-overlay hidden" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="modal-content glass-strong">
+      <div class="modal-header">
+        <h3 id="report-modal-title">Report Listing</h3>
+        <button class="modal-close" id="report-modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form class="modal-body" id="report-form">
+        <div class="form-group">
+          <label class="form-label">Reason</label>
+          <select class="form-select" name="reason" required>
+            <option value="">Select a reason</option>
+            <option value="spam">Spam / Irrelevant</option>
+            <option value="inappropriate">Inappropriate Content</option>
+            <option value="fake">Fake / Misleading Listing</option>
+            <option value="scam">Potential Scam</option>
+            <option value="duplicate">Duplicate Listing</option>
+            <option value="offensive">Offensive / Harmful</option>
+            <option value="copyright">Copyright Violation</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Details (optional)</label>
+          <textarea class="form-textarea" name="description" rows="3" placeholder="Additional details..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-full">Submit Report</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="lightbox-nav next" id="lightbox-next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+    <div class="lightbox-content">
+      <img id="lightbox-image" src="" alt="">
+    </div>
+    <div class="lightbox-thumbs" id="lightbox-thumbs"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-wave" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo"><i class="fa-solid fa-store"></i> CampusMart</a>
+          <p class="footer-description">Uttara University's exclusive marketplace for students and teachers.</p>
+          <div class="footer-social"><a href="#" class="footer-social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#" class="footer-social-link" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a><a href="#" class="footer-social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></div>
+        </div>
+        <div class="footer-links-column"><h3 class="footer-title">Quick Links</h3><ul class="footer-links"><li><a href="listings.html">All Listings</a></li><li><a href="listings.html">Categories</a></li></ul></div>
+        <div class="footer-links-column"><h3 class="footer-title">Support</h3><ul class="footer-links"><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li></ul></div>
+        <div class="footer-links-column"><h3 class="footer-title">Legal</h3><ul class="footer-links"><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p class="footer-copyright">&copy; 2024 Uttara University Campus Marketplace. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <!-- CDN Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Custom Scripts -->
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/details.js"></script>
+  <script type="module" src="../js/chat.js"></script>
+  <script type="module" src="../js/search.js"></script>
+  <script type="module" src="../js/socket-client.js"></script>
+</body>
+</html>
