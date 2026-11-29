@@ -2,6 +2,8 @@
  * Search Module - Search suggestions, recently viewed, search history
  */
 
+import { showToast } from './core-interactions.js';
+
 // State
 let searchHistory = [];
 let recentlyViewed = [];

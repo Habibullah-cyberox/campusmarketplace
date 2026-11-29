@@ -16,6 +16,8 @@ const pool = mysql.createPool({
   keepAliveInitialDelay: 0,
   charset: 'utf8mb4',
   timezone: '+00:00',
+  charset: 'utf8mb4',
+  timezone: '+00:00',
 });
 
 // Test connection on startup
@@ -33,28 +35,26 @@ pool.getConnection()
 export async function query(sql, params = []) {
   const [rows] = await pool.execute(sql, params);
   return rows;
-}
+};
 
 // Helper for single row
 export async function queryOne(sql, params = []) {
-  const rows = await query(sql, params);
+  const [rows] = await pool.execute(sql, params);
   return rows[0] || null;
 }
 
 // Helper for insert returning insertId
-export async function queryInsert(sql, params = []) {
+export const queryInsert = async (sql, params = []) => {
   const [result] = await pool.execute(sql, params);
   return result.insertId;
-}
+};
 
-// Helper for update/delete returning affectedRows
-export async function queryUpdate(sql, params = []) {
+export const queryUpdate = async (sql, params = []) => {
   const [result] = await pool.execute(sql, params);
   return result.affectedRows;
-}
+};
 
-// Transaction helper
-export async function transaction(callback) {
+export const transaction = async (callback) => {
   const conn = await pool.getConnection();
   try {
     await conn.beginTransaction();
@@ -67,12 +67,12 @@ export async function transaction(callback) {
   } finally {
     conn.release();
   }
-}
+};
 
 // Execute query within transaction
-export async function queryTx(conn, sql, params = []) {
+export const queryTx = async (conn, sql, params = []) => {
   const [rows] = await conn.execute(sql, params);
   return rows;
-}
+};
 
 export default pool;

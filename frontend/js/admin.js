@@ -4,6 +4,7 @@
  */
 
 import { initCharts, updateChart } from './charts.js';
+import { showToast } from './core-interactions.js';
 
 // State
 let currentTab = 'analytics';

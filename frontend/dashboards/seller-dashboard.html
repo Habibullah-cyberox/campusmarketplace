@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Seller Dashboard - Uttara University Campus Marketplace">
+  <meta name="theme-color" content="#8b3dff">
+  <title>Seller Dashboard | Uttara University Campus Marketplace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/chat-search.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏪</text></svg>">
+</head>
+<body>
+  <div class="mesh-gradient" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar-inner">
+      <a href="../index.html" class="navbar-brand" aria-label="Uttara University Campus Marketplace Home">
+        <span class="navbar-brand-icon"><i class="fa-solid fa-store"></i></span>
+        <span>CampusMart</span>
+      </a>
+
+      <nav class="navbar-menu" id="navbar-menu" role="navigation" aria-label="Main navigation">
+        <ul class="navbar-menu">
+          <li class="navbar-item"><a href="../index.html" class="navbar-link"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li class="navbar-item has-dropdown">
+            <a href="../pages/listings.html" class="navbar-link"><i class="fa-solid fa-list"></i> Listings <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="mega-dropdown" role="menu">
+              <div class="mega-dropdown-grid">
+                <a href="../pages/listings.html?category=books-textbooks" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-book"></i><span>Books & Textbooks</span></a>
+                <a href="../pages/listings.html?category=electronics" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-laptop"></i><span>Electronics</span></a>
+                <a href="../pages/listings.html?category=notes-study-materials" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-file-alt"></i><span>Notes & Study Materials</span></a>
+                <a href="../pages/listings.html?category=furniture" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-couch"></i><span>Furniture</span></a>
+                <a href="../pages/listings.html?category=clothing-accessories" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-tshirt"></i><span>Clothing & Accessories</span></a>
+                <a href="../pages/listings.html?category=stationery" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-pen"></i><span>Stationery</span></a>
+                <a href="../pages/listings.html?category=lab-equipment" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-flask"></i><span>Lab Equipment</span></a>
+                <a href="../pages/listings.html?category=services" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-concierge-bell"></i><span>Services</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="navbar-item"><a href="../pages/listings.html" class="navbar-link"><i class="fa-solid fa-tags"></i> Categories</a></li>
+          <li class="navbar-item"><a href="../pages/listings.html" class="navbar-link"><i class="fa-solid fa-building-columns"></i> Departments</a></li>
+          <li class="navbar-item"><a href="#" class="navbar-link"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+          <li class="navbar-item"><a href="#" class="navbar-link"><i class="fa-solid fa-file-lines"></i> Pages</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar-actions">
+        <button class="navbar-action-btn" id="search-toggle" aria-label="Open search" aria-expanded="false"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"><i class="fa-solid fa-sun sun-icon"></i><i class="fa-solid fa-moon moon-icon"></i></button>
+        <a href="buyer-dashboard.html?tab=cart" class="navbar-action-btn" aria-label="Shopping cart"><i class="fa-solid fa-cart-shopping"></i><span class="navbar-badge" id="cart-count">0</span></a>
+        <a href="buyer-dashboard.html?tab=notifications" class="navbar-action-btn" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span class="navbar-badge" id="notification-count">3</span></a>
+        <a href="seller-dashboard.html?tab=add-listing" class="btn btn-primary btn-text" aria-label="Add new listing"><i class="fa-solid fa-plus"></i><span>Add Listing</span></a>
+        <div class="auth-buttons hidden" id="auth-buttons"><a href="../pages/auth.html?mode=login" class="btn btn-ghost btn-sm">Login</a><a href="../pages/auth.html?mode=register" class="btn btn-primary btn-sm">Register</a></div>
+        <div class="user-menu" id="user-menu">
+          <button class="navbar-action-btn avatar-btn" id="avatar-btn" aria-label="User menu" aria-expanded="false" aria-haspopup="true"><div class="avatar" id="user-avatar">AH</div></button>
+          <div class="mega-dropdown user-dropdown" id="user-dropdown" role="menu">
+            <a href="buyer-dashboard.html" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-gauge-high"></i><span>Buyer Dashboard</span></a>
+            <a href="seller-dashboard.html" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-store"></i><span>Seller Dashboard</span></a>
+            <hr style="grid-column: 1/-1; border-color: var(--color-border-light); margin: var(--space-2) 0;">
+            <a href="../pages/auth.html?mode=profile" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-user"></i><span>Profile Settings</span></a>
+            <button id="logout-btn" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start; background: none; border: none; cursor: pointer; width: 100%; color: var(--color-accent-red);"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
+          </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navbar-menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+    <div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+      <div class="container">
+        <div class="dashboard-header-content">
+          <div class="dashboard-welcome">
+            <h1 class="dashboard-title">Welcome back, <span id="user-name">Ahmed</span>!</h1>
+            <p class="dashboard-subtitle">Manage your store and track your sales</p>
+          </div>
+          <div class="role-badge seller">
+            <i class="fa-solid fa-store"></i>
+            <span>Seller Mode</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+      <!-- Sidebar Navigation -->
+      <aside class="dashboard-sidebar" id="dashboard-sidebar" aria-label="Dashboard navigation">
+        <nav class="sidebar-nav">
+          <ul class="nav-list" role="list">
+            <li class="nav-section">
+              <span class="nav-section-title">Seller Dashboard</span>
+            </li>
+            <li>
+              <a href="#overview" class="nav-link active" data-tab="overview">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>Overview</span>
+              </a>
+            </li>
+            <li>
+              <a href="#listings" class="nav-link" data-tab="listings">
+                <i class="fa-solid fa-box"></i>
+                <span>My Listings</span>
+                <span class="nav-badge">8</span>
+              </a>
+            </li>
+            <li>
+              <a href="#add-listing" class="nav-link" data-tab="add-listing">
+                <i class="fa-solid fa-plus"></i>
+                <span>Add New Product</span>
+              </a>
+            </li>
+            <li>
+              <a href="#seller-orders" class="nav-link" data-tab="seller-orders">
+                <i class="fa-solid fa-receipt"></i>
+                <span>Orders Received</span>
+                <span class="nav-badge">2</span>
+              </a>
+            </li>
+            <li>
+              <a href="#earnings" class="nav-link" data-tab="earnings">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Earnings & Analytics</span>
+              </a>
+            </li>
+            <li>
+              <a href="#reviews" class="nav-link" data-tab="reviews">
+                <i class="fa-solid fa-star"></i>
+                <span>Customer Reviews</span>
+              </a>
+            </li>
+            <li>
+              <a href="#messages" class="nav-link" data-tab="messages">
+                <i class="fa-solid fa-message"></i>
+                <span>Buyer Messages</span>
+                <span class="nav-badge">2</span>
+              </a>
+            </li>
+            <li>
+              <a href="#notifications" class="nav-link" data-tab="notifications">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notifications</span>
+                <span class="nav-badge">3</span>
+              </a>
+            </li>
+            <li class="nav-section">
+              <span class="nav-section-title">Store</span>
+            </li>
+            <li>
+              <a href="#store-profile" class="nav-link" data-tab="store-profile">
+                <i class="fa-solid fa-store"></i>
+                <span>Store Profile</span>
+              </a>
+            </li>
+            <li class="nav-section">
+              <span class="nav-section-title">Account</span>
+            </li>
+            <li>
+              <a href="#profile" class="nav-link" data-tab="profile">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile Settings</span>
+              </a>
+            </li>
+            <li>
+              <a href="#security" class="nav-link" data-tab="security">
+                <i class="fa-solid fa-shield"></i>
+                <span>Security</span>
+              </a>
+            </li>
+            <li>
+              <a href="#settings" class="nav-link" data-tab="settings">
+                <i class="fa-solid fa-gear"></i>
+                <span>Seller Settings</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="dashboard-main">
+        <!-- Seller Overview Tab -->
+        <section class="tab-panel active" id="overview" role="tabpanel" aria-labelledby="overview-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">Seller Overview</h2>
+            <p class="panel-subtitle">Track your sales performance and listings</p>
+          </div>
+
+          <div class="stat-cards-grid">
+            <article class="stat-card-3d glass-card" data-tilt>
+              <div class="stat-icon-wrapper">
+                <div class="stat-icon-3d"><i class="fa-solid fa-box"></i></div>
+                <div class="stat-ring" data-progress="65"></div>
+              </div>
+              <div class="stat-content">
+                <span class="stat-value" data-target="8">0</span>
+                <span class="stat-label">Active Listings</span>
+                <span class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> 2 this week</span>
+              </div>
+            </article>
+
+            <article class="stat-card-3d glass-card" data-tilt>
+              <div class="stat-icon-wrapper">
+                <div class="stat-icon-3d"><i class="fa-solid fa-check-double"></i></div>
+                <div class="stat-ring" data-progress="40"></div>
+              </div>
+              <div class="stat-content">
+                <span class="stat-value" data-target="12">0</span>
+                <span class="stat-label">Total Sales</span>
+                <span class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> 3 this month</span>
+              </div>
+            </article>
+
+            <article class="stat-card-3d glass-card" data-tilt>
+              <div class="stat-icon-wrapper">
+                <div class="stat-icon-3d"><i class="fa-solid fa-money-bill-wave"></i></div>
+                <div class="stat-ring" data-progress="75"></div>
+              </div>
+              <div class="stat-content">
+                <span class="stat-value" data-target="45800" data-suffix="৳">0</span>
+                <span class="stat-label">Total Earnings</span>
+                <span class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> 25% vs last month</span>
+              </div>
+            </article>
+
+            <article class="stat-card-3d glass-card" data-tilt>
+              <div class="stat-icon-wrapper">
+                <div class="stat-icon-3d"><i class="fa-solid fa-eye"></i></div>
+                <div class="stat-ring" data-progress="30"></div>
+              </div>
+              <div class="stat-content">
+                <span class="stat-value" data-target="1450">0</span>
+                <span class="stat-label">Total Views</span>
+                <span class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> 12% this week</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="dashboard-section">
+            <h3 class="section-title">Quick Actions</h3>
+            <div class="quick-actions-grid">
+              <a href="#add-listing" class="quick-action-btn glass-card primary" data-tab="add-listing">
+                <div class="action-icon"><i class="fa-solid fa-plus"></i></div>
+                <span>Add New Listing</span>
+              </a>
+              <a href="#listings" class="quick-action-btn glass-card" data-tab="listings">
+                <div class="action-icon"><i class="fa-solid fa-box"></i></div>
+                <span>Manage Listings</span>
+                <span class="action-badge">8</span>
+              </a>
+              <a href="#seller-orders" class="quick-action-btn glass-card" data-tab="seller-orders">
+                <div class="action-icon"><i class="fa-solid fa-receipt"></i></div>
+                <span>Orders Received</span>
+                <span class="action-badge">2</span>
+              </a>
+              <a href="#earnings" class="quick-action-btn glass-card" data-tab="earnings">
+                <div class="action-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <span>View Analytics</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="dashboard-section">
+            <h3 class="section-title">Recent Orders</h3>
+            <div class="orders-list" id="recent-seller-orders"></div>
+          </div>
+        </section>
+
+        <!-- My Listings Tab -->
+        <section class="tab-panel" id="listings" role="tabpanel" aria-labelledby="listings-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">My Listings</h2>
+            <p class="panel-subtitle">Manage your active and past listings</p>
+          </div>
+
+          <div class="listings-toolbar">
+            <div class="filter-buttons" role="group" aria-label="Filter listings">
+              <button class="listing-filter-btn active" data-filter="all">All <span class="filter-count">8</span></button>
+              <button class="listing-filter-btn" data-filter="published">Published <span class="filter-count">5</span></button>
+              <button class="listing-filter-btn" data-filter="pending">Pending <span class="filter-count">1</span></button>
+              <button class="listing-filter-btn" data-filter="sold">Sold <span class="filter-count">1</span></button>
+              <button class="listing-filter-btn" data-filter="rejected">Rejected <span class="filter-count">1</span></button>
+              <button class="listing-filter-btn" data-filter="expired">Expired <span class="filter-count">1</span></button>
+            </div>
+            <a href="#add-listing" class="btn btn-primary" data-tab="add-listing"><i class="fa-solid fa-plus"></i> Add Listing</a>
+          </div>
+
+          <div id="listings-table-container"></div>
+        </section>
+
+        <!-- Add/Edit Listing Tab -->
+        <section class="tab-panel" id="add-listing" role="tabpanel" aria-labelledby="add-listing-tab">
+          <div class="panel-header">
+            <h2 class="panel-title" id="add-listing-form-title">Add New Listing</h2>
+            <p class="panel-subtitle">Create a new listing to start selling</p>
+          </div>
+
+          <form class="settings-form" id="add-listing-form" enctype="multipart/form-data">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Title *</label>
+                <input type="text" class="form-input" id="listing-title" placeholder="e.g., MacBook Air M1 2020 - 8GB/256GB" required maxlength="200">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Category *</label>
+                <select class="form-select" id="listing-category" required>
+                  <option value="">Select Category</option>
+                  <option value="books-textbooks">Books & Textbooks</option>
+                  <option value="electronics">Electronics</option>
+                  <option value="laptops-accessories">Laptops & Accessories</option>
+                  <option value="calculators">Calculators</option>
+                  <option value="stationery">Stationery</option>
+                  <option value="fashion-clothing">Fashion & Clothing</option>
+                  <option value="furniture">Furniture</option>
+                  <option value="hostel-essentials">Hostel Essentials</option>
+                  <option value="sports-equipment">Sports Equipment</option>
+                  <option value="bicycles">Bicycles</option>
+                  <option value="lab-equipment">Lab Equipment</option>
+                  <option value="art-crafts">Art & Crafts</option>
+                  <option value="other">Other Products</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Price (৳) *</label>
+                <input type="number" class="form-input" id="listing-price" placeholder="0" min="0" step="10" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Original Price (৳)</label>
+                <input type="number" class="form-input" id="listing-original-price" placeholder="Optional" min="0" step="10">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Condition *</label>
+                <select class="form-select" id="listing-condition" required>
+                  <option value="new">New</option>
+                  <option value="like_new">Like New</option>
+                  <option value="good" selected>Good</option>
+                  <option value="fair">Fair</option>
+                  <option value="poor">Poor</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Department *</label>
+                <select class="form-select" id="listing-department" required>
+                  <option value="">Select Department</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Electrical Engineering">Electrical Engineering</option>
+                  <option value="Business Administration">Business Administration</option>
+                  <option value="Pharmacy">Pharmacy</option>
+                  <option value="Civil Engineering">Civil Engineering</option>
+                  <option value="Mechanical Engineering">Mechanical Engineering</option>
+                  <option value="Architecture">Architecture</option>
+                  <option value="Economics">Economics</option>
+                  <option value="English">English</option>
+                  <option value="Law">Law</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Description *</label>
+              <textarea class="form-input form-textarea" id="listing-description" rows="6" placeholder="Describe your item in detail... Include condition, specifications, what's included, reason for selling, preferred meeting location." required maxlength="5000"></textarea>
+              <div class="form-hint"><span id="description-count">0</span>/5000 characters</div>
+            </div>
+
+            <!-- Image Upload -->
+            <div class="form-group">
+              <label class="form-label">Images * (Max 10, 5MB each)</label>
+              <div class="image-dropzone" id="image-dropzone">
+                <div class="dropzone-content">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                  <span>Drag & drop images here, or click to browse</span>
+                  <small>First image will be the primary image</small>
+                </div>
+                <input type="file" id="image-upload-input" accept="image/*" multiple hidden>
+              </div>
+              <div class="image-previews" id="image-previews"></div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="preference-toggle" style="flex-direction: row; padding: var(--space-3);">
+                  <input type="checkbox" id="listing-negotiable" checked>
+                  <span class="preference-info" style="flex: 1;">
+                    <span>Negotiable Price</span>
+                    <small>Allow buyers to negotiate the price</small>
+                  </span>
+                </label>
+              </div>
+              <div class="form-group">
+                <label class="preference-toggle" style="flex-direction: row; padding: var(--space-3);">
+                  <input type="checkbox" id="listing-featured">
+                  <span class="preference-info" style="flex: 1;">
+                    <span>Featured Listing (৳100)</span>
+                    <small>Boost visibility in search results</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" onclick="resetListingForm()"><i class="fa-solid fa-xmark"></i> Cancel</button>
+              <button type="submit" class="btn btn-primary" id="submit-listing-btn"><i class="fa-solid fa-plus"></i> Create Listing</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Orders Received Tab -->
+        <section class="tab-panel" id="seller-orders" role="tabpanel" aria-labelledby="seller-orders-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">Orders Received</h2>
+            <p class="panel-subtitle">Manage orders from buyers</p>
+          </div>
+
+          <div class="orders-filters">
+            <select class="form-select" id="seller-order-status-filter" style="width: auto;">
+              <option value="all">All Orders</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="processing">Processing</option>
+              <option value="shipped">Shipped</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <div class="orders-list" id="seller-orders-list"></div>
+        </section>
+
+        <!-- Earnings Tab -->
+        <section class="tab-panel" id="earnings" role="tabpanel" aria-labelledby="earnings-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">Earnings Analytics</h2>
+            <p class="panel-subtitle">Track your sales performance and revenue</p>
+          </div>
+
+          <div class="period-selector" role="group" aria-label="Time period">
+            <button class="period-btn active" data-period="daily">Daily</button>
+            <button class="period-btn" data-period="weekly">Weekly</button>
+            <button class="period-btn" data-period="monthly">Monthly</button>
+          </div>
+
+          <div class="stat-cards-grid" style="margin-bottom: var(--space-8);">
+            <article class="stat-card-3d glass-card" data-tilt>
+              <div class="stat-icon-wrapper">
+                <div class="stat-icon-3d"><i class="fa-solid fa-chart-line"></i></div>
+                <div class="stat-ring" data-progress="65"></div>
+              </div>
+              <div class="stat-content">
+                <span class="stat-value" data-target="22" data-suffix="">0</span>
+                <span class="stat-label">Total Sales (Nov)</span>
+                <span class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> 37% vs Oct</span>
+              </div>
+            </article>
+            <article class="stat-card-3d glass-card" data-tilt>
+              <div class="stat-icon-wrapper">
+                <div class="stat-icon-3d"><i class="fa-solid fa-money-bill-wave"></i></div>
+                <div class="stat-ring" data-progress="75"></div>
+              </div>
+              <div class="stat-content">
+                <span class="stat-value" data-target="45800" data-suffix="৳">0</span>
+                <span class="stat-label">Revenue (Nov)</span>
+                <span class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> 43% vs Oct</span>
+              </div>
+            </article>
+            <article class="stat-card-3d glass-card" data-tilt>
+              <div class="stat-icon-wrapper">
+                <div class="stat-icon-3d"><i class="fa-solid fa-eye"></i></div>
+                <div class="stat-ring" data-progress="50"></div>
+              </div>
+              <div class="stat-content">
+                <span class="stat-value" data-target="1450">0</span>
+                <span class="stat-label">Listing Views (Nov)</span>
+                <span class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> 21% vs Oct</span>
+              </div>
+            </article>
+            <article class="stat-card-3d glass-card" data-tilt>
+              <div class="stat-icon-wrapper">
+                <div class="stat-icon-3d"><i class="fa-solid fa-star"></i></div>
+                <div class="stat-ring" data-progress="80"></div>
+              </div>
+              <div class="stat-content">
+                <span class="stat-value" data-target="4.8">0</span>
+                <span class="stat-label">Avg Rating</span>
+                <span class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> 0.2 vs Oct</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="charts-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6);">
+            <div class="chart-container glass-card" style="padding: var(--space-6);">
+              <canvas id="sales-chart" height="300"></canvas>
+            </div>
+            <div class="chart-container glass-card" style="padding: var(--space-6);">
+              <canvas id="revenue-chart" height="300"></canvas>
+            </div>
+            <div class="chart-container glass-card" style="padding: var(--space-6);">
+              <canvas id="views-chart" height="300"></canvas>
+            </div>
+            <div class="chart-container glass-card" style="padding: var(--space-6);">
+              <canvas id="top-products-chart" height="300"></canvas>
+            </div>
+          </div>
+
+          <div class="dashboard-section">
+            <h3 class="section-title">Top Performing Products</h3>
+            <div class="top-products-table">
+              <div class="table-responsive">
+                <table class="listings-table">
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>Sales</th>
+                      <th>Revenue</th>
+                      <th>Views</th>
+                      <th>Conversion</th>
+                    </tr>
+                  </thead>
+                  <tbody id="top-products-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Reviews Tab -->
+        <section class="tab-panel" id="reviews" role="tabpanel" aria-labelledby="reviews-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">Reviews & Ratings</h2>
+            <p class="panel-subtitle">Manage and respond to buyer reviews</p>
+          </div>
+
+          <div class="reviews-summary" style="margin-bottom: var(--space-6);">
+            <div class="overall-rating" style="min-width: auto;">
+              <span class="rating-number">4.8</span>
+              <div class="rating-stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+              </div>
+              <span class="rating-count">23 reviews</span>
+            </div>
+            <div class="rating-bars" style="max-width: 400px;">
+              <div class="rating-bar"><span class="bar-label">5</span><div class="bar-track"><div class="bar-fill" style="width: 65%"></div></div><span class="bar-count">15</span></div>
+              <div class="rating-bar"><span class="bar-label">4</span><div class="bar-track"><div class="bar-fill" style="width: 26%"></div></div><span class="bar-count">6</span></div>
+              <div class="rating-bar"><span class="bar-label">3</span><div class="bar-track"><div class="bar-fill" style="width: 9%"></div></div><span class="bar-count">2</span></div>
+            </div>
+          </div>
+
+          <div class="reviews-list" id="seller-reviews-list"></div>
+        </section>
+
+        <!-- Buyer Messages Tab -->
+        <section class="tab-panel" id="messages" role="tabpanel" aria-labelledby="messages-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">Buyer Messages</h2>
+            <p class="panel-subtitle">Chat with potential buyers</p>
+          </div>
+
+          <div class="messages-layout">
+            <div class="conversations-list" id="seller-conversations-list"></div>
+            <div class="chat-area" id="seller-chat-area">
+              <div class="chat-placeholder">
+                <div class="placeholder-icon"><i class="fa-solid fa-message"></i></div>
+                <h3>Select a conversation</h3>
+                <p>Choose a chat from the left to start messaging</p>
+              </div>
+              <div class="chat-active hidden" id="seller-chat-active">
+                <div class="chat-header">
+                  <div class="chat-partner">
+                    <img src="" alt="" class="avatar" id="seller-chat-partner-avatar">
+                    <div>
+                      <span id="seller-chat-partner-name"></span>
+                      <small id="seller-chat-partner-listing"></small>
+                    </div>
+                  </div>
+                  <button class="btn btn-ghost btn-icon btn-sm" id="seller-chat-close"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="chat-messages" id="seller-chat-messages"></div>
+                <form class="chat-input-form" id="seller-chat-input-form">
+                  <input type="text" class="form-input" id="seller-chat-input" placeholder="Type a message...">
+                  <button type="submit" class="btn btn-primary btn-icon"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Notifications Tab -->
+        <section class="tab-panel" id="notifications" role="tabpanel" aria-labelledby="notifications-tab">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Notifications</h2>
+              <p class="panel-subtitle">Stay updated with your account activity</p>
+            </div>
+            <div class="notifications-actions">
+              <button class="btn btn-ghost btn-sm" id="seller-mark-all-read"><i class="fa-solid fa-check-double"></i> Mark All Read</button>
+              <button class="btn btn-ghost btn-sm" id="seller-clear-notifications"><i class="fa-solid fa-trash"></i> Clear All</button>
+            </div>
+          </div>
+          <div class="notifications-list" id="seller-notifications-list"></div>
+        </section>
+
+        <!-- Store Profile Tab -->
+        <section class="tab-panel" id="store-profile" role="tabpanel" aria-labelledby="store-profile-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">Store Profile</h2>
+            <p class="panel-subtitle">Customize your seller storefront</p>
+          </div>
+
+          <div class="settings-layout">
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Store Information</h3>
+              <form class="settings-form" id="store-profile-form">
+                <div class="form-group">
+                  <label class="form-label">Store Name *</label>
+                  <input type="text" class="form-input" id="store-name" placeholder="Ahmed's Tech Store" required maxlength="100">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Store Description *</label>
+                  <textarea class="form-textarea" id="store-description" rows="4" placeholder="Tell buyers about your store, what you sell, and your policies..." maxlength="2000" required></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Store Logo</label>
+                    <div class="photo-upload">
+                      <div class="photo-preview">
+                        <img src="https://ui-avatars.com/api/?name=Ahmed's+Tech+Store&background=8b3dff&color=fff&size=120" alt="Store Logo" id="store-logo-preview">
+                      </div>
+                      <label class="btn btn-secondary btn-sm">
+                        <i class="fa-solid fa-camera"></i> Upload Logo
+                        <input type="file" accept="image/*" id="store-logo-input" hidden>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Store Banner</label>
+                    <div class="photo-upload">
+                      <div class="photo-preview" style="width: 200px; height: 80px; border-radius: var(--radius-md);">
+                        <img src="https://picsum.photos/400/150?random=1" alt="Store Banner" id="store-banner-preview" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-md);">
+                      </div>
+                      <label class="btn btn-secondary btn-sm">
+                        <i class="fa-solid fa-image"></i> Upload Banner
+                        <input type="file" accept="image/*" id="store-banner-input" hidden>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Store Policies</label>
+                  <textarea class="form-textarea" id="store-policies" rows="4" placeholder="Return policy, warranty info, meeting preferences, etc." maxlength="3000"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Store Profile</button>
+              </form>
+            </div>
+
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Social Links</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Facebook</label>
+                  <input type="url" class="form-input" id="store-facebook" placeholder="https://facebook.com/yourstore">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Instagram</label>
+                  <input type="url" class="form-input" id="store-instagram" placeholder="https://instagram.com/yourstore">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">WhatsApp</label>
+                  <input type="tel" class="form-input" id="store-whatsapp" placeholder="+8801XXXXXXXXX">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Website</label>
+                  <input type="url" class="form-input" id="store-website" placeholder="https://yourstore.com">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Profile Settings Tab -->
+        <section class="tab-panel" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">Profile Settings</h2>
+            <p class="panel-subtitle">Manage your personal information</p>
+          </div>
+
+          <div class="settings-layout">
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Profile Information</h3>
+              <form class="settings-form" id="seller-profile-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="seller-profile-name" value="Ahmed Hassan">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">University ID</label>
+                    <input type="text" class="form-input" id="seller-profile-university-id" value="STU2024001" readonly>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="seller-profile-email" value="ahmed.hassan@uttarauniversity.edu.bd" readonly>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Phone</label>
+                    <input type="tel" class="form-input" id="seller-profile-phone" value="+8801912345678">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Department</label>
+                  <select class="form-select" id="seller-profile-department">
+                    <option value="Computer Science" selected>Computer Science</option>
+                    <option value="Electrical Engineering">Electrical Engineering</option>
+                    <option value="Business Administration">Business Administration</option>
+                    <option value="Pharmacy">Pharmacy</option>
+                    <option value="Civil Engineering">Civil Engineering</option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                    <option value="Architecture">Architecture</option>
+                    <option value="Economics">Economics</option>
+                    <option value="English">English</option>
+                    <option value="Law">Law</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Profile Photo</label>
+                  <div class="photo-upload">
+                    <div class="photo-preview">
+                      <img src="https://ui-avatars.com/api/?name=Ahmed+Hassan&background=8b3dff&color=fff&size=120" alt="Profile" id="seller-profile-photo-preview">
+                    </div>
+                    <label class="btn btn-secondary btn-sm">
+                      <i class="fa-solid fa-camera"></i> Change Photo
+                      <input type="file" accept="image/*" id="seller-profile-photo-input" hidden>
+                    </label>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+              </form>
+            </div>
+
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Preferences</h3>
+              <div class="preference-toggle">
+                <div class="preference-info">
+                  <span>Email Notifications</span>
+                  <small>Receive email updates for orders, messages, and promotions</small>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="seller-pref-email" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="preference-toggle">
+                <div class="preference-info">
+                  <span>Push Notifications</span>
+                  <small>Get browser notifications for new messages and updates</small>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="seller-pref-push" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="preference-toggle">
+                <div class="preference-info">
+                  <span>Show Online Status</span>
+                  <small>Let buyers see when you're active</small>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="seller-pref-online" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Security Tab -->
+        <section class="tab-panel" id="security" role="tabpanel" aria-labelledby="security-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">Security</h2>
+            <p class="panel-subtitle">Manage your account security settings</p>
+          </div>
+
+          <div class="settings-layout">
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Change Password</h3>
+              <form class="settings-form" id="seller-password-form">
+                <div class="form-group">
+                  <label class="form-label">Current Password</label>
+                  <div class="password-input-wrapper">
+                    <input type="password" class="form-input" id="seller-current-password" placeholder="Enter current password">
+                    <button type="button" class="password-toggle" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">New Password</label>
+                  <div class="password-input-wrapper">
+                    <input type="password" class="form-input" id="seller-new-password" placeholder="Enter new password">
+                    <button type="button" class="password-toggle" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+                  </div>
+                  <div class="password-strength" id="seller-password-strength">
+                    <div class="strength-bar"><div class="strength-fill" id="seller-strength-fill"></div></div>
+                    <span class="strength-text" id="seller-strength-text">Password strength</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Confirm New Password</label>
+                  <input type="password" class="form-input" id="seller-confirm-password" placeholder="Confirm new password">
+                </div>
+                <button type="submit" class="btn btn-primary">Update Password</button>
+              </form>
+            </div>
+
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Active Sessions</h3>
+              <div class="sessions-list" id="seller-sessions-list">
+                <div class="session-item current">
+                  <div class="session-info">
+                    <div class="session-device"><i class="fa-solid fa-desktop"></i> Windows 11 - Chrome</div>
+                    <div class="session-meta">Current session · Dhaka, Bangladesh · Active now</div>
+                  </div>
+                  <span class="badge badge-primary">Current</span>
+                </div>
+                <div class="session-item">
+                  <div class="session-info">
+                    <div class="session-device"><i class="fa-solid fa-mobile"></i> Android - Chrome</div>
+                    <div class="session-meta">Dhaka, Bangladesh · 2 hours ago</div>
+                  </div>
+                  <button class="btn btn-ghost btn-sm btn-icon" aria-label="Revoke session"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+              </div>
+              <button class="btn btn-outline w-full" id="seller-revoke-all-sessions"><i class="fa-solid fa-right-from-bracket"></i> Revoke All Other Sessions</button>
+            </div>
+
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Two-Factor Authentication</h3>
+              <p class="settings-description">Add an extra layer of security to your account</p>
+              <div class="preference-toggle">
+                <div class="preference-info">
+                  <span>Enable 2FA</span>
+                  <small>Require OTP code on login from new devices</small>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="seller-pref-2fa">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="seller-setup-2fa" style="margin-top: var(--space-3);"><i class="fa-solid fa-qrcode"></i> Setup Authenticator App</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Seller Settings Tab -->
+        <section class="tab-panel" id="settings" role="tabpanel" aria-labelledby="settings-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">Seller Settings</h2>
+            <p class="panel-subtitle">Configure your selling preferences</p>
+          </div>
+
+          <div class="settings-layout">
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Selling Preferences</h3>
+              <div class="preference-toggle">
+                <div class="preference-info">
+                  <span>Auto-accept orders</span>
+                  <small>Automatically confirm new orders without manual approval</small>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="seller-auto-accept">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="preference-toggle">
+                <div class="preference-info">
+                  <span>Allow price negotiation</span>
+                  <small>Let buyers send offers on your listings</small>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="seller-allow-negotiation" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="preference-toggle">
+                <div class="preference-info">
+                  <span>Vacation mode</span>
+                  <small>Temporarily hide all listings and pause selling</small>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="seller-vacation-mode">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Payment Settings</h3>
+              <div class="form-group">
+                <label class="form-label">Preferred Payment Methods</label>
+                <div class="payment-options">
+                  <label class="payment-pref-option">
+                    <input type="checkbox" name="payment_methods" value="cod" checked>
+                    <span>Cash on Delivery</span>
+                  </label>
+                  <label class="payment-pref-option">
+                    <input type="checkbox" name="payment_methods" value="bkash" checked>
+                    <span>bKash</span>
+                  </label>
+                  <label class="payment-pref-option">
+                    <input type="checkbox" name="payment_methods" value="nagad" checked>
+                    <span>Nagad</span>
+                  </label>
+                  <label class="payment-pref-option">
+                    <input type="checkbox" name="payment_methods" value="bank">
+                    <span>Bank Transfer</span>
+                  </label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">bKash Number</label>
+                <input type="tel" class="form-input" id="seller-bkash" placeholder="+8801XXXXXXXXX">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nagad Number</label>
+                <input type="tel" class="form-input" id="seller-nagad" placeholder="+8801XXXXXXXXX">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Bank Account Details</label>
+                <textarea class="form-textarea" id="seller-bank" rows="3" placeholder="Bank name, account number, routing number..."></textarea>
+              </div>
+            </div>
+
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Danger Zone</h3>
+              <p class="settings-description">Irreversible actions</p>
+              <div class="danger-actions">
+                <div>
+                  <h4>Deactivate Seller Account</h4>
+                  <p>Temporarily disable your seller profile. Your listings will be hidden but saved.</p>
+                  <button class="btn btn-outline" id="deactivate-seller">Deactivate Seller</button>
+                </div>
+                <div>
+                  <h4>Delete All Listings</h4>
+                  <p>Permanently remove all your listings. This cannot be undone.</p>
+                  <button class="btn btn-danger" id="delete-all-listings">Delete All Listings</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-wave" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-logo"><i class="fa-solid fa-store"></i> CampusMart</a>
+          <p class="footer-description">Uttara University's exclusive marketplace for students and teachers.</p>
+        </div>
+        <div class="footer-links-column"><h3 class="footer-title">Quick Links</h3><ul class="footer-links"><li><a href="../pages/listings.html">All Listings</a></li><li><a href="../pages/listings.html">Categories</a></li></ul></div>
+        <div class="footer-links-column"><h3 class="footer-title">Support</h3><ul class="footer-links"><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li></ul></div>
+        <div class="footer-links-column"><h3 class="footer-title">Legal</h3><ul class="footer-links"><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p class="footer-copyright">&copy; 2024 Uttara University Campus Marketplace. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <!-- CDN Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Custom Scripts -->
+  <script type="module" src="../js/core-interactions.js"></script>
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/dashboard.js"></script>
+  <script type="module" src="../js/chat.js"></script>
+  <script type="module" src="../js/search.js"></script>
+  <script type="module" src="../js/socket-client.js"></script>
+</body>
+</html>

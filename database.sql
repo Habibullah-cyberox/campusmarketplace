@@ -2,6 +2,7 @@
 -- Run this in phpMyAdmin after starting XAMPP MySQL
 -- Database: campus_marketplace
 
+
 CREATE DATABASE IF NOT EXISTS `campus_marketplace` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE `campus_marketplace`;
 
@@ -581,6 +582,10 @@ FROM `users` u
 WHERE u.`is_active` = TRUE;
 
 -- View: Conversation List with Last Message
+-- NOTE: `other_user_id` / `other_user_name` / `other_user_image` are
+-- computed in the application layer (pick the user who is NOT the current
+-- user). MySQL views cannot reference session/user variables, so both
+-- participants' info is exposed here.
 CREATE OR REPLACE VIEW `v_conversations` AS
 SELECT
     c.`id`,
@@ -593,18 +598,12 @@ SELECT
     l.`title` AS `listing_title`,
     l.`slug` AS `listing_slug`,
     li.`image_url` AS `listing_image`,
-    CASE
-        WHEN c.`user1_id` = @current_user_id THEN u2.`id`
-        ELSE u1.`id`
-    END AS `other_user_id`,
-    CASE
-        WHEN c.`user1_id` = @current_user_id THEN u2.`full_name`
-        ELSE u1.`full_name`
-    END AS `other_user_name`,
-    CASE
-        WHEN c.`user1_id` = @current_user_id THEN u2.`profile_image`
-        ELSE u1.`profile_image`
-    END AS `other_user_image`,
+    u1.`id` AS `user1_db_id`,
+    u1.`full_name` AS `user1_name`,
+    u1.`profile_image` AS `user1_image`,
+    u2.`id` AS `user2_db_id`,
+    u2.`full_name` AS `user2_name`,
+    u2.`profile_image` AS `user2_image`,
     m.`message` AS `last_message`,
     m.`message_type` AS `last_message_type`,
     m.`is_read` AS `last_message_read`
@@ -618,6 +617,8 @@ LEFT JOIN `messages` m ON c.`last_message_id` = m.`id`;
 -- ============================================
 -- STORED PROCEDURES
 -- ============================================
+-- NOTE: DELIMITER is required here and below. Without it, the client splits
+-- the script on every ';' inside the BEGIN ... END body and the CREATE fails.
 
 DELIMITER //
 
@@ -745,29 +746,32 @@ BEGIN
     LIMIT 20;
 END //
 
-DELIMITER ;
 
 -- ============================================
 -- TRIGGERS
 -- ============================================
 
-DELIMITER //
 
 -- Trigger: Update listing favorites_count on favorite insert
+DELIMITER //
 CREATE TRIGGER `trg_favorite_insert` AFTER INSERT ON `favorites`
 FOR EACH ROW
 BEGIN
     UPDATE `listings` SET `favorites_count` = `favorites_count` + 1 WHERE `id` = NEW.`listing_id`;
 END //
+DELIMITER ;
 
 -- Trigger: Update listing favorites_count on favorite delete
+DELIMITER //
 CREATE TRIGGER `trg_favorite_delete` AFTER DELETE ON `favorites`
 FOR EACH ROW
 BEGIN
     UPDATE `listings` SET `favorites_count` = `favorites_count` - 1 WHERE `id` = OLD.`listing_id`;
 END //
+DELIMITER ;
 
 -- Trigger: Update conversation unread counts on message insert
+DELIMITER //
 CREATE TRIGGER `trg_message_insert` AFTER INSERT ON `messages`
 FOR EACH ROW
 BEGIN
@@ -779,15 +783,9 @@ BEGIN
         `user2_unread_count` = CASE WHEN `user2_id` = NEW.`receiver_id` THEN `user2_unread_count` + 1 ELSE `user2_unread_count` END
     WHERE `id` = NEW.`conversation_id`;
 END //
+DELIMITER ;
 
--- Trigger: Update listing views_count
-CREATE TRIGGER `trg_listing_view` AFTER INSERT ON `listing_views`
-FOR EACH ROW
-BEGIN
-    UPDATE `listings` SET `views_count` = `views_count` + 1 WHERE `id` = NEW.`listing_id`;
-END //
-
--- Note: Create listing_views table if needed for tracking views
+-- Note: Create listing_views table for tracking views (created before triggers)
 CREATE TABLE IF NOT EXISTS `listing_views` (
     `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     `listing_id` BIGINT UNSIGNED NOT NULL,
@@ -802,6 +800,13 @@ CREATE TABLE IF NOT EXISTS `listing_views` (
     FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Trigger: Update listing views_count
+DELIMITER //
+CREATE TRIGGER `trg_listing_view` AFTER INSERT ON `listing_views`
+FOR EACH ROW
+BEGIN
+    UPDATE `listings` SET `views_count` = `views_count` + 1 WHERE `id` = NEW.`listing_id`;
+END //
 DELIMITER ;
 
 -- ============================================

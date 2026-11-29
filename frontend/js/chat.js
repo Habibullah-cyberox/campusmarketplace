@@ -3,6 +3,7 @@
  */
 
 import socketClient from './socket-client.js';
+import { showToast } from './core-interactions.js';
 
 // State
 let currentConversationId = null;

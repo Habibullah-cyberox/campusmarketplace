@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact CampusMart - Get in touch with the Uttara University Campus Marketplace team.">
+  <meta name="theme-color" content="#8b3dff">
+  <title>Contact Us | Uttara University Campus Marketplace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏪</text></svg>">
+  <style>
+    .contact-page {
+      padding: var(--space-16) var(--container-padding);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: var(--space-12);
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .contact-card {
+      background: var(--color-bg-glass);
+      backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      display: flex;
+      gap: var(--space-4);
+      transition: all var(--transition-base);
+    }
+
+    .contact-card:hover {
+      border-color: var(--color-border-medium);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .contact-icon {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-primary-gradient);
+      border-radius: var(--radius-lg);
+      color: white;
+      font-size: var(--text-xl);
+    }
+
+    .contact-details h3 {
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-1);
+    }
+
+    .contact-details p {
+      color: var(--color-text-secondary);
+      font-size: var(--text-sm);
+      line-height: var(--line-height-relaxed);
+    }
+
+    .contact-details a {
+      color: var(--color-primary-start);
+      text-decoration: none;
+      font-weight: var(--font-medium);
+    }
+
+    .contact-details a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-form-card {
+      background: var(--color-bg-glass);
+      backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+    }
+
+    .form-header {
+      margin-bottom: var(--space-8);
+    }
+
+    .form-header h2 {
+      font-size: var(--text-2xl);
+      margin-bottom: var(--space-2);
+    }
+
+    .form-header p {
+      color: var(--color-text-secondary);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .form-group {
+      margin-bottom: var(--space-5);
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: var(--space-2);
+      color: var(--color-text-primary);
+      font-size: var(--text-sm);
+      font-weight: var(--font-medium);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-lg);
+      background: var(--color-bg-tertiary);
+      color: var(--color-text-primary);
+      font-family: var(--font-primary);
+      font-size: var(--text-base);
+      box-sizing: border-box;
+      transition: all var(--transition-fast);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--color-primary-start);
+      box-shadow: 0 0 0 3px rgba(139, 61, 255, 0.1);
+      background: var(--color-bg-glass-strong);
+    }
+
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: var(--space-4);
+      border: none;
+      border-radius: var(--radius-xl);
+      background: var(--color-primary-gradient);
+      color: white;
+      font-family: var(--font-primary);
+      font-size: var(--text-lg);
+      font-weight: var(--font-semibold);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .form-status {
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-lg);
+      margin-top: var(--space-4);
+      font-size: var(--text-sm);
+      display: none;
+    }
+
+    .form-status.success {
+      background: rgba(34, 197, 94, 0.1);
+      color: var(--color-accent-green);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      display: block;
+    }
+
+    .form-status.error {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--color-accent-red);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      display: block;
+    }
+
+    .faq-section {
+      max-width: var(--container-max);
+      margin: var(--space-16) auto 0;
+      padding: 0 var(--container-padding);
+    }
+
+    .faq-accordion {
+      margin-top: var(--space-8);
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-form-card {
+        padding: var(--space-6);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mesh-gradient" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand" aria-label="Uttara University Campus Marketplace Home">
+        <span class="navbar-brand-icon"><i class="fa-solid fa-store"></i></span>
+        <span>CampusMart</span>
+      </a>
+
+      <nav class="navbar-menu" id="navbar-menu" role="navigation" aria-label="Main navigation">
+        <ul class="navbar-menu">
+          <li class="navbar-item"><a href="index.html" class="navbar-link"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li class="navbar-item has-dropdown">
+            <a href="listings.html" class="navbar-link"><i class="fa-solid fa-list"></i> Listings <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="mega-dropdown" role="menu">
+              <div class="mega-dropdown-grid">
+                <a href="listings.html?category=books-textbooks" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-book"></i><span>Books & Textbooks</span></a>
+                <a href="listings.html?category=electronics" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-laptop"></i><span>Electronics</span></a>
+                <a href="listings.html?category=notes-study-materials" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-file-alt"></i><span>Notes & Study Materials</span></a>
+                <a href="listings.html?category=furniture" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-couch"></i><span>Furniture</span></a>
+                <a href="listings.html?category=clothing-accessories" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-tshirt"></i><span>Clothing & Accessories</span></a>
+                <a href="listings.html?category=stationery" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-pen"></i><span>Stationery</span></a>
+                <a href="listings.html?category=lab-equipment" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-flask"></i><span>Lab Equipment</span></a>
+                <a href="listings.html?category=services" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-concierge-bell"></i><span>Services</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="navbar-item"><a href="listings.html" class="navbar-link"><i class="fa-solid fa-tags"></i> Categories</a></li>
+          <li class="navbar-item"><a href="listings.html" class="navbar-link"><i class="fa-solid fa-building-columns"></i> Departments</a></li>
+          <li class="navbar-item"><a href="#" class="navbar-link"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+          <li class="navbar-item"><a href="#" class="navbar-link"><i class="fa-solid fa-file-lines"></i> Pages</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar-actions">
+        <button class="navbar-action-btn" id="search-toggle" aria-label="Open search" aria-expanded="false"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"><i class="fa-solid fa-sun sun-icon"></i><i class="fa-solid fa-moon moon-icon"></i></button>
+        <a href="dashboard.html?tab=cart" class="navbar-action-btn" aria-label="Shopping cart"><i class="fa-solid fa-cart-shopping"></i><span class="navbar-badge" id="cart-count">0</span></a>
+        <a href="dashboard.html?tab=notifications" class="navbar-action-btn" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span class="navbar-badge" id="notification-count">3</span></a>
+        <a href="dashboard.html?tab=add-listing" class="btn btn-primary btn-text" aria-label="Add new listing"><i class="fa-solid fa-plus"></i><span>Add Listing</span></a>
+        <div class="auth-buttons" id="auth-buttons"><a href="auth.html?mode=login" class="btn btn-ghost btn-sm">Login</a><a href="auth.html?mode=register" class="btn btn-primary btn-sm">Register</a></div>
+        <div class="user-menu hidden" id="user-menu">
+          <button class="navbar-action-btn avatar-btn" id="avatar-btn" aria-label="User menu" aria-expanded="false" aria-haspopup="true"><div class="avatar" id="user-avatar">U</div></button>
+          <div class="mega-dropdown user-dropdown" id="user-dropdown" role="menu">
+            <a href="dashboard.html" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+            <a href="dashboard.html?tab=buyer" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-bag-shopping"></i><span>Buyer Dashboard</span></a>
+            <a href="dashboard.html?tab=seller" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-store"></i><span>Seller Dashboard</span></a>
+            <hr style="grid-column: 1/-1; border-color: var(--color-border-light); margin: var(--space-2) 0;">
+            <a href="auth.html?mode=profile" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-user"></i><span>Profile Settings</span></a>
+            <button id="logout-btn" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start; background: none; border: none; cursor: pointer; width: 100%; color: var(--color-accent-red);"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
+          </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navbar-menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+    <div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- Page Header -->
+    <section class="page-banner" aria-labelledby="page-title">
+      <div class="banner-background">
+        <div class="banner-shape shape-1"></div>
+        <div class="banner-shape shape-2"></div>
+        <div class="banner-shape shape-3"></div>
+      </div>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="breadcrumb-list">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li aria-current="page"><span>Contact Us</span></li>
+          </ol>
+        </nav>
+        <h1 class="page-title" id="page-title">Contact Us</h1>
+        <p class="page-subtitle">We'd love to hear from you. Get in touch with our team.</p>
+      </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="contact-page">
+      <div class="contact-grid">
+        <!-- Contact Info -->
+        <div class="contact-info">
+          <div class="contact-card" data-aos="fade-up">
+            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="contact-details">
+              <h3>Email Us</h3>
+              <p>For general inquiries, support, or partnerships</p>
+              <a href="mailto:support@campusmart.uu.edu.bd">support@campusmart.uu.edu.bd</a>
+              <p style="margin-top: var(--space-1);"><a href="mailto:safety@campusmart.uu.edu.bd">safety@campusmart.uu.edu.bd</a> (Safety concerns)</p>
+            </div>
+          </div>
+
+          <div class="contact-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="contact-details">
+              <h3>Visit Us</h3>
+              <p>Uttara University, Sector 15, Uttara, Dhaka-1230</p>
+              <p>Student Center Building, 2nd Floor</p>
+              <a href="#" style="display: inline-block; margin-top: var(--space-2);">Open in Maps</a>
+            </div>
+          </div>
+
+          <div class="contact-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="contact-details">
+              <h3>Office Hours</h3>
+              <p>Sunday - Thursday: 9:00 AM - 5:00 PM</p>
+              <p>Friday - Saturday: Closed</p>
+              <p>Online support: 24/7 via chat</p>
+            </div>
+          </div>
+
+          <div class="contact-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="contact-details">
+              <h3>Phone Support</h3>
+              <p>+880-2-XXXXXXXXX (Ext. 123)</p>
+              <p>Available during office hours</p>
+              <p>For urgent issues, use in-app chat</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-card" data-aos="fade-up">
+          <div class="form-header">
+            <h2>Send a Message</h2>
+            <p>Fill out the form below and we'll get back to you within 24 hours.</p>
+          </div>
+
+          <form id="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-name">Full Name *</label>
+                <input type="text" id="contact-name" name="name" placeholder="Ahmed Hassan" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-email">University Email *</label>
+                <input type="email" id="contact-email" name="email" placeholder="name@uttarauniversity.edu.bd" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-university-id">University ID</label>
+                <input type="text" id="contact-university-id" name="university_id" placeholder="STU2024001">
+              </div>
+              <div class="form-group">
+                <label for="contact-category">Category *</label>
+                <select id="contact-category" name="category" required>
+                  <option value="">Select a category</option>
+                  <option value="general">General Inquiry</option>
+                  <option value="technical">Technical Issue</option>
+                  <option value="safety">Safety Concern</option>
+                  <option value="billing">Billing & Payments</option>
+                  <option value="account">Account & Verification</option>
+                  <option value="listing">Listing Problem</option>
+                  <option value="partnership">Partnership & Business</option>
+                  <option value="feedback">Feedback & Suggestions</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-subject">Subject *</label>
+              <input type="text" id="contact-subject" name="subject" placeholder="Brief summary of your issue" required maxlength="200">
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Message *</label>
+              <textarea id="contact-message" name="message" placeholder="Describe your issue in detail... Include any relevant listing IDs, order numbers, or steps to reproduce the problem." required maxlength="5000"></textarea>
+              <div class="form-hint"><span id="contact-message-count">0</span>/5000 characters</div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="contact-submit-btn">
+              <i class="fa-solid fa-paper-plane"></i>
+              Send Message
+            </button>
+
+            <div id="contact-form-status" class="form-status"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" aria-labelledby="faq-title">
+        <div class="section-header" data-aos="fade-up">
+          <h2 class="section-title" id="faq-title">Quick Answers</h2>
+          <p class="section-subtitle">Common questions answered instantly</p>
+        </div>
+
+        <div class="faq-accordion" data-aos="fade-up" data-aos-delay="100">
+          <details class="faq-item">
+            <summary class="faq-question">
+              How long does it take to get a response?
+              <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <div class="faq-answer">
+              <p class="faq-answer-text">We typically respond within 24 hours during business days. For urgent safety issues, use the in-app report feature for immediate attention.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              I'm having trouble verifying my university email. What should I do?
+              <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <div class="faq-answer">
+              <p class="faq-answer-text">Make sure you're using your official @uttarauniversity.edu.bd email. Check spam/junk folders. If the OTP doesn't arrive within 5 minutes, click "Resend OTP" on the verification page. Contact support if issues persist.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              How do I report a suspicious user or listing?
+              <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <div class="faq-answer">
+              <p class="faq-answer-text">Click the flag icon on any listing or user profile to report. Select the appropriate reason and add details. Our safety team reviews reports within 2 hours. For immediate threats, contact campus security directly.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              Can I change my department or university ID after registration?
+              <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <div class="faq-answer">
+              <p class="faq-answer-text">University ID cannot be changed as it's tied to your verified identity. Department can be updated in Profile Settings. If you've changed programs, contact support with documentation.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              What payment methods are supported?
+              <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <div class="faq-answer">
+              <p class="faq-answer-text">Cash on Delivery (meet on campus), bKash, Nagad, and Bank Transfer. Payment is arranged directly between buyer and seller through our secure chat system.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              How do I become a seller?
+              <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <div class="faq-answer">
+              <p class="faq-answer-text">If you're already a buyer, go to Account Settings and click "Activate Seller Role." If you're new, register and select "Seller" or "Both" as your marketplace role. No additional verification needed.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-wave" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo"><i class="fa-solid fa-store"></i> CampusMart</a>
+          <p class="footer-description">Uttara University's exclusive marketplace for students and teachers.</p>
+          <div class="footer-social"><a href="#" class="footer-social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#" class="footer-social-link" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a><a href="#" class="footer-social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" class="footer-social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></div>
+        </div>
+        <div class="footer-links-column"><h3 class="footer-title">Quick Links</h3><ul class="footer-links"><li><a href="listings.html">All Listings</a></li><li><a href="listings.html">Categories</a></li><li><a href="listings.html">Departments</a></li><li><a href="#">How It Works</a></li></ul></div>
+        <div class="footer-links-column"><h3 class="footer-title">Support</h3><ul class="footer-links"><li><a href="#">Help Center</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="#">Report an Issue</a></li><li><a href="#">FAQ</a></li></ul></div>
+        <div class="footer-links-column"><h3 class="footer-title">Legal</h3><ul class="footer-links"><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p class="footer-copyright">&copy; 2024 Uttara University Campus Marketplace. All rights reserved.</p><div class="footer-legal"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Cookies</a></div></div>
+    </div>
+  </footer>
+
+  <!-- CDN Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Custom Scripts -->
+  <script type="module" src="../js/core-interactions.js"></script>
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/search.js"></script>
+  <script type="module" src="../js/socket-client.js"></script>
+  <script>
+    // Contact form handler
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contact-form');
+      const messageInput = document.getElementById('contact-message');
+      const countEl = document.getElementById('contact-message-count');
+      const statusEl = document.getElementById('contact-form-status');
+      const submitBtn = document.getElementById('contact-submit-btn');
+
+      if (messageInput && countEl) {
+        messageInput.addEventListener('input', () => {
+          countEl.textContent = messageInput.value.length;
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending...';
+          statusEl.className = 'form-status';
+          statusEl.style.display = 'none';
+
+          // Simulate form submission
+          await new Promise(resolve => setTimeout(resolve, 1500));
+
+          // In production, send to API
+          console.log('Contact form submitted:', new FormData(form));
+
+          statusEl.className = 'form-status success';
+          statusEl.textContent = 'Thank you! Your message has been sent. We\'ll respond within 24 hours.';
+          statusEl.style.display = 'block';
+
+          form.reset();
+          if (countEl) countEl.textContent = '0';
+
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+        });
+      }
+    });
+  </script>
+</body>
+</html>

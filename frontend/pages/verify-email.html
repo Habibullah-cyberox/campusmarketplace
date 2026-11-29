@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Verify your university email - Uttara University Campus Marketplace">
+  <meta name="theme-color" content="#8b3dff">
+  <title>Verify Email | Uttara University Campus Marketplace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏪</text></svg>">
+  <style>
+    .verify-page {
+      min-height: calc(100vh - 72px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-8) var(--space-6);
+      background-color: var(--color-bg-primary);
+    }
+
+    .verify-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-12);
+      width: 100%;
+      max-width: 460px;
+      box-shadow: var(--shadow-xl);
+      text-align: center;
+    }
+
+    .verify-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto var(--space-6);
+      background: var(--color-primary-gradient);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: var(--text-3xl);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(139, 61, 255, 0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(139, 61, 255, 0); }
+    }
+
+    .verify-header {
+      margin-bottom: var(--space-6);
+    }
+
+    .verify-header h1 {
+      font-size: var(--text-3xl);
+      font-weight: var(--font-extrabold);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-2);
+      background: var(--color-primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .verify-header p {
+      color: var(--color-text-secondary);
+      font-size: var(--text-base);
+      line-height: var(--line-height-relaxed);
+    }
+
+    .email-display {
+      background: var(--color-bg-tertiary);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      margin-bottom: var(--space-6);
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .email-display strong {
+      color: var(--color-text-primary);
+      font-family: var(--font-mono);
+    }
+
+    .otp-inputs {
+      display: flex;
+      gap: var(--space-2);
+      justify-content: center;
+      margin-bottom: var(--space-6);
+    }
+
+    .otp-input {
+      width: 48px;
+      height: 56px;
+      text-align: center;
+      font-size: var(--text-xl);
+      font-weight: var(--font-bold);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-lg);
+      background: var(--color-bg-tertiary);
+      color: var(--color-text-primary);
+      transition: all var(--transition-fast);
+    }
+
+    .otp-input:focus {
+      outline: none;
+      border-color: var(--color-primary-start);
+      box-shadow: 0 0 0 3px rgba(139, 61, 255, 0.1);
+      background: var(--color-bg-glass-strong);
+    }
+
+    .otp-input.filled {
+      border-color: var(--color-primary-start);
+      background: rgba(139, 61, 255, 0.05);
+    }
+
+    .btn-verify {
+      width: 100%;
+      padding: var(--space-4);
+      border: none;
+      border-radius: var(--radius-xl);
+      background: var(--color-primary-gradient);
+      color: white;
+      font-family: var(--font-primary);
+      font-size: var(--text-lg);
+      font-weight: var(--font-semibold);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      margin-bottom: var(--space-4);
+    }
+
+    .btn-verify:hover:not(:disabled) {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-verify:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .resend-section {
+      margin-top: var(--space-4);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .resend-text {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-2);
+    }
+
+    .resend-btn {
+      background: none;
+      border: none;
+      color: var(--color-primary-start);
+      font-size: var(--text-sm);
+      font-weight: var(--font-medium);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .resend-btn:disabled {
+      color: var(--color-text-muted);
+      cursor: not-allowed;
+    }
+
+    .resend-timer {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      margin-left: var(--space-2);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      font-size: var(--text-sm);
+      margin-top: var(--space-6);
+      transition: color var(--transition-fast);
+    }
+
+    .back-link:hover {
+      color: var(--color-primary-start);
+    }
+
+    .demo-notice {
+      margin-top: var(--space-6);
+      padding: var(--space-4);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      border-radius: var(--radius-lg);
+      font-size: var(--text-xs);
+      color: var(--color-accent-amber);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .verify-card {
+        padding: var(--space-6);
+      }
+      .otp-input {
+        width: 40px;
+        height: 48px;
+        font-size: var(--text-lg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mesh-gradient" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand" aria-label="Uttara University Campus Marketplace Home">
+        <span class="navbar-brand-icon"><i class="fa-solid fa-store"></i></span>
+        <span>CampusMart</span>
+      </a>
+
+      <nav class="navbar-menu" id="navbar-menu" role="navigation" aria-label="Main navigation">
+        <ul class="navbar-menu">
+          <li class="navbar-item"><a href="index.html" class="navbar-link"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li class="navbar-item has-dropdown">
+            <a href="listings.html" class="navbar-link"><i class="fa-solid fa-list"></i> Listings <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="mega-dropdown" role="menu">
+              <div class="mega-dropdown-grid">
+                <a href="listings.html?category=books-textbooks" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-book"></i><span>Books & Textbooks</span></a>
+                <a href="listings.html?category=electronics" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-laptop"></i><span>Electronics</span></a>
+                <a href="listings.html?category=notes-study-materials" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-file-alt"></i><span>Notes & Study Materials</span></a>
+                <a href="listings.html?category=furniture" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-couch"></i><span>Furniture</span></a>
+                <a href="listings.html?category=clothing-accessories" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-tshirt"></i><span>Clothing & Accessories</span></a>
+                <a href="listings.html?category=stationery" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-pen"></i><span>Stationery</span></a>
+                <a href="listings.html?category=lab-equipment" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-flask"></i><span>Lab Equipment</span></a>
+                <a href="listings.html?category=services" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-concierge-bell"></i><span>Services</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="navbar-item"><a href="listings.html" class="navbar-link"><i class="fa-solid fa-tags"></i> Categories</a></li>
+          <li class="navbar-item"><a href="listings.html" class="navbar-link"><i class="fa-solid fa-building-columns"></i> Departments</a></li>
+          <li class="navbar-item"><a href="#" class="navbar-link"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+          <li class="navbar-item"><a href="#" class="navbar-link"><i class="fa-solid fa-file-lines"></i> Pages</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar-actions">
+        <button class="navbar-action-btn" id="search-toggle" aria-label="Open search" aria-expanded="false"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"><i class="fa-solid fa-sun sun-icon"></i><i class="fa-solid fa-moon moon-icon"></i></button>
+        <a href="dashboard.html?tab=cart" class="navbar-action-btn" aria-label="Shopping cart"><i class="fa-solid fa-cart-shopping"></i><span class="navbar-badge" id="cart-count">0</span></a>
+        <a href="dashboard.html?tab=notifications" class="navbar-action-btn" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span class="navbar-badge" id="notification-count">3</span></a>
+        <a href="dashboard.html?tab=add-listing" class="btn btn-primary btn-text" aria-label="Add new listing"><i class="fa-solid fa-plus"></i><span>Add Listing</span></a>
+        <div class="auth-buttons" id="auth-buttons"><a href="auth.html?mode=login" class="btn btn-ghost btn-sm">Login</a><a href="auth.html?mode=register" class="btn btn-primary btn-sm">Register</a></div>
+        <div class="user-menu hidden" id="user-menu">
+          <button class="navbar-action-btn avatar-btn" id="avatar-btn" aria-label="User menu" aria-expanded="false" aria-haspopup="true"><div class="avatar" id="user-avatar">U</div></button>
+          <div class="mega-dropdown user-dropdown" id="user-dropdown" role="menu">
+            <a href="dashboard.html" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+            <a href="dashboard.html?tab=buyer" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-bag-shopping"></i><span>Buyer Dashboard</span></a>
+            <a href="dashboard.html?tab=seller" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-store"></i><span>Seller Dashboard</span></a>
+            <hr style="grid-column: 1/-1; border-color: var(--color-border-light); margin: var(--space-2) 0;">
+            <a href="auth.html?mode=profile" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-user"></i><span>Profile Settings</span></a>
+            <button id="logout-btn" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start; background: none; border: none; cursor: pointer; width: 100%; color: var(--color-accent-red);"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
+          </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navbar-menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+    <div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <div class="verify-page">
+      <div class="verify-card">
+        <a href="index.html" class="home-link" style="display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-text-secondary); text-decoration: none; font-size: var(--text-sm); margin-bottom: var(--space-6); transition: color var(--transition-fast);"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+
+        <div class="verify-icon">
+          <i class="fa-solid fa-envelope-open-text"></i>
+        </div>
+
+        <div class="verify-header">
+          <h1>Verify Your Email</h1>
+          <p>We've sent a 6-digit verification code to your Uttara University email address. Please enter it below to complete your registration.</p>
+        </div>
+
+        <div class="email-display">
+          Code sent to: <strong id="email-display">Loading...</strong>
+        </div>
+
+        <div id="verify-alert" class="alert error" style="display: none;"></div>
+
+        <form id="verify-form">
+          <div class="otp-inputs" role="group" aria-label="Verification code">
+            <input type="text" class="otp-input" maxlength="1" autofocus aria-label="Digit 1">
+            <input type="text" class="otp-input" maxlength="1" aria-label="Digit 2">
+            <input type="text" class="otp-input" maxlength="1" aria-label="Digit 3">
+            <input type="text" class="otp-input" maxlength="1" aria-label="Digit 4">
+            <input type="text" class="otp-input" maxlength="1" aria-label="Digit 5">
+            <input type="text" class="otp-input" maxlength="1" aria-label="Digit 6">
+          </div>
+          <button type="submit" class="btn-verify" id="verify-btn">Verify & Continue</button>
+        </form>
+
+        <div class="resend-section">
+          <p class="resend-text">Didn't receive the code?</p>
+          <button type="button" class="resend-btn" id="resend-btn">Resend OTP</button>
+          <span class="resend-timer" id="resend-timer"></span>
+        </div>
+
+        <a href="auth.html?mode=login" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Login</a>
+
+        <div class="demo-notice">
+          <i class="fa-solid fa-circle-info"></i> <strong>Demo Mode:</strong> For this frontend demo, the verification is simulated. In production, this requires a backend with SMTP/OTP service integration.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-wave" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo"><i class="fa-solid fa-store"></i> CampusMart</a>
+          <p class="footer-description">Uttara University's exclusive marketplace for students and teachers.</p>
+        </div>
+        <div class="footer-links-column"><h3 class="footer-title">Quick Links</h3><ul class="footer-links"><li><a href="listings.html">All Listings</a></li><li><a href="listings.html">Categories</a></li></ul></div>
+        <div class="footer-links-column"><h3 class="footer-title">Support</h3><ul class="footer-links"><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li></ul></div>
+        <div class="footer-links-column"><h3 class="footer-title">Legal</h3><ul class="footer-links"><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p class="footer-copyright">&copy; 2024 Uttara University Campus Marketplace. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <!-- CDN Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Custom Scripts -->
+  <script type="module" src="../js/core-interactions.js"></script>
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/verification.js"></script>
+</body>
+</html>

@@ -1,7 +1,9 @@
 /**
  * Campus Marketplace - Main JavaScript
- * Handles: Lenis smooth scroll, GSAP animations, custom cursor, theme toggle, mobile menu
+ * Handles: Lenis smooth scroll, GSAP animations, custom cursor, page loader
  */
+
+import { showToast } from './core-interactions.js';
 
 // ============================================
 // LENIS SMOOTH SCROLL
@@ -152,119 +154,6 @@ function initCustomCursor() {
     `;
     document.head.appendChild(style);
   }
-}
-
-// ============================================
-// THEME TOGGLE
-// ============================================
-function initThemeToggle() {
-  const toggle = document.getElementById('theme-toggle');
-  if (!toggle) return;
-
-  // Check for saved theme or system preference
-  const savedTheme = localStorage.getItem('theme');
-  const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const initialTheme = savedTheme || (systemDark ? 'dark' : 'light');
-
-  document.documentElement.setAttribute('data-theme', initialTheme);
-  updateThemeIcon(initialTheme);
-
-  toggle.addEventListener('click', () => {
-    const currentTheme = document.documentElement.getAttribute('data-theme');
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-
-    document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-    updateThemeIcon(newTheme);
-
-    // Animate toggle
-    toggle.style.transform = 'scale(0.9) rotate(180deg)';
-    setTimeout(() => toggle.style.transform = '', 300);
-  });
-
-  function updateThemeIcon(theme) {
-    const sunIcon = toggle.querySelector('.sun-icon');
-    const moonIcon = toggle.querySelector('.moon-icon');
-    if (sunIcon && moonIcon) {
-      if (theme === 'dark') {
-        sunIcon.style.display = 'block';
-        moonIcon.style.display = 'none';
-      } else {
-        sunIcon.style.display = 'none';
-        moonIcon.style.display = 'block';
-      }
-    }
-  }
-}
-
-// ============================================
-// MOBILE MENU
-// ============================================
-function initMobileMenu() {
-  const menuBtn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('navbar-menu');
-  const overlay = document.getElementById('menu-overlay');
-
-  if (!menuBtn || !menu) return;
-
-  function openMenu() {
-    menu.classList.add('open');
-    menuBtn.classList.add('active');
-    if (overlay) overlay.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    if (lenis) lenis.stop();
-  }
-
-  function closeMenu() {
-    menu.classList.remove('open');
-    menuBtn.classList.remove('active');
-    if (overlay) overlay.classList.remove('active');
-    document.body.style.overflow = '';
-    if (lenis) lenis.start();
-
-    // Close any open mega dropdowns
-    document.querySelectorAll('.navbar-item.open').forEach(item => {
-      item.classList.remove('open');
-    });
-  }
-
-  menuBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (menu.classList.contains('open')) {
-      closeMenu();
-    } else {
-      openMenu();
-    }
-  });
-
-  if (overlay) {
-    overlay.addEventListener('click', closeMenu);
-  }
-
-  // Close on escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menu.classList.contains('open')) {
-      closeMenu();
-    }
-  });
-
-  // Close on link click
-  menu.querySelectorAll('.navbar-link').forEach(link => {
-    link.addEventListener('click', () => {
-      if (window.innerWidth < 768) closeMenu();
-    });
-  });
-
-  // Mega dropdown toggle on mobile
-  document.querySelectorAll('.navbar-item.has-dropdown > .navbar-link').forEach(link => {
-    link.addEventListener('click', (e) => {
-      if (window.innerWidth < 768) {
-        e.preventDefault();
-        const parent = link.parentElement;
-        parent.classList.toggle('open');
-      }
-    });
-  });
 }
 
 // ============================================
@@ -613,114 +502,6 @@ function initFAQAccordion() {
 }
 
 // ============================================
-// TOAST NOTIFICATIONS
-// ============================================
-function showToast(message, type = 'info', duration = 4000) {
-  const container = getOrCreateToastContainer();
-  const toast = document.createElement('div');
-  toast.className = `toast toast-${type}`;
-  toast.innerHTML = `
-    <div class="toast-icon">
-      ${getToastIcon(type)}
-    </div>
-    <div class="toast-message">${message}</div>
-    <button class="toast-close" aria-label="Close">&times;</button>
-  `;
-
-  container.appendChild(toast);
-
-  // Animate in
-  requestAnimationFrame(() => {
-    toast.classList.add('show');
-  });
-
-  // Auto remove
-  const timeout = setTimeout(() => removeToast(toast), duration);
-
-  // Close button
-  toast.querySelector('.toast-close').addEventListener('click', () => {
-    clearTimeout(timeout);
-    removeToast(toast);
-  });
-}
-
-function getOrCreateToastContainer() {
-  let container = document.getElementById('toast-container');
-  if (!container) {
-    container = document.createElement('div');
-    container.id = 'toast-container';
-    container.className = 'toast-container';
-    document.body.appendChild(container);
-
-    // Add styles if not exist
-    if (!document.getElementById('toast-styles')) {
-      const style = document.createElement('style');
-      style.id = 'toast-styles';
-      style.textContent = `
-        .toast-container {
-          position: fixed;
-          bottom: 24px;
-          right: 24px;
-          z-index: 9999;
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-          pointer-events: none;
-        }
-        .toast {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding: 16px 20px;
-          background: var(--color-bg-glass-strong);
-          backdrop-filter: blur(var(--glass-blur));
-          border: 1px solid var(--color-border-medium);
-          border-radius: var(--radius-lg);
-          box-shadow: var(--shadow-xl);
-          min-width: 280px;
-          max-width: 400px;
-          transform: translateX(120%);
-          opacity: 0;
-          transition: all var(--transition-base);
-          pointer-events: auto;
-        }
-        .toast.show { transform: translateX(0); opacity: 1; }
-        .toast-hiding { transform: translateX(120%); opacity: 0; }
-        .toast-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .toast-success .toast-icon { color: var(--color-accent-green); }
-        .toast-error .toast-icon { color: var(--color-accent-red); }
-        .toast-warning .toast-icon { color: var(--color-accent-amber); }
-        .toast-info .toast-icon { color: var(--color-primary-start); }
-        .toast-message { flex: 1; font-size: var(--text-sm); color: var(--color-text-primary); line-height: 1.5; }
-        .toast-close { background: none; border: none; color: var(--color-text-muted); font-size: 1.25rem; cursor: pointer; padding: 0; line-height: 1; }
-        .toast-close:hover { color: var(--color-text-primary); }
-        @media (max-width: 480px) {
-          .toast-container { left: 16px; right: 16px; bottom: 16px; }
-          .toast { min-width: auto; max-width: none; }
-        }
-      `;
-      document.head.appendChild(style);
-    }
-  }
-  return container;
-}
-
-function getToastIcon(type) {
-  const icons = {
-    success: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
-    error: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
-    warning: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-    info: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
-  };
-  return icons[type] || icons.info;
-}
-
-function removeToast(toast) {
-  toast.classList.add('toast-hiding');
-  setTimeout(() => toast.remove(), 300);
-}
-
-// ============================================
 // LOADING STATE
 // ============================================
 function showPageLoader() {
@@ -806,8 +587,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize all components
   initLenis();
   initCustomCursor();
-  initThemeToggle();
-  initMobileMenu();
   initSearchBar();
   initFAQAccordion();
   initVanillaTilt();

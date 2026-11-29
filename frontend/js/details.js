@@ -3,6 +3,8 @@
  * Handles: Coverflow gallery, lightbox, zoom/rotate, chat drawer, share modal, report modal, reviews, related listings
  */
 
+import { showToast, openModal, closeModal } from './core-interactions.js';
+
 // Sample data for the listing
 const listingData = {
   id: 1,

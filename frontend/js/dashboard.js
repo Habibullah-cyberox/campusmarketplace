@@ -4,6 +4,7 @@
  */
 
 import { initSellerDashboard } from './dashboard-seller.js';
+import { showToast } from './core-interactions.js';
 
 // Sample Data
 const sampleOrders = [
@@ -975,7 +976,7 @@ function openConversation(convId) {
 
 function closeConversation() {
   activeConversation = null;
-  const placeholder = document.querySelector('.chat-placeholder');
+  const placeholder = document.query('.chat-placeholder');
   const active = document.getElementById('chat-active');
   if (placeholder) placeholder.classList.remove('hidden');
   if (active) active.classList.add('hidden');

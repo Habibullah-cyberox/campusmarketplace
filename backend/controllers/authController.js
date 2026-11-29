@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
-import db from '../config/db.js';
+import * as db from '../config/db.js';
 import { generateAccessToken, generateRefreshToken, storeRefreshToken, revokeRefreshToken, verifyRefreshToken, validateUniversityEmail, validateUniversityId } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
 import nodemailer from 'nodemailer';

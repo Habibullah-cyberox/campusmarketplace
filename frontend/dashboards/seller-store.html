@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ahmed's Tech Store - Uttara University Campus Marketplace">
+  <meta name="theme-color" content="#8b3dff">
+  <title>Ahmed's Tech Store | Uttara University Campus Marketplace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/chat-search.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏪</text></svg>">
+</head>
+<body>
+  <div class="mesh-gradient" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar-inner">
+      <a href="../index.html" class="navbar-brand" aria-label="Uttara University Campus Marketplace Home">
+        <span class="navbar-brand-icon"><i class="fa-solid fa-store"></i></span>
+        <span>CampusMart</span>
+      </a>
+
+      <nav class="navbar-menu" id="navbar-menu" role="navigation" aria-label="Main navigation">
+        <ul class="navbar-menu">
+          <li class="navbar-item"><a href="../index.html" class="navbar-link"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li class="navbar-item has-dropdown">
+            <a href="../pages/listings.html" class="navbar-link"><i class="fa-solid fa-list"></i> Listings <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="mega-dropdown" role="menu">
+              <div class="mega-dropdown-grid">
+                <a href="../pages/listings.html?category=books-textbooks" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-book"></i><span>Books & Textbooks</span></a>
+                <a href="../pages/listings.html?category=electronics" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-laptop"></i><span>Electronics</span></a>
+                <a href="../pages/listings.html?category=notes-study-materials" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-file-alt"></i><span>Notes & Study Materials</span></a>
+                <a href="../pages/listings.html?category=furniture" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-couch"></i><span>Furniture</span></a>
+                <a href="../pages/listings.html?category=clothing-accessories" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-tshirt"></i><span>Clothing & Accessories</span></a>
+                <a href="../pages/listings.html?category=stationery" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-pen"></i><span>Stationery</span></a>
+                <a href="../pages/listings.html?category=lab-equipment" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-flask"></i><span>Lab Equipment</span></a>
+                <a href="../pages/listings.html?category=services" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-concierge-bell"></i><span>Services</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="navbar-item"><a href="../pages/listings.html" class="navbar-link"><i class="fa-solid fa-tags"></i> Categories</a></li>
+          <li class="navbar-item"><a href="../pages/listings.html" class="navbar-link"><i class="fa-solid fa-building-columns"></i> Departments</a></li>
+          <li class="navbar-item"><a href="#" class="navbar-link"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+          <li class="navbar-item"><a href="#" class="navbar-link"><i class="fa-solid fa-file-lines"></i> Pages</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar-actions">
+        <button class="navbar-action-btn" id="search-toggle" aria-label="Open search" aria-expanded="false"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"><i class="fa-solid fa-sun sun-icon"></i><i class="fa-solid fa-moon moon-icon"></i></button>
+        <a href="buyer-dashboard.html?tab=cart" class="navbar-action-btn" aria-label="Shopping cart"><i class="fa-solid fa-cart-shopping"></i><span class="navbar-badge" id="cart-count">0</span></a>
+        <a href="buyer-dashboard.html?tab=notifications" class="navbar-action-btn" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span class="navbar-badge" id="notification-count">3</span></a>
+        <a href="seller-dashboard.html?tab=add-listing" class="btn btn-primary btn-text" aria-label="Add new listing"><i class="fa-solid fa-plus"></i><span>Add Listing</span></a>
+        <div class="auth-buttons hidden" id="auth-buttons"><a href="../pages/auth.html?mode=login" class="btn btn-ghost btn-sm">Login</a><a href="../pages/auth.html?mode=register" class="btn btn-primary btn-sm">Register</a></div>
+        <div class="user-menu" id="user-menu">
+          <button class="navbar-action-btn avatar-btn" id="avatar-btn" aria-label="User menu" aria-expanded="false" aria-haspopup="true"><div class="avatar" id="user-avatar">AH</div></button>
+          <div class="mega-dropdown user-dropdown" id="user-dropdown" role="menu">
+            <a href="buyer-dashboard.html" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-gauge-high"></i><span>Buyer Dashboard</span></a>
+            <a href="seller-dashboard.html" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-store"></i><span>Seller Dashboard</span></a>
+            <hr style="grid-column: 1/-1; border-color: var(--color-border-light); margin: var(--space-2) 0;">
+            <a href="../pages/auth.html?mode=profile" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-user"></i><span>Profile Settings</span></a>
+            <button id="logout-btn" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start; background: none; border: none; cursor: pointer; width: 100%; color: var(--color-accent-red);"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
+          </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navbar-menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+    <div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- Store Header -->
+    <section class="store-header" aria-labelledby="store-name">
+      <div class="store-banner" style="background: linear-gradient(135deg, var(--color-primary-start), var(--color-primary-end));">
+        <div class="container">
+          <div class="store-header-content">
+            <div class="store-info">
+              <img src="https://ui-avatars.com/api/?name=Ahmed's+Tech+Store&background=8b3dff&color=fff&size=200" alt="Ahmed's Tech Store" class="store-logo">
+              <div class="store-meta">
+                <h1 class="store-name" id="store-name">Ahmed's Tech Store</h1>
+                <div class="store-badges">
+                  <span class="badge badge-primary"><i class="fa-solid fa-shield-check"></i> Verified Seller</span>
+                  <span class="badge badge-primary"><i class="fa-solid fa-user-graduate"></i> Student</span>
+                  <span class="badge badge-primary"><i class="fa-solid fa-code"></i> CSE Department</span>
+                </div>
+                <div class="store-stats">
+                  <div class="store-stat">
+                    <span class="stat-value">12</span>
+                    <span class="stat-label">Active Listings</span>
+                  </div>
+                  <div class="store-stat">
+                    <span class="stat-value">8</span>
+                    <span class="stat-label">Items Sold</span>
+                  </div>
+                  <div class="store-stat">
+                    <span class="stat-value">4.8</span>
+                    <span class="stat-label">Rating</span>
+                  </div>
+                  <div class="store-stat">
+                    <span class="stat-value">98%</span>
+                    <span class="stat-label">Response Rate</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="store-actions">
+              <button class="btn btn-secondary btn-lg" id="follow-store-btn"><i class="fa-solid fa-heart"></i> Follow Store</button>
+              <button class="btn btn-primary btn-lg" id="message-seller-btn"><i class="fa-solid fa-message"></i> Message</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Store Nav Tabs -->
+      <div class="store-nav">
+        <div class="container">
+          <nav class="store-nav-tabs" role="tablist" aria-label="Store sections">
+            <button class="store-nav-tab active" role="tab" aria-selected="true" data-tab="listings"><i class="fa-solid fa-box"></i> Listings (12)</button>
+            <button class="store-nav-tab" role="tab" aria-selected="false" data-tab="about"><i class="fa-solid fa-circle-info"></i> About</button>
+            <button class="store-nav-tab" role="tab" aria-selected="false" data-tab="reviews"><i class="fa-solid fa-star"></i> Reviews (23)</button>
+            <button class="store-nav-tab" role="tab" aria-selected="false" data-tab="policies"><i class="fa-solid fa-file-contract"></i> Policies</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- Store Content -->
+    <section class="store-content">
+      <div class="container">
+        <!-- Listings Tab -->
+        <div class="store-tab-panel active" id="listings-tab" role="tabpanel" aria-labelledby="listings-tab">
+          <div class="store-toolbar">
+            <div class="filter-buttons" role="group" aria-label="Filter listings">
+              <button class="store-filter-btn active" data-filter="all">All</button>
+              <button class="store-filter-btn" data-filter="electronics">Electronics</button>
+              <button class="store-filter-btn" data-filter="books-textbooks">Books</button>
+              <button class="store-filter-btn" data-filter="accessories">Accessories</button>
+            </div>
+            <div class="store-sort">
+              <label for="store-sort-select" class="sr-only">Sort by</label>
+              <select id="store-sort-select" class="form-select" style="width: auto;">
+                <option value="newest">Newest First</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="popular">Most Popular</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="listings-grid" id="store-listings-grid" role="list">
+            <!-- Listings rendered by JS -->
+          </div>
+        </div>
+
+        <!-- About Tab -->
+        <div class="store-tab-panel" id="about-tab" role="tabpanel" aria-labelledby="about-tab">
+          <div class="store-about glass-card">
+            <h2>About Ahmed's Tech Store</h2>
+            <p>Welcome to Ahmed's Tech Store! I'm a CSE student at Uttara University passionate about technology and helping fellow students find quality tech at affordable prices.</p>
+            <p>All items are personally tested and verified. I specialize in laptops, phones, accessories, and course-related electronics. Most items come with original accessories and warranty where applicable.</p>
+
+            <h3>Why Buy from Me?</h3>
+            <ul class="about-list">
+              <li><i class="fa-solid fa-check"></i> Verified Uttara University Student</li>
+              <li><i class="fa-solid fa-check"></i> Honest condition descriptions</li>
+              <li><i class="fa-solid fa-check"></i> Meet on campus at safe locations</li>
+              <li><i class="fa-solid fa-check"></i> Flexible payment options (Cash, bKash, Nagad)</li>
+              <li><i class="fa-solid fa-check"></i> Quick response time (usually within 2 hours)</li>
+              <li><i class="fa-solid fa-check"></i> Student-friendly prices</li>
+            </ul>
+
+            <h3>Meeting Locations</h3>
+            <ul class="about-list">
+              <li><i class="fa-solid fa-location-dot"></i> Uttara University Library (Preferred)</li>
+              <li><i class="fa-solid fa-location-dot"></i> CSE Department Lobby</li>
+              <li><i class="fa-solid fa-location-dot"></i> Campus Cafeteria</li>
+              <li><i class="fa-solid fa-location-dot"></i> Main Gate Security</li>
+            </ul>
+
+            <h3>Payment Methods</h3>
+            <div class="payment-methods">
+              <label class="payment-option"><input type="radio" name="payment" disabled checked><i class="fa-solid fa-money-bill"></i> Cash on Delivery</label>
+              <label class="payment-option"><input type="radio" name="payment" disabled><i class="fa-brands fa-bkash"></i> bKash</label>
+              <label class="payment-option"><input type="radio" name="payment" disabled><i class="fa-solid fa-mobile-screen"></i> Nagad</label>
+              <label class="payment-option"><input type="radio" name="payment" disabled><i class="fa-solid fa-university"></i> Bank Transfer</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reviews Tab -->
+        <div class="store-tab-panel" id="reviews-tab" role="tabpanel" aria-labelledby="reviews-tab">
+          <div class="reviews-summary glass-card">
+            <div class="overall-rating">
+              <span class="rating-number">4.8</span>
+              <div class="rating-stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+              </div>
+              <span class="rating-count">23 reviews</span>
+            </div>
+            <div class="rating-bars">
+              <div class="rating-bar"><span class="bar-label">5</span><div class="bar-track"><div class="bar-fill" style="width: 65%"></div></div><span class="bar-count">15</span></div>
+              <div class="rating-bar"><span class="bar-label">4</span><div class="bar-track"><div class="bar-fill" style="width: 26%"></div></div><span class="bar-count">6</span></div>
+              <div class="rating-bar"><span class="bar-label">3</span><div class="bar-track"><div class="bar-fill" style="width: 9%"></div></div><span class="bar-count">2</span></div>
+            </div>
+          </div>
+
+          <div class="reviews-list" id="store-reviews-list">
+            <!-- Reviews rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Policies Tab -->
+        <div class="store-tab-panel" id="policies-tab" role="tabpanel" aria-labelledby="policies-tab">
+          <div class="store-policies glass-card">
+            <h2>Store Policies</h2>
+
+            <div class="policy-section">
+              <h3><i class="fa-solid fa-rotate-left"></i> Returns & Refunds</h3>
+              <p>All sales are final since items can be inspected before purchase on campus. However, if an item is significantly not as described, contact me within 24 hours for a resolution.</p>
+            </div>
+
+            <div class="policy-section">
+              <h3><i class="fa-solid fa-shield"></i> Warranty</h3>
+              <p>Electronics may have remaining manufacturer warranty. I'll provide all original documentation and proof of purchase when available. Check individual listings for warranty details.</p>
+            </div>
+
+            <div class="policy-section">
+              <h3><i class="fa-solid fa-truck"></i> Delivery</h3>
+              <p>Meet on campus at designated safe locations. No shipping/delivery service provided. For hostel students, I can deliver to hostel lobby with prior arrangement.</p>
+            </div>
+
+            <div class="policy-section">
+              <h3><i class="fa-solid fa-message"></i> Communication</h3>
+              <p>All communication through CampusMart chat. I typically respond within 2 hours during daytime. For urgent queries, mention "URGENT" in your message.</p>
+            </div>
+
+            <div class="policy-section">
+              <h3><i class="fa-solid fa-handshake"></i> Negotiation</h3>
+              <p>Price negotiation welcome on most items! Send a reasonable offer through chat. Lowball offers may not receive a response.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seller Profile Sidebar -->
+    <aside class="store-sidebar" aria-label="Seller profile">
+      <div class="container">
+        <div class="seller-profile-card glass-card" data-aos="fade-up">
+          <div class="seller-profile-header">
+            <img src="https://ui-avatars.com/api/?name=Ahmed+Hassan&background=8b3dff&color=fff&size=120" alt="Ahmed Hassan" class="seller-profile-avatar">
+            <div class="seller-profile-info">
+              <h3 class="seller-profile-name">Ahmed Hassan</h3>
+              <div class="seller-profile-meta">
+                <span><i class="fa-solid fa-id-card"></i> STU2024001</span>
+                <span><i class="fa-solid fa-building-columns"></i> Computer Science & Engineering</span>
+                <span><i class="fa-solid fa-calendar"></i> Member since January 2024</span>
+              </div>
+              <div class="seller-profile-rating">
+                <div class="rating-stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <span>4.8 (23 reviews)</span>
+              </div>
+            </div>
+          </div>
+          <div class="seller-profile-stats">
+            <div class="seller-stat">
+              <span class="stat-value">12</span>
+              <span class="stat-label">Listings</span>
+            </div>
+            <div class="seller-stat">
+              <span class="stat-value">8</span>
+              <span class="stat-label">Sold</span>
+            </div>
+            <div class="seller-stat">
+              <span class="stat-value">98%</span>
+              <span class="stat-label">Response Rate</span>
+            </div>
+            <div class="seller-stat">
+              <span class="stat-value">2h</span>
+              <span class="stat-label">Avg Response</span>
+            </div>
+          </div>
+          <div class="seller-profile-actions">
+            <button class="btn btn-primary btn-icon-text w-full"><i class="fa-solid fa-message"></i> Message Seller</button>
+            <button class="btn btn-secondary btn-icon-text w-full"><i class="fa-solid fa-store"></i> View All Listings</button>
+            <button class="btn btn-ghost btn-icon-text w-full"><i class="fa-solid fa-flag"></i> Report Seller</button>
+          </div>
+        </div>
+
+        <div class="store-categories glass-card" data-aos="fade-up" data-aos-delay="100">
+          <h3>Categories</h3>
+          <ul class="category-list" id="store-categories-list">
+            <!-- Categories rendered by JS -->
+          </ul>
+        </div>
+
+        <div class="store-contact glass-card" data-aos="fade-up" data-aos-delay="200">
+          <h3>Contact Seller</h3>
+          <p>Have questions about an item? Send a message!</p>
+          <button class="btn btn-primary w-full" id="contact-seller-sidebar"><i class="fa-solid fa-message"></i> Message Now</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-wave" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-logo"><i class="fa-solid fa-store"></i> CampusMart</a>
+          <p class="footer-description">Uttara University's exclusive marketplace for students and teachers.</p>
+        </div>
+        <div class="footer-links-column"><h3 class="footer-title">Quick Links</h3><ul class="footer-links"><li><a href="../pages/listings.html">All Listings</a></li><li><a href="../pages/listings.html">Categories</a></li></ul></div>
+        <div class="footer-links-column"><h3 class="footer-title">Support</h3><ul class="footer-links"><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li></ul></div>
+        <div class="footer-links-column"><h3 class="footer-title">Legal</h3><ul class="footer-links"><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p class="footer-copyright">&copy; 2024 Uttara University Campus Marketplace. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <!-- CDN Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Custom Scripts -->
+  <script type="module" src="../js/core-interactions.js"></script>
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/store.js"></script>
+  <script type="module" src="../js/search.js"></script>
+  <script type="module" src="../js/socket-client.js"></script>
+</body>
+</html>

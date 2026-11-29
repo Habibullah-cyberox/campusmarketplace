@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-import db from '../config/db.js';
+import * as db from '../config/db.js';
 
 const JWT_SECRET = process.env.JWT_SECRET;
 const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET;
@@ -139,10 +139,8 @@ export function validateUniversityEmail(email) {
 }
 
 export function validateUniversityId(role, universityId) {
-  if (role === 'student') {
-    return /^STU\d{8}$/.test(universityId);
-  } else if (role === 'teacher') {
-    return /^TCH\d{3}$/.test(universityId);
+  if (role === 'student' || role === 'teacher') {
+    return /^\d{10,}$/.test(universityId);
   } else if (role === 'admin') {
     return /^ADMIN\d{3}$/.test(universityId);
   }

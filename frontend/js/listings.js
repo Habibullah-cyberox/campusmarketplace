@@ -3,6 +3,8 @@
  * Handles: Filtering, sorting, view toggle, pagination, dual-handle price slider
  */
 
+import { showToast } from './core-interactions.js';
+
 // Sample listing data (in production, this would come from API)
 const sampleListings = [
   {

@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Frequently Asked Questions - Uttara University Campus Marketplace">
+  <meta name="theme-color" content="#8b3dff">
+  <title>FAQ | Uttara University Campus Marketplace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏪</text></svg>">
+  <style>
+    .faq-page {
+      padding: var(--space-16) var(--container-padding);
+    }
+
+    .faq-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto var(--space-12);
+    }
+
+    .faq-header h1 {
+      font-size: var(--text-4xl);
+      margin-bottom: var(--space-4);
+      background: var(--color-primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .faq-header p {
+      color: var(--color-text-secondary);
+      font-size: var(--text-lg);
+    }
+
+    .faq-categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      justify-content: center;
+      margin-bottom: var(--space-12);
+    }
+
+    .faq-category-btn {
+      padding: var(--space-2) var(--space-5);
+      background: var(--color-bg-glass);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-full);
+      color: var(--color-text-secondary);
+      font-family: var(--font-primary);
+      font-size: var(--text-sm);
+      font-weight: var(--font-medium);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      backdrop-filter: blur(var(--glass-blur));
+    }
+
+    .faq-category-btn:hover,
+    .faq-category-btn.active {
+      background: var(--color-primary-gradient);
+      border-color: transparent;
+      color: white;
+    }
+
+    .faq-sections {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-section {
+      display: none;
+    }
+
+    .faq-section.active {
+      display: block;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .faq-section-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: var(--text-xl);
+      font-weight: var(--font-bold);
+      margin-bottom: var(--space-6);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .faq-section-title i {
+      background: var(--color-primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .faq-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .faq-item {
+      background: var(--color-bg-glass);
+      backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: all var(--transition-base);
+    }
+
+    .faq-item:hover {
+      border-color: var(--color-border-medium);
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: var(--space-5) var(--space-6);
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: var(--font-primary);
+      font-size: var(--text-base);
+      font-weight: var(--font-semibold);
+      color: var(--color-text-primary);
+      cursor: pointer;
+      transition: color var(--transition-fast);
+    }
+
+    .faq-question:hover {
+      color: var(--color-primary-start);
+    }
+
+    .faq-question i {
+      transition: transform var(--transition-base);
+      color: var(--color-text-muted);
+      flex-shrink: 0;
+      margin-left: var(--space-3);
+    }
+
+    .faq-item.active .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--transition-slow), padding var(--transition-base);
+      padding: 0 var(--space-6);
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 500px;
+      padding: 0 var(--space-6) var(--space-6);
+    }
+
+    .faq-answer-text {
+      color: var(--color-text-secondary);
+      line-height: var(--line-height-relaxed);
+    }
+
+    .faq-answer-text p {
+      margin-bottom: var(--space-3);
+    }
+
+    .faq-answer-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .faq-answer-text ul,
+    .faq-answer-text ol {
+      margin-left: var(--space-6);
+      margin-bottom: var(--space-3);
+    }
+
+    .faq-answer-text li {
+      margin-bottom: var(--space-2);
+    }
+
+    .faq-answer-text a {
+      color: var(--color-primary-start);
+      text-decoration: none;
+      font-weight: var(--font-medium);
+    }
+
+    .faq-answer-text a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-cta {
+      text-align: center;
+      padding: var(--space-16) var(--space-8);
+      background: var(--color-bg-tertiary);
+      border-radius: var(--radius-2xl);
+      margin-top: var(--space-16);
+    }
+
+    .contact-cta h2 {
+      font-size: var(--text-2xl);
+      margin-bottom: var(--space-3);
+    }
+
+    .contact-cta p {
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-6);
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .search-faq {
+      max-width: 600px;
+      margin: 0 auto var(--space-8);
+    }
+
+    .search-faq-input {
+      width: 100%;
+      padding: var(--space-4) var(--space-6);
+      background: var(--color-bg-glass);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-full);
+      font-family: var(--font-primary);
+      font-size: var(--text-base);
+      color: var(--color-text-primary);
+      outline: none;
+      transition: all var(--transition-fast);
+    }
+
+    .search-faq-input:focus {
+      border-color: var(--color-primary-start);
+      box-shadow: 0 0 0 3px rgba(139, 61, 255, 0.1);
+    }
+
+    .faq-highlight {
+      background: rgba(245, 158, 11, 0.2);
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: var(--space-12);
+      color: var(--color-text-muted);
+      display: none;
+    }
+
+    .no-results.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="mesh-gradient" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand" aria-label="Uttara University Campus Marketplace Home">
+        <span class="navbar-brand-icon"><i class="fa-solid fa-store"></i></span>
+        <span>CampusMart</span>
+      </a>
+
+      <nav class="navbar-menu" id="navbar-menu" role="navigation" aria-label="Main navigation">
+        <ul class="navbar-menu">
+          <li class="navbar-item"><a href="index.html" class="navbar-link"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li class="navbar-item has-dropdown">
+            <a href="listings.html" class="navbar-link"><i class="fa-solid fa-list"></i> Listings <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="mega-dropdown" role="menu">
+              <div class="mega-dropdown-grid">
+                <a href="listings.html?category=books-textbooks" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-book"></i><span>Books & Textbooks</span></a>
+                <a href="listings.html?category=electronics" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-laptop"></i><span>Electronics</span></a>
+                <a href="listings.html?category=notes-study-materials" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-file-alt"></i><span>Notes & Study Materials</span></a>
+                <a href="listings.html?category=furniture" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-couch"></i><span>Furniture</span></a>
+                <a href="listings.html?category=clothing-accessories" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-tshirt"></i><span>Clothing & Accessories</span></a>
+                <a href="listings.html?category=stationery" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-pen"></i><span>Stationery</span></a>
+                <a href="listings.html?category=lab-equipment" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-flask"></i><span>Lab Equipment</span></a>
+                <a href="listings.html?category=services" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-concierge-bell"></i><span>Services</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="navbar-item"><a href="listings.html" class="navbar-link"><i class="fa-solid fa-tags"></i> Categories</a></li>
+          <li class="navbar-item"><a href="listings.html" class="navbar-link"><i class="fa-solid fa-building-columns"></i> Departments</a></li>
+          <li class="navbar-item"><a href="#" class="navbar-link"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+          <li class="navbar-item"><a href="#" class="navbar-link"><i class="fa-solid fa-file-lines"></i> Pages</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar-actions">
+        <button class="navbar-action-btn" id="search-toggle" aria-label="Open search" aria-expanded="false"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"><i class="fa-solid fa-sun sun-icon"></i><i class="fa-solid fa-moon moon-icon"></i></button>
+        <a href="dashboard.html?tab=cart" class="navbar-action-btn" aria-label="Shopping cart"><i class="fa-solid fa-cart-shopping"></i><span class="navbar-badge" id="cart-count">0</span></a>
+        <a href="dashboard.html?tab=notifications" class="navbar-action-btn" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span class="navbar-badge" id="notification-count">3</span></a>
+        <a href="dashboard.html?tab=add-listing" class="btn btn-primary btn-text" aria-label="Add new listing"><i class="fa-solid fa-plus"></i><span>Add Listing</span></a>
+        <div class="auth-buttons" id="auth-buttons"><a href="auth.html?mode=login" class="btn btn-ghost btn-sm">Login</a><a href="auth.html?mode=register" class="btn btn-primary btn-sm">Register</a></div>
+        <div class="user-menu hidden" id="user-menu">
+          <button class="navbar-action-btn avatar-btn" id="avatar-btn" aria-label="User menu" aria-expanded="false" aria-haspopup="true"><div class="avatar" id="user-avatar">U</div></button>
+          <div class="mega-dropdown user-dropdown" id="user-dropdown" role="menu">
+            <a href="dashboard.html" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+            <a href="dashboard.html?tab=buyer" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-bag-shopping"></i><span>Buyer Dashboard</span></a>
+            <a href="dashboard.html?tab=seller" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-store"></i><span>Seller Dashboard</span></a>
+            <hr style="grid-column: 1/-1; border-color: var(--color-border-light); margin: var(--space-2) 0;">
+            <a href="auth.html?mode=profile" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-user"></i><span>Profile Settings</span></a>
+            <button id="logout-btn" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start; background: none; border: none; cursor: pointer; width: 100%; color: var(--color-accent-red);"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
+          </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navbar-menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+    <div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- Page Header -->
+    <section class="page-banner" aria-labelledby="page-title">
+      <div class="banner-background">
+        <div class="banner-shape shape-1"></div>
+        <div class="banner-shape shape-2"></div>
+        <div class="banner-shape shape-3"></div>
+      </div>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="breadcrumb-list">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li aria-current="page"><span>FAQ</span></li>
+          </ol>
+        </nav>
+        <h1 class="page-title" id="page-title">Frequently Asked Questions</h1>
+        <p class="page-subtitle">Everything you need to know about CampusMart</p>
+      </div>
+    </section>
+
+    <!-- FAQ Content -->
+    <section class="faq-page">
+      <div class="faq-header" data-aos="fade-up">
+        <h1>Frequently Asked Questions</h1>
+        <p>Find answers to common questions about buying, selling, and using CampusMart</p>
+      </div>
+
+      <!-- Search -->
+      <div class="search-faq" data-aos="fade-up" data-aos-delay="100">
+        <input type="search" class="search-faq-input" id="faq-search" placeholder="Search FAQs... (e.g., verification, payment, shipping)" aria-label="Search FAQs">
+      </div>
+
+      <!-- Category Filters -->
+      <div class="faq-categories" data-aos="fade-up" data-aos-delay="200" role="tablist" aria-label="FAQ Categories">
+        <button class="faq-category-btn active" data-category="all" role="tab" aria-selected="true"><i class="fa-solid fa-list"></i> All</button>
+        <button class="faq-category-btn" data-category="getting-started" role="tab" aria-selected="false"><i class="fa-solid fa-rocket"></i> Getting Started</button>
+        <button class="faq-category-btn" data-category="buying" role="tab" aria-selected="false"><i class="fa-solid fa-bag-shopping"></i> Buying</button>
+        <button class="faq-category-btn" data-category="selling" role="tab" aria-selected="false"><i class="fa-solid fa-store"></i> Selling</button>
+        <button class="faq-category-btn" data-category="payments" role="tab" aria-selected="false"><i class="fa-solid fa-credit-card"></i> Payments</button>
+        <button class="faq-category-btn" data-category="safety" role="tab" aria-selected="false"><i class="fa-solid fa-shield"></i> Safety</button>
+        <button class="faq-category-btn" data-category="account" role="tab" aria-selected="false"><i class="fa-solid fa-user"></i> Account</button>
+      </div>
+
+      <!-- FAQ Sections -->
+      <div class="faq-sections">
+
+        <!-- Getting Started -->
+        <section class="faq-section active" id="faq-getting-started" data-category="getting-started" aria-labelledby="gs-title">
+          <h2 class="faq-section-title" id="gs-title"><i class="fa-solid fa-rocket"></i> Getting Started</h2>
+          <div class="faq-accordion">
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                Who can use Uttara University Campus Marketplace?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Exclusively for current students and teachers of Uttara University. Registration requires a valid @uttarauniversity.edu.bd email address and university ID (Student ID or Teacher ID).</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                How do I create an account?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Click "Register" on the homepage. Select Student or Teacher, enter your university ID (minimum 10 digits), university email, department, and create a password. You'll receive a 6-digit OTP to verify your email. Once verified, choose your marketplace role: Buyer, Seller, or Both.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                What's the difference between University Member Type and Marketplace Role?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text"><strong>University Member Type</strong> (Student/Teacher) is your verified identity at Uttara University. <strong>Marketplace Role</strong> (Buyer/Seller) determines what you can do on CampusMart. You can be a Student who is both a Buyer and Seller, or a Teacher who only Buys. They're independent!</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                Do I need to verify my university email?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Yes! Email verification is mandatory. We send a 6-digit OTP to your @uttarauniversity.edu.bd address. This ensures only real Uttara University members can access the marketplace, keeping our community safe.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                I didn't receive the verification email. What should I do?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Check your spam/junk folder. Make sure you entered the correct @uttarauniversity.edu.bd email. Wait 2-3 minutes, then click "Resend OTP" on the verification page. If still not received, contact support@campusmart.uu.edu.bd.</p>
+              </div>
+            </details>
+
+          </div>
+        </section>
+
+        <!-- Buying -->
+        <section class="faq-section" id="faq-buying" data-category="buying" aria-labelledby="buy-title">
+          <h2 class="faq-section-title" id="buy-title"><i class="fa-solid fa-bag-shopping"></i> Buying</h2>
+          <div class="faq-accordion">
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                How do I buy an item?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Browse listings, click on an item you like, then click "Contact Seller" to message them, or "Add to Cart" for immediate checkout. Arrange a meeting on campus (library, department lobby, cafeteria), inspect the item, and pay via Cash on Delivery, bKash, Nagad, or Bank Transfer.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                Is it safe to meet sellers on campus?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Yes! All users are verified university members. We recommend meeting in public campus locations during daytime: Library, CSE/EEE Department lobbies, Campus Cafeteria, or Main Gate Security. Never meet in isolated areas or off-campus. Our chat system keeps communication on-platform.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                Can I negotiate the price?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Yes! If the seller has enabled "Negotiable Price" (shown on the listing), you can send an offer through chat. Many sellers expect some negotiation. Be respectful and reasonable with your offers.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                What if the item doesn't match the description?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Inspect the item thoroughly before paying. If there's a discrepancy, don't complete the purchase. Report the listing using the flag icon. For completed transactions, leave an honest review and contact support if you suspect fraud.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                How do I add items to my wishlist?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Click the heart icon on any listing card or product detail page. View your saved items in Buyer Dashboard → My Wishlist. You'll get notified if a wishlisted item's price drops or sells.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                What are Featured Listings?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Featured listings are promoted by sellers (৳100 fee). They appear at the top of search results, on the homepage slider, and get a golden badge. They typically sell 3x faster!</p>
+              </div>
+            </details>
+
+          </div>
+        </section>
+
+        <!-- Selling -->
+        <section class="faq-section" id="faq-selling" data-category="selling" aria-labelledby="sell-title">
+          <h2 class="faq-section-title" id="sell-title"><i class="fa-solid fa-store"></i> Selling</h2>
+          <div class="faq-accordion">
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                How do I become a seller?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">If you're already a buyer: Go to Buyer Dashboard → Account Settings → Activate Seller Role. If registering new: Select "Seller" or "Both" as your marketplace role. No additional verification needed beyond university verification.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                How do I create a listing?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Go to Seller Dashboard → Add New Product. Fill in: title, category, price, condition, department, description, and upload up to 10 photos (first is primary). Set negotiable/featured options. Submit for review (usually approved within 2 hours).</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                Are there fees for selling?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Creating listings is completely FREE! We charge a 5% platform fee only on successful sales (automatically deducted). Featured listing upgrade: ৳100. No monthly fees, no listing fees, no hidden charges.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                How long does listing approval take?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Most listings are approved within 2 hours during business hours (9 AM - 5 PM, Sun-Thu). Listings submitted outside these hours are reviewed the next business day. You'll get a notification when approved or if changes are needed.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                What categories can I sell in?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">13 categories: Books & Textbooks, Electronics, Laptops & Accessories, Calculators, Stationery, Fashion & Clothing, Furniture, Hostel Essentials, Sports Equipment, Bicycles, Lab Equipment, Art & Crafts, Other Products. Services category for tutoring, printing, design work, etc.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                How do I manage orders as a seller?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Seller Dashboard → Orders Received. Filter by status: Pending, Confirmed, Processing, Shipped, Delivered. Click an order to see buyer details, arrange meeting, mark as shipped/delivered. Communicate via in-app chat.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                Can I edit or delete my listings?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Yes! Seller Dashboard → My Listings. Click the edit icon to modify price, description, photos, etc. Click delete to remove (only if no active orders). Sold listings cannot be deleted but are archived automatically.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                How do I get paid?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Arrange payment directly with the buyer: Cash on Delivery (meet on campus), bKash, Nagad, or Bank Transfer. Payment is between you and the buyer. Platform fee (5%) is deducted from your earnings automatically. Track earnings in Seller Dashboard → Earnings.</p>
+              </div>
+            </details>
+
+          </div>
+        </section>
+
+        <!-- Payments -->
+        <section class="faq-section" id="faq-payments" data-category="payments" aria-labelledby="pay-title">
+          <h2 class="faq-section-title" id="pay-title"><i class="fa-solid fa-credit-card"></i> Payments</h2>
+          <div class="faq-accordion">
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                What payment methods are supported?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Cash on Delivery (meet in person), bKash, Nagad, and Bank Transfer. Payment is arranged directly between buyer and seller through our secure chat. No payment gateway fees from CampusMart.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                Is there a platform fee?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Yes, 5% on successful sales only. Automatically deducted from the seller's earnings. Free to list, free to browse, free to buy. Featured listing upgrade: ৳100 (optional).</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                Can I get a refund?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Refunds are handled between buyer and seller. CampusMart doesn't process payments directly. If there's a dispute, contact support with evidence. We mediate and can ban fraudulent users. Always inspect items before paying!</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                How do I track my earnings?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Seller Dashboard → Earnings & Analytics. View daily/weekly/monthly revenue, total sales, listing views, conversion rates, and top-performing products. Export data for tax purposes.</p>
+              </div>
+            </details>
+
+          </div>
+        </section>
+
+        <!-- Safety -->
+        <section class="faq-section" id="faq-safety" data-category="safety" aria-labelledby="safety-title">
+          <h2 class="faq-section-title" id="safety-title"><i class="fa-solid fa-shield"></i> Safety & Security</h2>
+          <div class="faq-accordion">
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                How does CampusMart keep me safe?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">University verification for all users, secure on-platform chat, designated safe meeting spots on campus, rating/review system, report/block features, 2FA option, active moderation. No anonymous transactions.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                What are the safe meeting locations?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Uttara University Library, CSE/EEE/CE Department lobbies, Campus Cafeteria, Main Gate Security office, Student Center. All are public, well-lit, and have security cameras. Avoid isolated areas, parking lots, or off-campus locations.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                How do I report a suspicious user or listing?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Click the flag (🚩) icon on any listing, user profile, or chat. Select reason: Spam, Inappropriate, Fake/Scam, Offensive, Copyright, Other. Add details. Safety team reviews within 2 hours. For emergencies, contact campus security directly.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                What if someone tries to scam me?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Red flags: Requests to pay before meeting, move chat off-platform, urgent pressure, too-good-to-be-true prices. Never pay before inspecting. Report immediately. CampusMart will investigate and ban confirmed scammers. Your verification protects you.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                Can I block a user?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Yes. In chat, click the 3-dot menu → Block User. They can't message you or see your listings. You won't see theirs. Report if they're harassing or suspicious.</p>
+              </div>
+            </details>
+
+          </div>
+        </section>
+
+        <!-- Account -->
+        <section class="faq-section" id="faq-account" data-category="account" aria-labelledby="acc-title">
+          <h2 class="faq-section-title" id="acc-title"><i class="fa-solid fa-user"></i> Account & Profile</h2>
+          <div class="faq-accordion">
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                How do I reset my password?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Click "Forgot Password" on the login page. Enter your university email. You'll receive a reset link (valid 1 hour). Create a new strong password (8+ chars, uppercase, lowercase, number, special char).</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                Can I change my university email or ID?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">University ID cannot be changed (tied to your verified identity). University email can be updated in Profile Settings if you've changed your official university email (contact support with documentation). Department can be updated anytime in Profile Settings.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                How do I enable Two-Factor Authentication (2FA)?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Dashboard → Security → Enable 2FA. Scan QR code with Google Authenticator, Authy, or Microsoft Authenticator. Enter the 6-digit code to confirm. You'll need this code when logging in from new devices.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                How do I delete my account?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">Dashboard → Account Settings → Danger Zone → Delete Account. This permanently removes all your data, listings, messages, and reviews. Cannot be undone. Active orders must be completed/cancelled first.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                Can I have multiple accounts?
+                <i class="fa-solid fa-chevron-down"></i>
+              </summary>
+              <div class="faq-answer">
+                <p class="faq-answer-text">No. One university identity = one CampusMart account. Creating multiple accounts violates our Terms and will result in all accounts being banned. If you need both Buyer and Seller roles, activate both in Account Settings.</p>
+              </div>
+            </details>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- No Results Message -->
+      <div class="no-results" id="no-results">
+        <i class="fa-solid fa-search" style="font-size: var(--text-3xl); margin-bottom: var(--space-4); display: block;"></i>
+        <h3>No matching questions found</h3>
+        <p>Try different keywords or browse all categories</p>
+      </div>
+
+      <!-- Contact CTA -->
+      <div class="contact-cta" data-aos="fade-up">
+        <h2>Still have questions?</h2>
+        <p>Can't find what you're looking for? Our support team is here to help.</p>
+        <a href="contact.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-envelope"></i> Contact Support</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-wave" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo"><i class="fa-solid fa-store"></i> CampusMart</a>
+          <p class="footer-description">Uttara University's exclusive marketplace for students and teachers.</p>
+          <div class="footer-social"><a href="#" class="footer-social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#" class="footer-social-link" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a><a href="#" class="footer-social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" class="footer-social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></div>
+        </div>
+        <div class="footer-links-column"><h3 class="footer-title">Quick Links</h3><ul class="footer-links"><li><a href="listings.html">All Listings</a></li><li><a href="listings.html">Categories</a></li><li><a href="listings.html">Departments</a></li><li><a href="#">How It Works</a></li></ul></div>
+        <div class="footer-links-column"><h3 class="footer-title">Support</h3><ul class="footer-links"><li><a href="#">Help Center</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="#">Report an Issue</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+        <div class="footer-links-column"><h3 class="footer-title">Legal</h3><ul class="footer-links"><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p class="footer-copyright">&copy; 2024 Uttara University Campus Marketplace. All rights reserved.</p><div class="footer-legal"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Cookies</a></div></div>
+    </div>
+  </footer>
+
+  <!-- CDN Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Custom Scripts -->
+  <script type="module" src="../js/core-interactions.js"></script>
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/search.js"></script>
+  <script type="module" src="../js/socket-client.js"></script>
+  <script>
+    // FAQ search and category filtering
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('faq-search');
+      const categoryBtns = document.querySelectorAll('.faq-category-btn');
+      const faqSections = document.querySelectorAll('.faq-section');
+      const faqItems = document.querySelectorAll('.faq-item');
+      const noResults = document.getElementById('no-results');
+
+      // Category filtering
+      categoryBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const category = btn.dataset.category;
+
+          // Update active button
+          categoryBtns.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+
+          // Show/hide sections
+          faqSections.forEach(section => {
+            if (category === 'all' || section.dataset.category === category) {
+              section.classList.add('active');
+            } else {
+              section.classList.remove('active');
+            }
+          });
+
+          // Clear search
+          if (searchInput) searchInput.value = '';
+          filterFAQs('');
+        });
+      });
+
+      // Search filtering
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          filterFAQs(e.target.value.toLowerCase().trim());
+        });
+      }
+
+      function filterFAQs(query) {
+        let visibleCount = 0;
+
+        faqItems.forEach(item => {
+          const question = item.querySelector('.faq-question').textContent.toLowerCase();
+          const answer = item.querySelector('.faq-answer-text').textContent.toLowerCase();
+          const section = item.closest('.faq-section');
+
+          const matches = !query || question.includes(query) || answer.includes(query);
+          const sectionActive = section?.classList.contains('active') !== false;
+
+          if (matches && sectionActive) {
+            item.style.display = '';
+            visibleCount++;
+            // Highlight matches
+            highlightMatches(item, query);
+          } else {
+            item.style.display = 'none';
+          }
+        });
+
+        // Show/hide no results
+        if (noResults) {
+          noResults.classList.toggle('visible', visibleCount === 0 && query);
+        }
+
+        // Auto-expand items with matches
+        if (query) {
+          faqItems.forEach(item => {
+            if (item.style.display !== 'none') {
+              item.open = true;
+            }
+          });
+        }
+      }
+
+      function highlightMatches(item, query) {
+        if (!query) return;
+        const questionEl = item.querySelector('.faq-question');
+        const answerEl = item.querySelector('.faq-answer-text');
+
+        [questionEl, answerEl].forEach(el => {
+          if (!el.dataset.originalHtml) {
+            el.dataset.originalHtml = el.innerHTML;
+          }
+          let html = el.dataset.originalHtml;
+          // Remove existing highlights
+          html = html.replace(/<mark class="faq-highlight">/gi, '').replace(/<\/mark>/gi, '');
+          // Add new highlights
+          const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+          html = html.replace(regex, '<mark class="faq-highlight">$1</mark>');
+          el.innerHTML = html;
+        });
+      }
+
+      // Initialize AOS
+      if (typeof AOS !== 'undefined') {
+        AOS.init({
+          duration: 600,
+          easing: 'ease-out-cubic',
+          once: true,
+          disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        });
+      }
+    });
+  </script>
+</body>
+</html>

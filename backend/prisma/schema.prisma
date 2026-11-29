@@ -1,0 +1,585 @@
+// Prisma Schema for CampusMarket
+// University Marketplace for Students & Teachers
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// ENUMS
+// ============================================
+
+enum UserRole {
+  STUDENT
+  TEACHER
+  ADMIN
+}
+
+enum MarketplaceRole {
+  BUYER
+  SELLER
+  BOTH
+}
+
+enum ListingStatus {
+  DRAFT
+  PENDING
+  PUBLISHED
+  SOLD
+  REJECTED
+  EXPIRED
+}
+
+enum ProductCondition {
+  NEW
+  LIKE_NEW
+  GOOD
+  FAIR
+  POOR
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+  DISPUTED
+}
+
+enum PaymentMethod {
+  CASH_ON_DELIVERY
+  BKASH
+  NAGAD
+  CARD
+  BANK_TRANSFER
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum MessageType {
+  TEXT
+  IMAGE
+  SYSTEM
+  OFFER
+}
+
+enum ReportType {
+  LISTING
+  USER
+  REVIEW
+  MESSAGE
+}
+
+enum ReportReason {
+  SPAM
+  INAPPROPRIATE
+  FAKE
+  SCAM
+  DUPLICATE
+  OFFENSIVE
+  COPYRIGHT
+  OTHER
+}
+
+enum ReportStatus {
+  PENDING
+  REVIEWING
+  RESOLVED
+  DISMISSED
+}
+
+enum NotificationType {
+  ORDER
+  MESSAGE
+  REVIEW
+  FAVORITE
+  LISTING
+  SYSTEM
+  PAYMENT
+  ADMIN
+}
+
+enum OTPType {
+  EMAIL_VERIFICATION
+  PASSWORD_RESET
+  LOGIN_2FA
+}
+
+// ============================================
+// MODELS
+// ============================================
+
+model User {
+  id                BigInt       @id @default(autoincrement())
+  role              UserRole     @default(STUDENT)
+  marketplaceRole   MarketplaceRole @default(BUYER)
+  fullName          String       @db.VarChar(150)
+  universityId      String       @unique @db.VarChar(50)
+  email             String       @unique @db.VarChar(255)
+  phone             String?      @db.VarChar(20)
+  department        String       @db.VarChar(100)
+  passwordHash      String       @db.VarChar(255)
+  profileImage      String?      @default("https://ui-avatars.com/api/?name=User&background=8b3dff&color=fff") @db.VarChar(500)
+  isVerified        Boolean      @default(false)
+  isActive          Boolean      @default(true)
+  isBanned          Boolean      @default(false)
+  banReason         String?      @db.Text
+  lastLoginAt       DateTime?
+  emailVerifiedAt   DateTime?
+  rememberToken     String?      @db.VarChar(100)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  // Relations
+  listings          Listing[]
+  favorites         Favorite[]
+  cart              Cart?
+  ordersAsBuyer     Order[]      @relation("BuyerOrders")
+  ordersAsSeller    Order[]      @relation("SellerOrders")
+  sentMessages      Message[]    @relation("SentMessages")
+  receivedMessages  Message[]    @relation("ReceivedMessages")
+  conversations1    Conversation[] @relation("ConversationUser1")
+  conversations2    Conversation[] @relation("ConversationUser2")
+  reviewsWritten    Review[]     @relation("WrittenReviews")
+  reviewsReceived   Review[]     @relation("ReceivedReviews")
+  notifications     Notification[]
+  reportsMade       Report[]     @relation("ReportsMade")
+  reportsReceived   Report[]     @relation("ReportsReceived")
+  sessions          Session[]
+  otpCodes          OTPCode[]
+  addresses         Address[]
+  auditLogs         AuditLog[]
+  cancelledOrders   Order[]      @relation("CancelledOrders")
+
+  @@index([role])
+  @@index([department])
+  @@index([isVerified])
+  @@index([createdAt])
+  @@map("users")
+}
+
+model Category {
+  id           Int       @id @default(autoincrement())
+  name         String    @db.VarChar(100)
+  slug         String    @unique @db.VarChar(120)
+  icon         String    @db.VarChar(100)
+  description  String?   @db.Text
+  image        String?   @db.VarChar(500)
+  parentId     Int?
+  sortOrder    Int       @default(0)
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  parent       Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children     Category[] @relation("CategoryHierarchy")
+  listings     Listing[]
+
+  @@index([parentId])
+  @@index([isActive])
+  @@map("categories")
+}
+
+model Listing {
+  id                BigInt         @id @default(autoincrement())
+  sellerId          BigInt
+  categoryId        Int
+  title             String         @db.VarChar(200)
+  slug              String         @unique @db.VarChar(220)
+  description       String         @db.Text
+  price             Decimal        @db.Decimal(10, 2)
+  originalPrice     Decimal?       @db.Decimal(10, 2)
+  condition         ProductCondition @default(GOOD)
+  department        String         @db.VarChar(100)
+  location          String?        @default("Uttara University Campus") @db.VarChar(200)
+  isFeatured        Boolean        @default(false)
+  isNegotiable      Boolean        @default(true)
+  status            ListingStatus  @default(DRAFT)
+  rejectionReason   String?        @db.Text
+  viewsCount        Int            @default(0)
+  favoritesCount    Int            @default(0)
+  chatCount         Int            @default(0)
+  expiresAt         DateTime?
+  publishedAt       DateTime?
+  soldAt            DateTime?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  // Relations
+  seller            User           @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  category          Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images            ListingImage[]
+  favorites         Favorite[]
+  cartItems         CartItem[]
+  orderItems        OrderItem[]
+  conversations     Conversation[]
+  reviews           Review[]
+  messages          Message[]      @relation("ListingMessages")
+
+  @@index([sellerId])
+  @@index([categoryId])
+  @@index([status])
+  @@index([isFeatured])
+  @@index([department])
+  @@index([price])
+  @@index([createdAt])
+  @@index([expiresAt])
+  @@map("listings")
+}
+
+model ListingImage {
+  id          BigInt    @id @default(autoincrement())
+  listingId   BigInt
+  imageUrl    String    @db.VarChar(500)
+  altText     String?   @db.VarChar(255)
+  sortOrder   Int       @default(0)
+  isPrimary   Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+
+  listing     Listing   @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@index([listingId])
+  @@index([isPrimary])
+  @@map("listing_images")
+}
+
+model Favorite {
+  id        BigInt   @id @default(autoincrement())
+  userId    BigInt
+  listingId BigInt
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, listingId])
+  @@index([userId])
+  @@index([listingId])
+  @@map("favorites")
+}
+
+model Cart {
+  id        BigInt     @id @default(autoincrement())
+  userId    BigInt     @unique
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     CartItem[]
+
+  @@map("carts")
+}
+
+model CartItem {
+  id         BigInt  @id @default(autoincrement())
+  cartId     BigInt
+  listingId  BigInt
+  quantity   Int     @default(1)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  cart       Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  listing    Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@unique([cartId, listingId])
+  @@index([cartId])
+  @@index([listingId])
+  @@map("cart_items")
+}
+
+model Order {
+  id                    BigInt        @id @default(autoincrement())
+  orderNumber           String        @unique @db.VarChar(30)
+  buyerId               BigInt
+  sellerId              BigInt
+  status                OrderStatus   @default(PENDING)
+  subtotal              Decimal       @db.Decimal(10, 2)
+  shippingFee           Decimal       @default(0.00) @db.Decimal(10, 2)
+  platformFee           Decimal       @default(0.00) @db.Decimal(10, 2)
+  totalAmount           Decimal       @db.Decimal(10, 2)
+  paymentMethod         PaymentMethod @default(CASH_ON_DELIVERY)
+  paymentStatus         PaymentStatus @default(PENDING)
+  paymentTransactionId  String?       @db.VarChar(100)
+  shippingAddress       String        @db.Text
+  shippingPhone         String        @db.VarChar(20)
+  notes                 String?       @db.Text
+  cancelledBy           BigInt?
+  cancelledReason       String?       @db.Text
+  confirmedAt           DateTime?
+  shippedAt             DateTime?
+  deliveredAt           DateTime?
+  cancelledAt           DateTime?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  // Relations
+  buyer                 User          @relation("BuyerOrders", fields: [buyerId], references: [id], onDelete: Restrict)
+  seller                User          @relation("SellerOrders", fields: [sellerId], references: [id], onDelete: Restrict)
+  items                 OrderItem[]
+  payments              Payment[]
+  reviews               Review[]
+  cancelledByUser       User?         @relation("CancelledOrders", fields: [cancelledBy], references: [id], onDelete: SetNull)
+
+  @@index([buyerId])
+  @@index([sellerId])
+  @@index([status])
+  @@index([paymentStatus])
+  @@index([createdAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id          BigInt   @id @default(autoincrement())
+  orderId     BigInt
+  listingId   BigInt
+  quantity    Int      @default(1)
+  unitPrice   Decimal  @db.Decimal(10, 2)
+  totalPrice  Decimal  @db.Decimal(10, 2)
+  createdAt   DateTime @default(now())
+
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  listing     Listing  @relation(fields: [listingId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+  @@index([listingId])
+  @@map("order_items")
+}
+
+model Payment {
+  id                BigInt       @id @default(autoincrement())
+  orderId           BigInt
+  amount            Decimal      @db.Decimal(10, 2)
+  method            PaymentMethod
+  status            PaymentStatus @default(PENDING)
+  transactionId     String?      @db.VarChar(100)
+  gatewayResponse   String?      @db.Text
+  paidAt            DateTime?
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  order             Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([status])
+  @@map("payments")
+}
+
+model Conversation {
+  id                BigInt    @id @default(autoincrement())
+  user1Id           BigInt
+  user2Id           BigInt
+  listingId         BigInt?
+  lastMessageId     BigInt?
+  lastMessageAt     DateTime  @default(now())
+  user1UnreadCount  Int       @default(0)
+  user2UnreadCount  Int       @default(0)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  user1             User      @relation("ConversationUser1", fields: [user1Id], references: [id], onDelete: Cascade)
+  user2             User      @relation("ConversationUser2", fields: [user2Id], references: [id], onDelete: Cascade)
+  listing           Listing?  @relation(fields: [listingId], references: [id], onDelete: SetNull)
+  messages          Message[]
+
+  @@unique([user1Id, user2Id, listingId])
+  @@index([user1Id])
+  @@index([user2Id])
+  @@index([listingId])
+  @@index([lastMessageAt])
+  @@map("conversations")
+}
+
+model Message {
+  id              BigInt      @id @default(autoincrement())
+  conversationId  BigInt
+  senderId        BigInt
+  receiverId      BigInt
+  listingId       BigInt?
+  message         String      @db.Text
+  messageType     MessageType @default(TEXT)
+  isRead          Boolean     @default(false)
+  readAt          DateTime?
+  createdAt       DateTime    @default(now())
+
+  conversation    Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender          User         @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver        User         @relation("ReceivedMessages", fields: [receiverId], references: [id], onDelete: Cascade)
+  listing         Listing?     @relation("ListingMessages", fields: [listingId], references: [id], onDelete: SetNull)
+
+  @@index([conversationId])
+  @@index([senderId])
+  @@index([receiverId])
+  @@index([listingId])
+  @@index([isRead])
+  @@index([createdAt])
+  @@map("messages")
+}
+
+model Review {
+  id                  BigInt   @id @default(autoincrement())
+  orderId             BigInt
+  reviewerId          BigInt
+  revieweeId          BigInt
+  listingId           BigInt
+  rating              Int      @db.TinyInt
+  comment             String?  @db.Text
+  isVerifiedPurchase  Boolean  @default(true)
+  sellerReply         String?  @db.Text
+  repliedAt           DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  order               Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  reviewer            User     @relation("WrittenReviews", fields: [reviewerId], references: [id], onDelete: Cascade)
+  reviewee            User     @relation("ReceivedReviews", fields: [revieweeId], references: [id], onDelete: Cascade)
+  listing             Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@unique([orderId, reviewerId])
+  @@index([revieweeId])
+  @@index([listingId])
+  @@index([rating])
+  @@index([createdAt])
+  @@map("reviews")
+}
+
+model Notification {
+  id        BigInt          @id @default(autoincrement())
+  userId    BigInt
+  type      NotificationType
+  title     String          @db.VarChar(255)
+  message   String          @db.Text
+  data      Json?
+  isRead    Boolean         @default(false)
+  readAt    DateTime?
+  createdAt DateTime        @default(now())
+
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([type])
+  @@index([isRead])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+model Report {
+  id            BigInt       @id @default(autoincrement())
+  reporterId    BigInt
+  reportedType  ReportType
+  reportedId    BigInt
+  reason        ReportReason
+  description   String?      @db.Text
+  status        ReportStatus @default(PENDING)
+  adminNotes    String?      @db.Text
+  resolvedBy    BigInt?
+  resolvedAt    DateTime?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  reporter      User         @relation("ReportsMade", fields: [reporterId], references: [id], onDelete: Cascade)
+  resolver      User?        @relation("ReportsReceived", fields: [resolvedBy], references: [id], onDelete: SetNull)
+
+  @@index([reporterId])
+  @@index([reportedType, reportedId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("reports")
+}
+
+model Address {
+  id            BigInt   @id @default(autoincrement())
+  userId        BigInt
+  label         String   @db.VarChar(50)
+  building      String?  @db.VarChar(100)
+  room          String?  @db.VarChar(50)
+  landmark      String?  @db.VarChar(200)
+  isDefault     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("addresses")
+}
+
+model OTPCode {
+  id        BigInt   @id @default(autoincrement())
+  email     String   @db.VarChar(255)
+  code      String   @db.VarChar(6)
+  type      OTPType
+  expiresAt DateTime
+  isUsed    Boolean  @default(false)
+  attempts  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  user      User?    @relation(fields: [email], references: [email], onDelete: Cascade)
+
+  @@index([email, type])
+  @@index([expiresAt])
+  @@index([isUsed])
+  @@map("otp_codes")
+}
+
+model Session {
+  id            BigInt   @id @default(autoincrement())
+  userId        BigInt
+  refreshToken  String   @unique @db.VarChar(500)
+  userAgent     String?  @db.Text
+  ipAddress     String?  @db.VarChar(45)
+  expiresAt     DateTime
+  createdAt     DateTime @default(now())
+
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model AuditLog {
+  id          BigInt   @id @default(autoincrement())
+  userId      BigInt?
+  action      String   @db.VarChar(100)
+  entityType  String   @db.VarChar(50)
+  entityId    BigInt?
+  oldData     Json?
+  newData     Json?
+  ipAddress   String?  @db.VarChar(45)
+  userAgent   String?  @db.Text
+  createdAt   DateTime @default(now())
+
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([action])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model Setting {
+  id          Int      @id @default(autoincrement())
+  key         String   @unique @db.VarChar(100)
+  value       String   @db.Text
+  type        String   @default("string") @db.VarChar(20)
+  description String?  @db.Text
+  isPublic    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("settings")
+}

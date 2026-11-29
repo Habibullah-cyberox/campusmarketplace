@@ -1,4 +1,4 @@
-import db from '../config/db.js';
+import * as db from '../config/db.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { asyncHandler } from '../middleware/errorHandler.js';
 import bcrypt from 'bcryptjs';

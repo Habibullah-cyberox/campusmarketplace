@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Buyer Dashboard - Uttara University Campus Marketplace">
+  <meta name="theme-color" content="#8b3dff">
+  <title>Buyer Dashboard | Uttara University Campus Marketplace</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/chat-search.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏪</text></svg>">
+</head>
+<body>
+  <div class="mesh-gradient" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar-inner">
+      <a href="../index.html" class="navbar-brand" aria-label="Uttara University Campus Marketplace Home">
+        <span class="navbar-brand-icon"><i class="fa-solid fa-store"></i></span>
+        <span>CampusMart</span>
+      </a>
+
+      <nav class="navbar-menu" id="navbar-menu" role="navigation" aria-label="Main navigation">
+        <ul class="navbar-menu">
+          <li class="navbar-item"><a href="../index.html" class="navbar-link"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li class="navbar-item has-dropdown">
+            <a href="../pages/listings.html" class="navbar-link"><i class="fa-solid fa-list"></i> Listings <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="mega-dropdown" role="menu">
+              <div class="mega-dropdown-grid">
+                <a href="../pages/listings.html?category=books-textbooks" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-book"></i><span>Books & Textbooks</span></a>
+                <a href="../pages/listings.html?category=electronics" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-laptop"></i><span>Electronics</span></a>
+                <a href="../pages/listings.html?category=notes-study-materials" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-file-alt"></i><span>Notes & Study Materials</span></a>
+                <a href="../pages/listings.html?category=furniture" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-couch"></i><span>Furniture</span></a>
+                <a href="../pages/listings.html?category=clothing-accessories" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-tshirt"></i><span>Clothing & Accessories</span></a>
+                <a href="../pages/listings.html?category=stationery" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-pen"></i><span>Stationery</span></a>
+                <a href="../pages/listings.html?category=lab-equipment" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-flask"></i><span>Lab Equipment</span></a>
+                <a href="../pages/listings.html?category=services" class="mega-dropdown-category" role="menuitem"><i class="fa-solid fa-concierge-bell"></i><span>Services</span></a>
+              </div>
+            </div>
+          </li>
+          <li class="navbar-item"><a href="../pages/listings.html" class="navbar-link"><i class="fa-solid fa-tags"></i> Categories</a></li>
+          <li class="navbar-item"><a href="../pages/listings.html" class="navbar-link"><i class="fa-solid fa-building-columns"></i> Departments</a></li>
+          <li class="navbar-item"><a href="#" class="navbar-link"><i class="fa-solid fa-newspaper"></i> Blog</a></li>
+          <li class="navbar-item"><a href="#" class="navbar-link"><i class="fa-solid fa-file-lines"></i> Pages</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar-actions">
+        <button class="navbar-action-btn" id="search-toggle" aria-label="Open search" aria-expanded="false"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"><i class="fa-solid fa-sun sun-icon"></i><i class="fa-solid fa-moon moon-icon"></i></button>
+        <a href="buyer-dashboard.html?tab=cart" class="navbar-action-btn" aria-label="Shopping cart"><i class="fa-solid fa-cart-shopping"></i><span class="navbar-badge" id="cart-count">2</span></a>
+        <a href="buyer-dashboard.html?tab=notifications" class="navbar-action-btn" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span class="navbar-badge" id="notification-count">3</span></a>
+        <a href="seller-dashboard.html?tab=add-listing" class="btn btn-primary btn-text" aria-label="Add new listing"><i class="fa-solid fa-plus"></i><span>Add Listing</span></a>
+        <div class="auth-buttons hidden" id="auth-buttons"><a href="../pages/auth.html?mode=login" class="btn btn-ghost btn-sm">Login</a><a href="../pages/auth.html?mode=register" class="btn btn-primary btn-sm">Register</a></div>
+        <div class="user-menu" id="user-menu">
+          <button class="navbar-action-btn avatar-btn" id="avatar-btn" aria-label="User menu" aria-expanded="false" aria-haspopup="true"><div class="avatar" id="user-avatar">AH</div></button>
+          <div class="mega-dropdown user-dropdown" id="user-dropdown" role="menu">
+            <a href="buyer-dashboard.html" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-gauge-high"></i><span>Buyer Dashboard</span></a>
+            <a href="seller-dashboard.html" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-store"></i><span>Seller Dashboard</span></a>
+            <hr style="grid-column: 1/-1; border-color: var(--color-border-light); margin: var(--space-2) 0;">
+            <a href="../pages/auth.html?mode=profile" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start;"><i class="fa-solid fa-user"></i><span>Profile Settings</span></a>
+            <button id="logout-btn" class="mega-dropdown-category" role="menuitem" style="grid-column: 1/-1; text-align: left; justify-content: flex-start; background: none; border: none; cursor: pointer; width: 100%; color: var(--color-accent-red);"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
+          </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navbar-menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+    <div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+      <div class="container">
+        <div class="dashboard-header-content">
+          <div class="dashboard-welcome">
+            <h1 class="dashboard-title">Welcome back, <span id="user-name">Ahmed</span>!</h1>
+            <p class="dashboard-subtitle">Here's what's happening with your buying activity</p>
+          </div>
+          <div class="role-badge buyer">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span>Buyer Mode</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+      <!-- Sidebar Navigation -->
+      <aside class="dashboard-sidebar" id="dashboard-sidebar" aria-label="Dashboard navigation">
+        <nav class="sidebar-nav">
+          <ul class="nav-list" role="list">
+            <li class="nav-section">
+              <span class="nav-section-title">Buyer Dashboard</span>
+            </li>
+            <li>
+              <a href="#overview" class="nav-link active" data-tab="overview">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>Overview</span>
+              </a>
+            </li>
+            <li>
+              <a href="#orders" class="nav-link" data-tab="orders">
+                <i class="fa-solid fa-box"></i>
+                <span>My Orders</span>
+                <span class="nav-badge">3</span>
+              </a>
+            </li>
+            <li>
+              <a href="#cart" class="nav-link" data-tab="cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Cart & Checkout</span>
+                <span class="nav-badge">2</span>
+              </a>
+            </li>
+            <li>
+              <a href="#favorites" class="nav-link" data-tab="favorites">
+                <i class="fa-solid fa-heart"></i>
+                <span>My Wishlist</span>
+                <span class="nav-badge">5</span>
+              </a>
+            </li>
+            <li>
+              <a href="#messages" class="nav-link" data-tab="messages">
+                <i class="fa-solid fa-message"></i>
+                <span>My Messages</span>
+                <span class="nav-badge">2</span>
+              </a>
+            </li>
+            <li>
+              <a href="#notifications" class="nav-link" data-tab="notifications">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notifications</span>
+                <span class="nav-badge">3</span>
+              </a>
+            </li>
+            <li>
+              <a href="#reviews" class="nav-link" data-tab="reviews">
+                <i class="fa-solid fa-star"></i>
+                <span>My Reviews</span>
+              </a>
+            </li>
+            <li>
+              <a href="#purchase-history" class="nav-link" data-tab="purchase-history">
+                <i class="fa-solid fa-history"></i>
+                <span>Purchase History</span>
+              </a>
+            </li>
+            <li class="nav-section">
+              <span class="nav-section-title">Account</span>
+            </li>
+            <li>
+              <a href="#profile" class="nav-link" data-tab="profile">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile Settings</span>
+              </a>
+            </li>
+            <li>
+              <a href="#security" class="nav-link" data-tab="security">
+                <i class="fa-solid fa-shield"></i>
+                <span>Security</span>
+              </a>
+            </li>
+            <li>
+              <a href="#settings" class="nav-link" data-tab="settings">
+                <i class="fa-solid fa-gear"></i>
+                <span>Account Settings</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="dashboard-main">
+        <!-- Overview Tab -->
+        <section class="tab-panel active" id="overview" role="tabpanel" aria-labelledby="overview-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">Overview</h2>
+            <p class="panel-subtitle">Quick summary of your buying activity</p>
+          </div>
+
+          <div class="stat-cards-grid">
+            <article class="stat-card-3d glass-card" data-tilt>
+              <div class="stat-icon-wrapper">
+                <div class="stat-icon-3d"><i class="fa-solid fa-box"></i></div>
+                <div class="stat-ring" data-progress="65"></div>
+              </div>
+              <div class="stat-content">
+                <span class="stat-value" data-target="8">0</span>
+                <span class="stat-label">Total Orders</span>
+                <span class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> 2 this month</span>
+              </div>
+            </article>
+
+            <article class="stat-card-3d glass-card" data-tilt>
+              <div class="stat-icon-wrapper">
+                <div class="stat-icon-3d"><i class="fa-solid fa-heart"></i></div>
+                <div class="stat-ring" data-progress="40"></div>
+              </div>
+              <div class="stat-content">
+                <span class="stat-value" data-target="12">0</span>
+                <span class="stat-label">Wishlist Items</span>
+                <span class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> 3 added</span>
+              </div>
+            </article>
+
+            <article class="stat-card-3d glass-card" data-tilt>
+              <div class="stat-icon-wrapper">
+                <div class="stat-icon-3d"><i class="fa-solid fa-money-bill-wave"></i></div>
+                <div class="stat-ring" data-progress="75"></div>
+              </div>
+              <div class="stat-content">
+                <span class="stat-value" data-target="45800" data-suffix="৳">0</span>
+                <span class="stat-label">Total Spent</span>
+                <span class="stat-trend neutral"><i class="fa-solid fa-minus"></i> Same as last month</span>
+              </div>
+            </article>
+
+            <article class="stat-card-3d glass-card" data-tilt>
+              <div class="stat-icon-wrapper">
+                <div class="stat-icon-3d"><i class="fa-solid fa-truck"></i></div>
+                <div class="stat-ring" data-progress="30"></div>
+              </div>
+              <div class="stat-content">
+                <span class="stat-value" data-target="2">0</span>
+                <span class="stat-label">Pending Delivery</span>
+                <span class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> 1 arriving tomorrow</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="dashboard-section">
+            <div class="section-header">
+              <h3 class="section-title">Recent Activity</h3>
+              <a href="#orders" class="btn btn-ghost btn-sm" data-tab="orders">View All</a>
+            </div>
+            <div class="activity-timeline" id="activity-timeline"></div>
+          </div>
+
+          <div class="dashboard-section">
+            <h3 class="section-title">Quick Actions</h3>
+            <div class="quick-actions-grid">
+              <a href="../pages/listings.html" class="quick-action-btn glass-card">
+                <div class="action-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <span>Browse Marketplace</span>
+              </a>
+              <a href="#cart" class="quick-action-btn glass-card" data-tab="cart">
+                <div class="action-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                <span>Checkout Cart</span>
+                <span class="action-badge">2</span>
+              </a>
+              <a href="#favorites" class="quick-action-btn glass-card" data-tab="favorites">
+                <div class="action-icon"><i class="fa-solid fa-heart"></i></div>
+                <span>View Wishlist</span>
+                <span class="action-badge">5</span>
+              </a>
+              <a href="seller-dashboard.html?tab=add-listing" class="quick-action-btn glass-card primary">
+                <div class="action-icon"><i class="fa-solid fa-plus"></i></div>
+                <span>Sell Something</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- My Orders Tab -->
+        <section class="tab-panel" id="orders" role="tabpanel" aria-labelledby="orders-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">My Orders</h2>
+            <p class="panel-subtitle">Track and manage your purchases</p>
+          </div>
+
+          <div class="orders-filters">
+            <select class="form-select" id="order-status-filter" style="width: auto;">
+              <option value="all">All Orders</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="processing">Processing</option>
+              <option value="shipped">Shipped</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <div class="orders-list" id="orders-list"></div>
+        </section>
+
+        <!-- Cart & Checkout Tab -->
+        <section class="tab-panel" id="cart" role="tabpanel" aria-labelledby="cart-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">Cart & Checkout</h2>
+            <p class="panel-subtitle">Review your items and complete your purchase</p>
+          </div>
+
+          <div class="cart-layout">
+            <div class="cart-items-section">
+              <h3 class="section-title">Your Cart (<span id="cart-item-count">2</span> items)</h3>
+              <div class="cart-items" id="cart-items"></div>
+            </div>
+
+            <aside class="order-summary glass-card">
+              <h3 class="section-title">Order Summary</h3>
+              <div class="summary-lines">
+                <div class="summary-line"><span>Subtotal (2 items)</span><span id="subtotal">৳8,700</span></div>
+                <div class="summary-line"><span>Shipping</span><span id="shipping">৳120</span></div>
+                <div class="summary-line"><span>Platform Fee (5%)</span><span id="platform-fee">৳435</span></div>
+                <div class="summary-line total"><span>Total</span><span id="total">৳9,255</span></div>
+              </div>
+              <div class="payment-methods">
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="cod" checked>
+                  <div class="payment-option-content">
+                    <i class="fa-solid fa-money-bill"></i>
+                    <span>Cash on Delivery</span>
+                    <small>Pay when you receive the item</small>
+                  </div>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="bkash">
+                  <div class="payment-option-content">
+                    <i class="fa-brands fa-bkash"></i>
+                    <span>bKash</span>
+                    <small>Mobile banking</small>
+                  </div>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="nagad">
+                  <div class="payment-option-content">
+                    <i class="fa-solid fa-mobile-screen"></i>
+                    <span>Nagad</span>
+                    <small>Mobile banking</small>
+                  </div>
+                </label>
+              </div>
+              <div class="delivery-address">
+                <label class="form-label">Delivery Location</label>
+                <select class="form-select" id="delivery-location">
+                  <option value="library">Uttara University Library</option>
+                  <option value="cse-dept" selected>CSE Department Lobby</option>
+                  <option value="cafeteria">Campus Cafeteria</option>
+                  <option value="gate">Main Gate Security</option>
+                  <option value="other">Other (specify in notes)</option>
+                </select>
+                <textarea class="form-textarea" id="delivery-notes" placeholder="Additional delivery instructions..." rows="2"></textarea>
+              </div>
+              <button class="btn btn-primary w-full btn-lg" id="place-order-btn">
+                <i class="fa-solid fa-lock"></i>
+                <span>Place Order - ৳9,255</span>
+              </button>
+              <p class="secure-notice"><i class="fa-solid fa-shield-halved"></i> Secure transaction. Your payment is protected.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Wishlist Tab -->
+        <section class="tab-panel" id="favorites" role="tabpanel" aria-labelledby="favorites-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">My Wishlist</h2>
+            <p class="panel-subtitle">Items you've saved for later</p>
+          </div>
+
+          <div class="favorites-toolbar">
+            <div class="view-toggle" role="group" aria-label="View mode">
+              <button class="view-btn active" data-view="grid" aria-pressed="true"><i class="fa-solid fa-th-large"></i></button>
+              <button class="view-btn" data-view="list" aria-pressed="false"><i class="fa-solid fa-list"></i></button>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="clear-favorites"><i class="fa-solid fa-trash"></i> Clear All</button>
+          </div>
+
+          <div class="favorites-grid" id="favorites-grid" data-view="grid"></div>
+
+          <div class="empty-state" id="favorites-empty" style="display: none;">
+            <div class="empty-illustration"><svg viewBox="0 0 200 200" fill="none"><path d="M100 30 C140 30 170 60 170 100 C170 140 100 180 100 180 C100 180 30 140 30 100 C30 60 60 30 100 30 Z" stroke="currentColor" stroke-width="2"/><path d="M80 90 L95 105 L120 80" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>No favorites yet</h3>
+            <p>Start saving items you love by clicking the heart icon on listings.</p>
+            <a href="../pages/listings.html" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Browse Marketplace</a>
+          </div>
+        </section>
+
+        <!-- Messages Tab -->
+        <section class="tab-panel" id="messages" role="tabpanel" aria-labelledby="messages-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">My Messages</h2>
+            <p class="panel-subtitle">Chat with sellers about listings</p>
+          </div>
+
+          <div class="messages-layout">
+            <div class="conversations-list" id="conversations-list"></div>
+            <div class="chat-area" id="chat-area">
+              <div class="chat-placeholder">
+                <div class="placeholder-icon"><i class="fa-solid fa-message"></i></div>
+                <h3>Select a conversation</h3>
+                <p>Choose a chat from the left to start messaging</p>
+              </div>
+              <div class="chat-active hidden" id="chat-active">
+                <div class="chat-header">
+                  <div class="chat-partner">
+                    <img src="" alt="" class="avatar" id="chat-partner-avatar">
+                    <div>
+                      <span id="chat-partner-name"></span>
+                      <small id="chat-partner-listing"></small>
+                    </div>
+                  </div>
+                  <button class="btn btn-ghost btn-icon btn-sm" id="chat-close"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="chat-messages" id="chat-messages"></div>
+                <form class="chat-input-form" id="chat-input-form">
+                  <input type="text" class="form-input" id="chat-input" placeholder="Type a message...">
+                  <button type="submit" class="btn btn-primary btn-icon"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Notifications Tab -->
+        <section class="tab-panel" id="notifications" role="tabpanel" aria-labelledby="notifications-tab">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Notifications</h2>
+              <p class="panel-subtitle">Stay updated with your account activity</p>
+            </div>
+            <div class="notifications-actions">
+              <button class="btn btn-ghost btn-sm" id="mark-all-read"><i class="fa-solid fa-check-double"></i> Mark All Read</button>
+              <button class="btn btn-ghost btn-sm" id="clear-notifications"><i class="fa-solid fa-trash"></i> Clear All</button>
+            </div>
+          </div>
+          <div class="notifications-list" id="notifications-list"></div>
+        </section>
+
+        <!-- My Reviews Tab -->
+        <section class="tab-panel" id="reviews" role="tabpanel" aria-labelledby="reviews-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">My Reviews</h2>
+            <p class="panel-subtitle">Reviews you've written for sellers</p>
+          </div>
+          <div class="reviews-list" id="my-reviews-list"></div>
+        </section>
+
+        <!-- Purchase History Tab -->
+        <section class="tab-panel" id="purchase-history" role="tabpanel" aria-labelledby="purchase-history-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">Purchase History</h2>
+            <p class="panel-subtitle">Complete history of all your purchases</p>
+          </div>
+          <div class="purchase-history-list" id="purchase-history-list"></div>
+        </section>
+
+        <!-- Profile Settings Tab -->
+        <section class="tab-panel" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">Profile Settings</h2>
+            <p class="panel-subtitle">Manage your personal information</p>
+          </div>
+
+          <div class="settings-layout">
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Profile Information</h3>
+              <form class="settings-form" id="profile-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="profile-name" value="Ahmed Hassan">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">University ID</label>
+                    <input type="text" class="form-input" id="profile-university-id" value="STU2024001" readonly>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="profile-email" value="ahmed.hassan@uttarauniversity.edu.bd" readonly>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Phone</label>
+                    <input type="tel" class="form-input" id="profile-phone" value="+8801912345678">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Department</label>
+                  <select class="form-select" id="profile-department">
+                    <option value="Computer Science" selected>Computer Science</option>
+                    <option value="Electrical Engineering">Electrical Engineering</option>
+                    <option value="Business Administration">Business Administration</option>
+                    <option value="Pharmacy">Pharmacy</option>
+                    <option value="Civil Engineering">Civil Engineering</option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                    <option value="Architecture">Architecture</option>
+                    <option value="Economics">Economics</option>
+                    <option value="English">English</option>
+                    <option value="Law">Law</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Profile Photo</label>
+                  <div class="photo-upload">
+                    <div class="photo-preview">
+                      <img src="https://ui-avatars.com/api/?name=Ahmed+Hassan&background=8b3dff&color=fff&size=120" alt="Profile" id="profile-photo-preview">
+                    </div>
+                    <label class="btn btn-secondary btn-sm">
+                      <i class="fa-solid fa-camera"></i> Change Photo
+                      <input type="file" accept="image/*" id="profile-photo-input" hidden>
+                    </label>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+              </form>
+            </div>
+
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Preferences</h3>
+              <div class="preference-toggle">
+                <div class="preference-info">
+                  <span>Email Notifications</span>
+                  <small>Receive email updates for orders, messages, and promotions</small>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="pref-email" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="preference-toggle">
+                <div class="preference-info">
+                  <span>Push Notifications</span>
+                  <small>Get browser notifications for new messages and updates</small>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="pref-push" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="preference-toggle">
+                <div class="preference-info">
+                  <span>Show Online Status</span>
+                  <small>Let others see when you're active</small>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="pref-online" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Security Tab -->
+        <section class="tab-panel" id="security" role="tabpanel" aria-labelledby="security-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">Security</h2>
+            <p class="panel-subtitle">Manage your account security settings</p>
+          </div>
+
+          <div class="settings-layout">
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Change Password</h3>
+              <form class="settings-form" id="password-form">
+                <div class="form-group">
+                  <label class="form-label">Current Password</label>
+                  <div class="password-input-wrapper">
+                    <input type="password" class="form-input" id="current-password" placeholder="Enter current password">
+                    <button type="button" class="password-toggle" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">New Password</label>
+                  <div class="password-input-wrapper">
+                    <input type="password" class="form-input" id="new-password" placeholder="Enter new password">
+                    <button type="button" class="password-toggle" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+                  </div>
+                  <div class="password-strength" id="password-strength">
+                    <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+                    <span class="strength-text" id="strength-text">Password strength</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Confirm New Password</label>
+                  <input type="password" class="form-input" id="confirm-password" placeholder="Confirm new password">
+                </div>
+                <button type="submit" class="btn btn-primary">Update Password</button>
+              </form>
+            </div>
+
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Active Sessions</h3>
+              <div class="sessions-list" id="sessions-list">
+                <div class="session-item current">
+                  <div class="session-info">
+                    <div class="session-device"><i class="fa-solid fa-desktop"></i> Windows 11 - Chrome</div>
+                    <div class="session-meta">Current session · Dhaka, Bangladesh · Active now</div>
+                  </div>
+                  <span class="badge badge-primary">Current</span>
+                </div>
+                <div class="session-item">
+                  <div class="session-info">
+                    <div class="session-device"><i class="fa-solid fa-mobile"></i> Android - Chrome</div>
+                    <div class="session-meta">Dhaka, Bangladesh · 2 hours ago</div>
+                  </div>
+                  <button class="btn btn-ghost btn-sm btn-icon" aria-label="Revoke session"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+              </div>
+              <button class="btn btn-outline w-full" id="revoke-all-sessions"><i class="fa-solid fa-right-from-bracket"></i> Revoke All Other Sessions</button>
+            </div>
+
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Two-Factor Authentication</h3>
+              <p class="settings-description">Add an extra layer of security to your account</p>
+              <div class="preference-toggle">
+                <div class="preference-info">
+                  <span>Enable 2FA</span>
+                  <small>Require OTP code on login from new devices</small>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="pref-2fa">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="setup-2fa" style="margin-top: var(--space-3);"><i class="fa-solid fa-qrcode"></i> Setup Authenticator App</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Account Settings Tab -->
+        <section class="tab-panel" id="settings" role="tabpanel" aria-labelledby="settings-tab">
+          <div class="panel-header">
+            <h2 class="panel-title">Account Settings</h2>
+            <p class="panel-subtitle">Manage your marketplace roles and account</p>
+          </div>
+
+          <div class="settings-layout">
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Marketplace Roles</h3>
+              <p class="settings-description">You can activate both Buyer and Seller roles with the same account.</p>
+              <div class="role-cards">
+                <div class="role-card active">
+                  <div class="role-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+                  <div class="role-info">
+                    <h4>Buyer</h4>
+                    <p>Browse and purchase items</p>
+                  </div>
+                  <span class="badge badge-primary">Active</span>
+                </div>
+                <div class="role-card">
+                  <div class="role-icon"><i class="fa-solid fa-store"></i></div>
+                  <div class="role-info">
+                    <h4>Seller</h4>
+                    <p>Create and manage listings</p>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" id="activate-seller">Activate</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-card glass-card">
+              <h3 class="settings-section-title">Danger Zone</h3>
+              <p class="settings-description">Irreversible actions</p>
+              <div class="danger-actions">
+                <div>
+                  <h4>Deactivate Account</h4>
+                  <p>Temporarily disable your account. You can reactivate later.</p>
+                  <button class="btn btn-outline" id="deactivate-account">Deactivate</button>
+                </div>
+                <div>
+                  <h4>Delete Account</h4>
+                  <p>Permanently delete your account and all data. This cannot be undone.</p>
+                  <button class="btn btn-danger" id="delete-account">Delete Account</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-wave" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-logo"><i class="fa-solid fa-store"></i> CampusMart</a>
+          <p class="footer-description">Uttara University's exclusive marketplace for students and teachers.</p>
+        </div>
+        <div class="footer-links-column"><h3 class="footer-title">Quick Links</h3><ul class="footer-links"><li><a href="../pages/listings.html">All Listings</a></li><li><a href="../pages/listings.html">Categories</a></li></ul></div>
+        <div class="footer-links-column"><h3 class="footer-title">Support</h3><ul class="footer-links"><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li></ul></div>
+        <div class="footer-links-column"><h3 class="footer-title">Legal</h3><ul class="footer-links"><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p class="footer-copyright">&copy; 2024 Uttara University Campus Marketplace. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <!-- Order Confirmation Modal -->
+  <div class="modal-overlay hidden" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <div class="modal-content glass-strong success-modal">
+      <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+      <h3 id="order-modal-title">Order Placed Successfully!</h3>
+      <p>Your order <strong id="order-number">ORD-20241122-004</strong> has been confirmed.</p>
+      <p class="order-details">The seller will contact you within 2 hours to arrange delivery.</p>
+      <button class="btn btn-primary w-full" id="order-modal-close">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- CDN Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Custom Scripts -->
+  <script type="module" src="../js/core-interactions.js"></script>
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/dashboard.js"></script>
+  <script type="module" src="../js/chat.js"></script>
+  <script type="module" src="../js/search.js"></script>
+  <script type="module" src="../js/socket-client.js"></script>
+</body>
+</html>
